@@ -334,5 +334,3 @@ TSWLatexianTemp*
 .vscode
 #pdf
 *.pdf
-#docs
-docs/   
