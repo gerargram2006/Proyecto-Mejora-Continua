@@ -1,0 +1,163 @@
+\documentclass[stu,12pt,floatsintext]{apa7}
+
+% ===== IDIOMA Y CODIFICACIÓN =====
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla]{babel} % 'es-tabla' nombra las tablas según APA
+\usepackage[T1]{fontenc}
+
+% ===== FUENTE (Times New Roman equivalente) =====
+\usepackage{times}
+
+% ===== PAQUETES PARA LA CARÁTULA Y GRÁFICOS =====
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz} % para el borde de página
+
+% ===== METADATOS APA7 =====
+\shorttitle{}
+
+% ===== HIPERVÍNCULOS SIN COLOR (todo negro) =====
+\hypersetup{
+    hidelinks,
+    colorlinks=false,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black,
+    pdfborder={0 0 0}
+}
+
+% ===== ACTIVAR NUMERACIÓN DE SECCIONES (1, 1.1, 1.1.1) =====
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+\begin{document}
+
+% ===================================================
+% CARÁTULA
+% ===================================================
+\begin{titlepage}
+
+% ----- Borde de página (compila 2 veces para que aparezca bien) -----
+    \centering
+    \vspace*{-1.5cm}
+
+    {\large \bfseries INSTITUTO TECNOLÓGICO SUPERIOR TECSUP \par}
+
+    \vspace{0.6cm}
+    {\normalsize \bfseries DISEÑO Y DESARROLLO DE SOFTWARE\par}
+
+    \vspace{0.9cm}
+    % Logo de TECSUP sin formato APA por ser de portada
+    \includegraphics[width=10cm]{img/logo.png}
+
+    \vspace{0.9cm}
+    {\normalsize \textbf{CURSO:} CALIDAD Y MEJORA CONTINUA \par}
+
+    \vspace{0.6cm}
+    {\normalsize \bfseries PROYECTO: \par}
+
+    \vspace{0.3cm}
+    {\normalsize Propuesta de Implementación de un Sistema de Mejora Continua en la Empresa \par}
+    \vspace{0.2cm}
+    {\normalsize VERKOOP SOLUCIONES Y SERVICIOS GENERALES S.R.L. , 2026 \par}
+
+    \vspace{0.3cm}
+    \begin{flushleft}
+        \hspace{1.5cm} {\bfseries Docente:} \par
+        \vspace{0.2cm}
+        \hspace{2.5cm} Ing. Cayra Sutta, Raúl Alexander \par
+
+        \vspace{0.6cm}
+        \hspace{1.5cm} {\bfseries Presentado por:} \par
+        \vspace{0.2cm}
+        \hspace{2.5cm} - \quad Camma Baldeon, Gerar Rodrigo \par
+        \hspace{2.5cm} - \quad Choquepuma Zea, Luis Brayan \par
+        \hspace{2.5cm} - \quad Florez Merma, Hugo Ernesto \par
+        \hspace{2.5cm} - \quad Llallacachi Salhua, Samuel Armando \par
+        \hspace{2.5cm} - \quad Valdivia Lovon, Barry Jhon \par
+    \end{flushleft}
+
+    \vspace{1.5cm}
+
+    {\bfseries Arequipa -- Perú \par}
+    \vspace{0.4cm}
+    {\bfseries 2026 \par}
+
+    \vspace*{\fill}
+
+\end{titlepage}
+
+% ===================================================
+% ÍNDICE
+% ===================================================
+\tableofcontents
+
+\newpage
+
+% ===================================================
+% CAPÍTULO I
+% ===================================================
+\section{Generalidades de la Empresa}
+
+\subsection{Descripción de la empresa}
+
+\subsubsection{Breve descripción de la empresa y reseña histórica}
+En VERKOOP Soluciones y Servicios Generales S.R.L. somos un Call center especializado en campañas de ventas y atención al cliente con más de 8 años de experiencia ofreciendo resultados comprobados y un servicio centrado en la calidad y la eficiencia.
+
+Contamos con un equipo altamente capacitado, con una infraestructura moderna y una organización interna sólida, diseñada para responder a los más altos estándares del mercado.
+
+\subsubsection{Organigrama}
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Organigrama de la Empresa}
+    \vspace{0.2cm}
+    \includegraphics[width=1.05\linewidth]{img/Organigrama.png}
+    
+    \vspace{0.2cm}
+    \raggedright
+    \textit{Nota.} Estructura jerárquica de VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
+    \label{fig:organigrama}
+\end{figure}
+
+\subsubsection{Descripción de los productos o servicios ofrecidos}
+VERKOOP Soluciones y Servicios Generales S.R.L. ofrece un portafolio de servicios orientado a la gestión integral del contacto con el cliente:
+\begin{itemize}
+    \item Campañas de televentas outbound.
+    \item Gestión de atención y soporte al cliente.
+    \item Recuperación de cartera.
+    \item Encuestas de satisfacción y estudios de mercado.
+    \item Programas de fidelización y retención.
+\end{itemize}
+
+\subsubsection{Visión}
+Ser uno de los Call centers líderes en Latinoamérica en televentas reconocidos por nuestra calidad operativa, nuestra innovación continua y nuestro compromiso con el éxito de nuestros clientes.
+
+\subsubsection{Misión}
+Ofrecer soluciones integrales de contacto con el cliente, combinando tecnología, talento humano y experiencia para impulsar los resultados comerciales de nuestros aliados estratégicos.
+
+\subsubsection{Valores empresariales}
+\begin{itemize}
+    \item Calidad: La empresa destaca en ofrecer resultados comprobados y un servicio al cliente centrado en la eficacia y la calidad, reflejando compromiso constante.
+    \item Orientación al Cliente: Su visión y misión están orientadas al éxito de nuestros clientes y a impulsar los resultados comerciales de nuestros aliados estratégicos, evidencia de una fuerte orientación al logro de objetivos compartidos.
+    \item Profesionalismo: La empresa cuenta con un equipo altamente capacitado y personal formado en técnicas de ventas, fidelización y atención efectiva, demostrando una cultura orientada en el desarrollo personal.
+    \item Innovación: La organización cuenta con una infraestructura tecnológica moderna y actualizada.
+\end{itemize}
+
+\subsection{Problemática}
+Las empresas del sector de Call Center tienden a enfrentar distintos desafíos, sin embargo, el que más destaca es la constante rotación de personal, un problema muy común en este tipo de organizaciones por la naturaleza intensiva y desgastante en el trabajo de televentas y atención al cliente. En el caso de VERKOOP Soluciones y Servicios Generales S.R.L. se identificó como un problema principal por la constante necesidad de reclutar nuevo personal. Esto se evidencia con la frecuencia de ofertas laborales para cubrir puestos operativos. Esto genera efectos negativos en el aumento de costos de selección, capacitación, pérdida de conocimiento y experiencia acumulada por los agentes, también la disminución de calidad del servicio brindado y un posible efecto negativo en la productividad de las campañas de televentas y atención al cliente. 
+
+\subsection{Objetivos}
+
+\subsubsection{Objetivo general}
+Analizar las causas de la rotación del personal en VERKOOP Soluciones y Servicios Generales S.R.L. y proponer estrategias de mejora continua orientadas a mejorar la retención y permanencia del personal en la organización.
+
+\subsubsection{Objetivos específicos}
+\begin{itemize}
+    \item Identificar los principales factores internos y externos que generan la rotación de personal en la empresa.
+    \item Determinar el nivel de impacto que ocasiona la rotación de personal en la calidad de servicio y la productividad de las campañas de televentas y atención al cliente.
+    \item Evaluar las condiciones laborales, capacitación y clima organizacional que podrían influir en la permanencia del personal.
+    \item Proponer estrategias de mejora continua orientadas a la retención del talento humano y a reducir este índice de rotación.
+\end{itemize}
+
+\end{document}
