@@ -17,11 +17,7 @@
              ╚══════╝ ╚═╝ ╚═╝  ╚═╝ ╚═╝ ╚══════╝ ╚═╝
 ```
 </div>
-<!-- LOGO DEL INSTITUTO -->
-<div align="center">
-  <br>
-  <img src="docs/img/logo.png" alt="Tecsup" width="180" height="180" style="border-radius: 50%; border: 3px solid #666; margin-bottom: 20px;"/>
-</div>
+
 # Propuesta de Implementación de un Sistema de Mejora Continua en VERKOOP S.R.L. 📈
 
 Este repositorio contiene el código fuente en LaTeX y los recursos gráficos del trabajo grupal correspondiente al curso de **Calidad y Mejora Continua** del Instituto Tecnológico Superior TECSUP.
@@ -61,3 +57,9 @@ El documento está siendo redactado utilizando el formato estandarizado **APA 7m
 
 ### ¿Cómo compilar el proyecto?
 Si deseas compilar este proyecto localmente, asegúrate de tener instalada una distribución de LaTeX (como TeX Live o MiKTeX) y compilar el archivo principal `.tex`. También es totalmente compatible con editores en la nube como **Overleaf**.
+
+<!-- LOGO DEL INSTITUTO -->
+<div align="center">
+  <br>
+  <img src="docs/img/logo.png" alt="Tecsup" width="180" height="180" style="border-radius: 50%; border: 3px solid #666; margin-bottom: 20px;"/>
+</div>
