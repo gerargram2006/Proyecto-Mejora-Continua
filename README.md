@@ -58,6 +58,9 @@ El documento está siendo redactado utilizando el formato estandarizado **APA 7m
 ### ¿Cómo compilar el proyecto?
 Si deseas compilar este proyecto localmente, asegúrate de tener instalada una distribución de LaTeX (como TeX Live o MiKTeX) y compilar el archivo principal `.tex`. También es totalmente compatible con editores en la nube como **Overleaf**.
 
+### 📺 Guía para instalar LaTeX en VSCode
+Para que todos los integrantes del grupo tengan el mismo entorno, sigue esta guía en video: [Instalar LaTeX en Visual Studio Code (VS Code)](https://www.youtube.com/watch?v=9w7eb56bF7Y&t=29s). Te permitirá compilar y visualizar el documento sin salir de VSCode.
+
 <!-- LOGO DEL INSTITUTO -->
 <div align="center">
   <br>
