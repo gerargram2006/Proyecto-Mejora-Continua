@@ -61,6 +61,8 @@ Si deseas compilar este proyecto localmente, asegúrate de tener instalada una d
 ### 📺 Guía para instalar LaTeX en VSCode
 Para que todos los integrantes del grupo tengan el mismo entorno, sigue esta guía en video: [Instalar LaTeX en Visual Studio Code (VS Code)](https://www.youtube.com/watch?v=9w7eb56bF7Y&t=29s). Te permitirá compilar y visualizar el documento sin salir de VSCode.
 
+*Créditos del tutorial:* Canal de YouTube **Ayudantías**.
+
 ## 🏆 Créditos
 Este trabajo fue desarrollado por el **Grupo N° 5** del curso de **Calidad y Mejora Continua**, bajo la asesoría del docente **Ing. Cayra Sutta, Raúl Alexander**, y es presentado al **Instituto Tecnológico Superior TECSUP** (Arequipa - Perú, 2026-2) como parte del programa de **Diseño y Desarrollo de Software**.
 
