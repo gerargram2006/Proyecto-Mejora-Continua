@@ -66,3 +66,15 @@ Para que todos los integrantes del grupo tengan el mismo entorno, sigue esta gu�
   <br>
   <img src="docs/img/logo.png" alt="Tecsup" width="180" height="180" style="border-radius: 50%; border: 3px solid #666; margin-bottom: 20px;"/>
 </div>
+
+## 🏆 Créditos
+Este trabajo fue desarrollado por el **Grupo N° 5** del curso de **Calidad y Mejora Continua**, bajo la asesoría del docente **Ing. Cayra Sutta, Raúl Alexander**, y es presentado al **Instituto Tecnológico Superior TECSUP** (Arequipa - Perú, 2026-2) como parte del programa de **Diseño y Desarrollo de Software**.
+
+**Integrantes:**
+* Camma Baldeon, Gerar Rodrigo
+* Choquepuma Zea, Luis Brayan
+* Florez Merma, Hugo Ernesto
+* Llallacachi Salhua, Samuel Armando
+* Valdivia Lovon, Barry Jhon
+
+Agradecemos al Instituto Tecnológico Superior TECSUP por su formación y acompañamiento académico, y a **VERKOOP Soluciones y Servicios Generales S.R.L.** por abrirnos las puertas y permitirnos realizar este estudio en su organización.
