@@ -10,11 +10,17 @@
 
 % ===== PAQUETES PARA LA CARÁTULA Y GRÁFICOS =====
 \usepackage{graphicx}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
 \usepackage{booktabs} % tablas profesionales
 \usepackage{longtable} % tablas que fluyen con el texto
 \usepackage{tikz} % para el borde de página
 \usetikzlibrary{positioning}
+
+% ===== COMPATIBILIDAD colortbl/array (columnas p, m, b) =====
+\makeatletter
+\providecommand{\insert@pcolumn}{\insert@column}
+\makeatother
 
 % ===== METADATOS APA7 =====
 \shorttitle{}
@@ -262,35 +268,50 @@ Elaborar una propuesta de implementación de un sistema de mejora continua que p
 A partir del diagnóstico de la problemática identificada en VERKOOP Soluciones y Servicios Generales S.R.L., el equipo realizó una sesión de lluvia de ideas con el objetivo de identificar las posibles causas del alto nivel de estrés en los asesores telefónicos. A continuación, se presentan las ideas generadas:
 
 {\singlespacing
-\begin{longtable}{@{}c p{12.5cm}@{}}
-    \caption{Ideas generadas en la lluvia de ideas} \label{tab:lluviadeideas}\\
-    \toprule
-    \textbf{N°} & \textbf{Idea} \\
-    \midrule
-    \endfirsthead
-    \toprule
-    \textbf{N°} & \textbf{Idea} \\
-    \midrule
-    \endhead
-    1 & Metas de venta y atención muy ajustadas en el tiempo. \\
-    2 & Sobrecarga de llamadas asignadas por turno. \\
-    3 & Falta de pausas adecuadas durante la jornada laboral. \\
-    4 & Puestos de trabajo compartidos entre varios asesores. \\
-    5 & Desorden en el área de trabajo (documentos y materiales). \\
-    6 & Guiones de venta difíciles de ubicar rápidamente. \\
-    7 & Ambiente físico incómodo (ruido, espacio reducido). \\
-    8 & Presión constante por el cumplimiento de KPIs. \\
-    9 & Clima laboral tenso en los turnos de mayor exigencia. \\
-    10 & Alto índice de ausentismo del personal. \\
-    11 & Alta rotación de asesores telefónicos. \\
-    12 & Falta de capacitación continua en manejo de estrés y objeciones. \\
-    13 & Comunicación deficiente entre supervisores y asesores. \\
-    14 & Falta de reconocimiento o incentivos al desempeño. \\
-    15 & Errores frecuentes durante las llamadas por presión y desorganización. \\
-    16 & Disminución en la calidad de la atención al cliente. \\
-    17 & Caída en la productividad de las campañas. \\
-    \bottomrule
-\end{longtable}
+\begin{table}[H]
+    \centering
+    \caption{Ideas generadas en la lluvia de ideas} \label{tab:lluviadeideas}
+    \begin{tabular}{|c|p{12.5cm}|}
+        \hline
+        \rowcolor[HTML]{B4C6E7}
+        \multicolumn{1}{|c|}{\textbf{ITEM}} & \multicolumn{1}{c|}{\textbf{IDEAS / PROBLEMÁTICA}} \\
+        \hline
+        1 & Metas de venta y atención muy ajustadas en el tiempo. \\
+        \hline
+        2 & Sobrecarga de llamadas asignadas por turno. \\
+        \hline
+        3 & Falta de pausas adecuadas durante la jornada laboral. \\
+        \hline
+        4 & Puestos de trabajo compartidos entre varios asesores. \\
+        \hline
+        5 & Desorden en el área de trabajo (documentos y materiales). \\
+        \hline
+        6 & Guiones de venta difíciles de ubicar rápidamente. \\
+        \hline
+        7 & Ambiente físico incómodo (ruido, espacio reducido). \\
+        \hline
+        8 & Presión constante por el cumplimiento de KPIs. \\
+        \hline
+        9 & Clima laboral tenso en los turnos de mayor exigencia. \\
+        \hline
+        10 & Alto índice de ausentismo del personal. \\
+        \hline
+        11 & Alta rotación de asesores telefónicos. \\
+        \hline
+        12 & Falta de capacitación continua en manejo de estrés y objeciones. \\
+        \hline
+        13 & Comunicación deficiente entre supervisores y asesores. \\
+        \hline
+        14 & Falta de reconocimiento o incentivos al desempeño. \\
+        \hline
+        15 & Errores frecuentes durante las llamadas por presión y desorganización. \\
+        \hline
+        16 & Disminución en la calidad de la atención al cliente. \\
+        \hline
+        17 & Caída en la productividad de las campañas. \\
+        \hline
+    \end{tabular}
+\end{table}
 }
 
 \raggedright
