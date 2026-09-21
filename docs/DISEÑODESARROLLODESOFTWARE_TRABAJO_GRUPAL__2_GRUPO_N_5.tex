@@ -11,6 +11,12 @@
 % ===== PAQUETES PARA LA CARÁTULA Y GRÁFICOS =====
 \usepackage{graphicx}
 \usepackage[table]{xcolor}
+% Colores utilizados en el diagrama de afinidad.
+\definecolor{cNivel1}{HTML}{D9EAF7}
+\definecolor{cNivel2}{HTML}{E2F0D9}
+\definecolor{cNivel3superv}{HTML}{FCE4D6}
+\definecolor{cNivel3soporte}{HTML}{FFF2CC}
+\definecolor{cNivel4}{HTML}{E4DFEC}
 \usepackage{tabularx}
 \usepackage{booktabs} % tablas profesionales
 \usepackage{longtable} % tablas que fluyen con el texto
@@ -329,17 +335,79 @@ A partir del diagnóstico de la problemática identificada en VERKOOP Soluciones
 
 \subsection{Diagramas de Afinidad}
 
-\begin{figure}[H]
-    \centering
-    \caption{Diagrama de Afinidad de la Problemática}
-    \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/DiagramaAfinidad.png}
+\begin{table}[H]
+\centering
+\caption{\textit{Diagrama de afinidad}}
+\label{tab:diagrama_afinidad}
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{@{} r >{\raggedright\arraybackslash}X @{}}
+\toprule
 
-    \vspace{0.2cm}
-    \raggedright
-    \textit{Nota.} Agrupación por afinidad de las causas del estrés laboral en VERKOOP Soluciones y Servicios Generales S.R.L., clasificadas en carga laboral, condiciones del puesto, clima y personal, comunicación y consecuencias operativas. Elaboración propia.
-    \label{fig:diagramaafinidad}
-\end{figure}
+% --- Carga laboral y metas ---
+\rowcolor{cNivel1}
+\multicolumn{2}{c}{\bfseries CARGA LABORAL Y METAS} \\
+\midrule
+1. & Metas muy ajustadas en el tiempo. \\
+\hline
+2. & Sobrecarga de llamadas por turno. \\
+\hline
+3. & Falta de pausas adecuadas. \\
+\hline
+4. & Presión por cumplimiento de KPIs. \\
+\midrule
+
+% --- Organización del puesto de trabajo ---
+\rowcolor{cNivel2}
+\multicolumn{2}{c}{\bfseries ORGANIZACIÓN DEL PUESTO DE TRABAJO} \\
+\midrule
+1. & Puestos compartidos. \\
+\hline
+2. & Desorden en el área de trabajo. \\
+\hline
+3. & Guiones difíciles de ubicar. \\
+\hline
+4. & Ambiente físico incómodo. \\
+\midrule
+
+% --- Gestión del personal y clima laboral ---
+\rowcolor{cNivel3superv}
+\multicolumn{2}{c}{\bfseries GESTIÓN DEL PERSONAL Y CLIMA LABORAL} \\
+\midrule
+1. & Clima laboral tenso. \\
+\hline
+2. & Alto ausentismo. \\
+\hline
+3. & Alta rotación de personal. \\
+\hline
+4. & Falta de reconocimiento. \\
+\midrule
+
+% --- Comunicación y capacitación ---
+\rowcolor{cNivel3soporte}
+\multicolumn{2}{c}{\bfseries COMUNICACIÓN Y CAPACITACIÓN} \\
+\midrule
+1. & Falta de capacitación continua. \\
+\hline
+2. & Comunicación deficiente supervisor-asesor. \\
+\midrule
+
+% --- Consecuencias operativas ---
+\rowcolor{cNivel4}
+\multicolumn{2}{c}{\bfseries CONSECUENCIAS OPERATIVAS} \\
+\midrule
+1. & Errores frecuentes en llamadas. \\
+\hline
+2. & Disminución en calidad de atención. \\
+\hline
+3. & Caída en la productividad. \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\begin{minipage}{\textwidth}
+\vspace{4pt}
+{\fontsize{12}{10}\selectfont \textit{Nota.} Agrupación por afinidad de las causas identificadas del estrés laboral en VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.}
+\end{minipage}
+\end{table}
 
 
 
