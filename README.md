@@ -22,33 +22,21 @@
 
 Este repositorio contiene el código fuente en LaTeX y los recursos gráficos del trabajo grupal correspondiente al curso de **Calidad y Mejora Continua** del Instituto Tecnológico Superior TECSUP.
 
-## 👥 Equipo de Trabajo (Grupo N° 5)
-* Camma Baldeon, Gerar Rodrigo
-* Choquepuma Zea, Luis Brayan
-* Florez Merma, Hugo Ernesto
-* Llallacachi Salhua, Samuel Armando
-* Valdivia Lovon, Barry Jhon
+## 📋 Estructura del Documento Actual
+Actualmente, el documento LaTeX abarca hasta el **Capítulo II: Diagnóstico Situacional de la Empresa**, con una estructura formal que incluye:
+* **Índices automáticos:** Tabla de contenidos, Índice de Tablas e Índice de Figuras.
+* **Capítulo I: Generalidades de la Empresa**
+  1. Descripción de la empresa, Organigrama, Identidad Corporativa.
+  2. Problemática y Objetivos generales y específicos.
+* **Capítulo II: Diagnóstico Situacional de la Empresa**
+  1. **Procesos de la Empresa:** Diagramas de bloques, flujo de procesos y mapa de procesos.
+  2. **Lluvia de ideas:** Tabla estructurada con los problemas causantes de estrés.
+  3. **Diagramas de Afinidad:** Agrupación y clasificación de los problemas identificados.
+* **Bibliografía:** Referencias formateadas bajo los lineamientos APA 7ma Edición.
 
-**Docente:** Ing. Cayra Sutta, Raúl Alexander  
-**Sede:** Arequipa - Perú (2026-2)
+*(Nota: Las secciones de Introducción, Capítulos III y IV, Conclusiones, Recomendaciones y Anexos se encuentran en la estructura del documento pero comentadas a la espera de contenido en los próximos entregables).*
 
-## 📝 Descripción del Proyecto
-El proyecto propone el diseño de un sistema de mejora continua para **VERKOOP Soluciones y Servicios Generales S.R.L.**, un Call Center especializado en campañas de ventas y atención al cliente. 
-
-Se aborda como problemática principal la **constante rotación de personal**, un factor que impacta directamente en:
-* Aumento de costos de selección y capacitación.
-* Disminución de la calidad del servicio brindado.
-* Reducción en la productividad de las campañas.
-
-## 🗂️ Estructura del Documento Actual
-Actualmente, el documento LaTeX abarca el **Capítulo I: Generalidades de la Empresa**, el cual incluye:
-1. **Descripción de la empresa:** Reseña histórica, servicios (televentas, soporte, retención, etc.).
-2. **Organigrama:** Estructura jerárquica de la organización.
-3. **Misión, Visión y Valores:** Identidad corporativa.
-4. **Problemática:** Definición del problema de la rotación del personal.
-5. **Objetivos:** Objetivo general (analizar causas y proponer estrategias de retención) y objetivos específicos.
-
-## 🛠️ Aspectos Técnicos del Repositorio (LaTeX)
+## 🛠 Aspectos Técnicos del Repositorio (LaTeX)
 El documento está siendo redactado utilizando el formato estandarizado **APA 7ma Edición** con adaptaciones específicas a la guía de proyectos de TECSUP:
 * **Márgenes:** Izquierdo 3.0 cm, el resto 2.5 cm.
 * **Fuente:** Times New Roman, 12 pt.
