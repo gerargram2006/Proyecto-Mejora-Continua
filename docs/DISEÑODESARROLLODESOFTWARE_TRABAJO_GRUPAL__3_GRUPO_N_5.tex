@@ -23,6 +23,21 @@
 \usepackage{tikz} % para el borde de página
 \usetikzlibrary{positioning}
 
+% ===== FORMATO DE MÁRGENES Y PÁGINA =====
+\geometry{margin=2.5cm} % Respetar formato 2.5
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhead{} % Quita encabezados
+\fancyfoot[C]{\thepage} % Número de página abajo centrado
+\renewcommand{\headrulewidth}{0pt} % Quita la línea del encabezado
+
+% ===== NOMBRES EN MAYÚSCULAS PARA ÍNDICES =====
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{ÍNDICE}
+  \renewcommand{\listfigurename}{ÍNDICE DE FIGURAS}
+  \renewcommand{\listtablename}{ÍNDICE DE TABLAS}
+}
+
 % ===== COMPATIBILIDAD colortbl/array (columnas p, m, b) =====
 \makeatletter
 \providecommand{\insert@pcolumn}{\insert@column}
@@ -170,6 +185,30 @@ En VERKOOP Soluciones y Servicios Generales S.R.L. somos un Call center especial
 
 Cuenta con un equipo altamente capacitado, con una infraestructura moderna y una organización interna sólida, diseñada para responder a los más altos estándares del mercado.
 
+% === FOTOS DEL LOCAL O EMPRESA (Estructura comentada para añadir luego) ===
+% \begin{figure}[H]
+%     \centering
+%     \caption{Instalaciones de la Empresa}
+%     \vspace{0.2cm}
+%     % \includegraphics[width=0.8\linewidth]{img/foto_empresa_1.png}
+%     \vspace{0.2cm}
+%     \raggedright
+%     \textit{Nota.} Fachada principal y área de atención al cliente de VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
+%     \label{fig:foto_empresa_1}
+% \end{figure}
+% 
+% \begin{figure}[H]
+%     \centering
+%     \caption{Área de Operaciones}
+%     \vspace{0.2cm}
+%     % \includegraphics[width=0.8\linewidth]{img/foto_empresa_2.png}
+%     \vspace{0.2cm}
+%     \raggedright
+%     \textit{Nota.} Espacio de trabajo de los asesores telefónicos en el Call Center. Elaboración propia.
+%     \label{fig:foto_empresa_2}
+% \end{figure}
+% ==========================================================================
+
 \subsubsection{Organigrama}
 
 \begin{figure}[H]
@@ -240,6 +279,8 @@ Elaborar una propuesta de implementación de un sistema de mejora continua que p
 
 \subsubsection{Diagrama de bloques de productos o servicios ofrecidos por la empresa}
 
+El diagrama de bloques representa de manera sencilla las principales etapas que intervienen en la elaboración de un producto o prestación de un servicio. Mediante bloques conectados secuencialmente, permite mostrar desde la entrada de materiales o información hasta la obtención del producto final. Harrington (1993) plantea este tipo de representación como una forma general de visualizar la secuencia de un proceso y sus principales actividades.
+
 \begin{figure}[H]
     \centering
     \caption{Diagrama de Bloques de la Empresa}
@@ -254,6 +295,8 @@ Elaborar una propuesta de implementación de un sistema de mejora continua que p
 
 \subsubsection{Diagrama de flujo de los procesos de la empresa}
 
+El diagrama de flujo es una representación gráfica que muestra las actividades de un proceso siguiendo su orden de ejecución. Incluye operaciones, decisiones, movimientos y demás pasos necesarios para comprender cómo se desarrolla un trabajo. Harrington (1993) señala que el diagrama de flujo constituye una ``representación gráfica del proceso'', permitiendo visualizar su secuencia y las relaciones entre sus actividades.
+
 \begin{figure}[H]
     \centering
     \caption{Diagrama de Flujo de la Empresa}
@@ -267,6 +310,8 @@ Elaborar una propuesta de implementación de un sistema de mejora continua que p
 \end{figure}
 
 \subsubsection{Mapa de procesos}
+
+El mapa de procesos es una representación general de los procesos que conforman una organización y de la relación existente entre ellos. Permite distinguir los procesos que orientan la gestión, los relacionados con la realización del producto o servicio y aquellos que brindan soporte. Pérez Fernández de Velasco (2012) sostiene que identificar los procesos y definir sus interacciones conduce a elaborar el mapa de procesos.
 
 \begin{figure}[H]
     \centering
@@ -486,7 +531,11 @@ ASQ. (s.f.). \textit{Diagrama de Pareto}. American Society for Quality. \url{htt
 
 Gobierno de Aragón. (2020, 21 de septiembre). \textit{Lluvia de ideas}. \url{https://www.aragon.es/w/lluvia-de-ideas}
 
+Harrington, H. J. (1993). \textit{Mejoramiento de los procesos de la empresa}. McGraw-Hill. \url{https://search.worldcat.org/es/title/mejoramiento-de-los-procesos-de-la-empresa/oclc/318283180}
+
 Kaizen Institute. (s.f.). \textit{Guía definitiva sobre la metodología 5S y su implementación}. \url{https://kaizen.com/es/insights-es/guia-definitiva-5s-formacion/}
+
+Pérez Fernández de Velasco, J. A. (2012). \textit{Gestión por procesos} (5.ª ed.). ESIC Editorial. \url{https://www.esic.edu/editorial/producto/gestion-por-procesos}
 
 Tractian. (2026, 7 de julio). \textit{5W2H: qué es, cómo funciona y cómo usar}. \url{https://tractian.com/es/blog/5w2h-que-es}
 
