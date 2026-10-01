@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, babel}
+\usepackage[margin=1in]{geometry}
+
+% Definición de estilos separada para evitar errores de sintaxis al compilar
+\tikzset{
+    startstop/.style={rectangle, rounded corners, draw=gray, thin, minimum width=3.2cm, minimum height=1.2cm, text width=3cm, align=center, font=\small, fill=blue!20},
+    process/.style={rectangle, rounded corners, draw=gray, thin, minimum width=3.2cm, minimum height=1.2cm, text width=3cm, align=center, font=\small, fill=gray!20},
+    arrow/.style={thick, ->, >=stealth, draw=black!70}
+}
+
+\begin{document}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[node distance=1.2cm and 0.8cm]
+
+        % ==========================================
+        % FILA 1: De Izquierda a Derecha
+        % ==========================================
+        \node (inicio) [startstop] {Inicio};
+        \node (asigna) [process, right=of inicio] {GTR asigna llamada al asesor};
+        \node (presenta) [process, right=of asigna] {Se presenta y aplica guion de venta};
+        \node (resuelve) [process, right=of presenta] {Resuelve dudas u objeciones};
+
+        % ==========================================
+        % FILA 2: De Derecha a Izquierda (Retorno)
+        % ==========================================
+        \node (tomadatos) [process, below=of resuelve] {Se toman y validan datos del cliente};
+        \node (registra) [process, left=of tomadatos] {Se registra la venta en el sistema};
+        \node (procesa) [process, left=of registra] {Procesamiento y validación (Back Office)};
+        \node (fin) [startstop, left=of procesa] {Fin};
+
+        % ==========================================
+        % CONEXIONES Y FLECHAS
+        % ==========================================
+
+        % Flechas de la primera fila
+        \draw [arrow] (inicio) -- (asigna);
+        \draw [arrow] (asigna) -- (presenta);
+        \draw [arrow] (presenta) -- (resuelve);
+
+        % Flecha que baja de la fila 1 a la fila 2
+        \draw [arrow] (resuelve) -- (tomadatos);
+
+        % Flechas de la segunda fila
+        \draw [arrow] (tomadatos) -- (registra);
+        \draw [arrow] (registra) -- (procesa);
+        \draw [arrow] (procesa) -- (fin);
+
+    \end{tikzpicture}
+\end{figure}
+
+\end{document}

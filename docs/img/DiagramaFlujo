@@ -1,0 +1,97 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, babel}
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{tikzpicture}[
+        startstop/.style={rectangle, rounded corners, draw=gray, thin, minimum width=2.5cm, minimum height=0.8cm, text centered, font=\small, fill=blue!20},
+        process/.style={rectangle, draw=gray, thin, minimum width=3.5cm, minimum height=1.2cm, text centered, text width=3.2cm, font=\small, fill=gray!20},
+        decision/.style={diamond, draw=gray, thin, aspect=2, minimum width=4cm, minimum height=1.5cm, text centered, text width=2.5cm, font=\scriptsize, fill=orange!20},
+        arrow/.style={thick, ->, >=stealth, draw=black!70}
+    ]
+
+        % Fondo de los encabezados (Colores planos para coincidir con la estética)
+        \draw[thick, fill=blue!50] (-1.5, 0) rectangle (0, -3);
+        \draw[thick, fill=red!50] (-1.5, -3) rectangle (0, -11);
+        \draw[thick, fill=green!50] (-1.5, -11) rectangle (0, -15);
+
+        % Bordes principales del diagrama horizontal
+        \draw[thick] (-1.5, 0) rectangle (30, -15);
+        \draw[thick] (0, 0) -- (0, -15); % Línea divisoria de los encabezados
+        \draw[thick] (0, -3) -- (30, -3); % Divisor GTR / Asesor
+        \draw[thick] (0, -11) -- (30, -11); % Divisor Asesor / Back Office
+
+        % Textos de los encabezados rotados
+        \node[rotate=90] at (-0.75, -1.5) {\textcolor{black}{\textbf{Sistema}}};
+        \node[rotate=90] at (-0.75, -7) {\textcolor{black}{\textbf{Agentes}}};
+        \node[rotate=90] at (-0.75, -13) {\textcolor{black}{\textbf{Administracion}}};
+
+        % ==========================================
+        % NODOS DEL DIAGRAMA
+        % ==========================================
+
+        % Carril GTR
+        \node (inicio) at (2, -1.5) [startstop] {Inicio};
+        \node (asigna) at (6.5, -1.5) [process] {GTR asigna llamada al asesor disponible};
+
+        % Carril Asesor
+        \node (contesta) at (6.5, -5.5) [decision] {¿El cliente contesta?};
+        \node (fallido) at (6.5, -9.5) [process] {Se registra el intento fallido (sin contacto)};
+
+        \node (presenta) at (11, -5.5) [process] {Se presenta y aplica el guion de venta};
+        \node (resuelve) at (15.5, -5.5) [process] {Resuelve dudas u objeciones};
+
+        \node (acepta) at (20, -5.5) [decision] {¿El cliente acepta la oferta?};
+        \node (sinventa) at (20, -9.5) [process] {Se registra la gestión sin venta};
+
+        \node (tomadatos) at (24.5, -5.5) [process] {Se toman y validan datos del cliente};
+        \node (registra) at (24.5, -8.5) [process] {Se registra la venta en el sistema};
+
+        % Carril Back Office
+        \node (procesa) at (24.5, -13) [process] {Procesamiento y validación};
+        \node (fin) at (28.5, -13) [startstop] {Fin};
+
+        % ==========================================
+        % CONEXIONES Y FLECHAS
+        % ==========================================
+
+        % Flujo principal superior
+        \draw [arrow] (inicio) -- (asigna);
+        \draw [arrow] (asigna) -- (contesta);
+
+        % Decisiones y flujo central
+        \draw [arrow] (contesta) -- node[right, yshift=0.1cm] {No} (fallido);
+        \draw [arrow] (contesta) -- node[above] {Sí} (presenta);
+
+        \draw [arrow] (presenta) -- (resuelve);
+        \draw [arrow] (resuelve) -- (acepta);
+
+        \draw [arrow] (acepta) -- node[right, yshift=0.1cm] {No} (sinventa);
+        \draw [arrow] (acepta) -- node[above] {Sí} (tomadatos);
+
+        \draw [arrow] (tomadatos) -- (registra);
+        \draw [arrow] (registra) -- (procesa);
+        \draw [arrow] (procesa) -- (fin);
+
+        % ==========================================
+        % RUTAS DE RETORNO AL INICIO
+        % ==========================================
+
+        % La flecha del intento fallido baja y se une a la línea de retorno
+        \draw [draw=black!70, thick] (fallido.south) -- (6.5, -10.5);
+
+        % La flecha de sin venta traza la ruta completa de regreso hacia "Inicio"
+        \draw [arrow] (sinventa.south) -- (20, -10.5) -- (0.5, -10.5) -- (0.5, -1.5) -- (inicio.west);
+
+    \end{tikzpicture}
+    }
+\end{figure}
+
+\end{document}
