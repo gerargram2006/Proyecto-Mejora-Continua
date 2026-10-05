@@ -34,7 +34,7 @@ Actualmente, el documento LaTeX abarca hasta el **Capítulo II: Diagnóstico Sit
   3. **Diagramas de Afinidad:** Agrupación y clasificación de los problemas identificados.
 * **Bibliografía:** Referencias formateadas bajo los lineamientos APA 7ma Edición.
 
-*(Nota: Las secciones de Introducción, Capítulos III y IV, Conclusiones y Recomendaciones se encuentran en la estructura del documento pero comentadas a la espera de contenido en los próximos entregables. La sección de **Anexos** ya está habilitada con los espacios reservados para las fotos, lista para completar).*
+*(Nota: Las secciones de Introducción, Capítulos III y IV, Conclusiones y Recomendaciones se encuentran en la estructura del documento pero comentadas a la espera de contenido en los próximos entregables. La sección de **Anexos** se encuentra completamente habilitada e incluye el registro fotográfico de las instalaciones de la empresa y puestos de trabajo).*
 
 ## 🛠 Aspectos Técnicos del Repositorio (LaTeX)
 El documento está siendo redactado utilizando el formato estandarizado **APA 7ma Edición** con adaptaciones específicas a la guía de proyectos de TECSUP:
