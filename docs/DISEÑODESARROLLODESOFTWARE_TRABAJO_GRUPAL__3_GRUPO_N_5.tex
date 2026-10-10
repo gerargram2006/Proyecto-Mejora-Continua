@@ -274,12 +274,52 @@ El diagrama de bloques representa de manera sencilla las principales etapas que 
 \begin{figure}[H]
     \centering
     \caption{Diagrama de Bloques de la Empresa}
-    \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/image.png}
+    \vspace{0.25cm}
+    \resizebox{\linewidth}{!}{
+    \begin{tikzpicture}[node distance=1.2cm and 0.8cm,
+        startstop/.style={rectangle, rounded corners, draw=gray, thin, minimum width=3.2cm, minimum height=1.2cm, text width=3cm, align=center, font=\small, fill=blue!20},
+        process/.style={rectangle, rounded corners, draw=gray, thin, minimum width=3.2cm, minimum height=1.2cm, text width=3cm, align=center, font=\small, fill=gray!20},
+        arrow/.style={thick, ->, >=stealth, draw=black!70}
+    ]
 
-    \vspace{0.2cm}
+        % ==========================================
+        % FILA 1: De Izquierda a Derecha
+        % ==========================================
+        \node (inicio) [startstop] {Inicio};
+        \node (asigna) [process, right=of inicio] {GTR asigna llamada al asesor};
+        \node (presenta) [process, right=of asigna] {Se presenta y aplica guion de venta};
+        \node (resuelve) [process, right=of presenta] {Resuelve dudas u objeciones};
+
+        % ==========================================
+        % FILA 2: De Derecha a Izquierda (Retorno)
+        % ==========================================
+        \node (tomadatos) [process, below=of resuelve] {Se toman y validan datos del cliente};
+        \node (registra) [process, left=of tomadatos] {Se registra la venta en el sistema};
+        \node (procesa) [process, left=of registra] {Procesamiento y validación (Back Office)};
+        \node (fin) [startstop, left=of procesa] {Fin};
+
+        % ==========================================
+        % CONEXIONES Y FLECHAS
+        % ==========================================
+
+        % Flechas de la primera fila
+        \draw [arrow] (inicio) -- (asigna);
+        \draw [arrow] (asigna) -- (presenta);
+        \draw [arrow] (presenta) -- (resuelve);
+
+        % Flecha que baja de la fila 1 a la fila 2
+        \draw [arrow] (resuelve) -- (tomadatos);
+
+        % Flechas de la segunda fila
+        \draw [arrow] (tomadatos) -- (registra);
+        \draw [arrow] (registra) -- (procesa);
+        \draw [arrow] (procesa) -- (fin);
+
+    \end{tikzpicture}
+    }
+    \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Representación por bloques del servicio de televentas en VERKOOP Soluciones y Servicios Generales S.R.L., mostrando el flujo de entrada de leads, ejecución de llamadas con guion y resultado final de la gestión. Elaboración propia.
+    \textit{Nota.} Representación por bloques del servicio de atención y televentas en VERKOOP Soluciones y Servicios Generales S.R.L., detallando el recorrido secuencial de las actividades operativas desde la asignación de llamadas por GTR hasta el cierre y validación en Back Office. Elaboración propia.
     \label{fig:diagramabloques}
 \end{figure}
 
@@ -542,7 +582,7 @@ El análisis se estructura bajo los parámetros de control estadístico de proce
 
 \begin{figure}[H]
     \centering
-    \caption{Diagrama de Bloques de la Empresa}
+    \caption{Distribución de Ventas Activas Mensuales de los Asesores}
     \vspace{0.2cm}
     \includegraphics[width=1.05\linewidth]{img/Grafico1Dato.png}
 
@@ -583,35 +623,83 @@ El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada 
 % TODO: Agregar contenido aquí
 
 \subsubsection{Diagrama de Ishikawa}
-% TODO: Agregar contenido aquí
+
+El diagrama de causa y efecto o diagrama de Ishikawa es una herramienta de análisis de causas que permite identificar y clasificar de forma sistemática los diversos factores que contribuyen a un problema operativo determinado. En la operación de VERKOOP Soluciones y Servicios Generales S.R.L., se estructuraron las causas fundamentales de las bajas conversiones, errores en llamadas y disminución de la productividad laboral a través de seis ejes analíticos: métodos y capacitación, materiales y herramientas, maquinaria y puestos de trabajo, mano de obra y clima laboral, medio ambiente y carga laboral, y medición y metas (ver Figura~\ref{fig:ishikawa}).
+
+\begin{figure}[H]
+    \centering
+    \caption{Diagrama de Causa y Efecto (Ishikawa) de las Consecuencias Operativas}
+    \vspace{0.25cm}
+    \includegraphics[width=\linewidth, keepaspectratio]{img/Ishikawa.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \textit{Nota.} Diagrama de espina de pescado que categoriza las causas primarias y secundarias asociadas a los errores frecuentes en llamadas, la caída en la calidad de atención y la disminución de la productividad en VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
+    \label{fig:ishikawa}
+\end{figure}
 
 \subsubsection{Diagrama de Pareto}
+
+El principio de Pareto establece que el 80\,\% de los problemas o defectos operacionales son generados por el 20\,\% de las causas raíz (principio de los pocos vitales frente a los muchos triviales). A partir del análisis cualitativo de Ishikawa, se realizó un levantamiento empírico de frecuencias sobre las fallas operativas registradas en la sala de operaciones durante el período evaluado, totalizando 320 incidencias (ver Figura~\ref{fig:tabla_pareto}).
+
+\begin{figure}[H]
+    \centering
+    \caption{Tabla de Frecuencia y Priorización de Causas Operativas}
+    \vspace{0.25cm}
+    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Pareto2.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \textit{Nota.} Distribución de frecuencias absolutas, relativas y acumuladas de las causas que originan demoras y deficiencias en el servicio de televentas de VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
+    \label{fig:tabla_pareto}
+\end{figure}
+
+Con base en la distribución de frecuencias se construyó el Diagrama de Pareto (ver Figura~\ref{fig:diagrama_pareto}), el cual evidencia que la causa C1 (``Desorden en el puesto / búsqueda de guiones'') con un 45.3\,\% y la causa C2 (``Falta de estandarización en plantillas/argumentarios'') con un 30.6\,\% concentran conjuntamente el 75.9\,\% del total de las deficiencias operativas. Por lo tanto, intervenir directamente en la organización del puesto y la estandarización documental permitirá mitigar la mayor parte de las pérdidas de productividad.
+
+\begin{figure}[H]
+    \centering
+    \caption{Diagrama de Pareto de las Causas de Deficiencias Operativas}
+    \vspace{0.25cm}
+    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Pareto1.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \textit{Nota.} Gráfico de Pareto que delimita la zona de ``pocos vitales'' mediante la curva acumulada y la línea de corte del 80\,\%, demostrando que el desorden del puesto y la falta de estandarización son los factores prioritarios a resolver. Elaboración propia.
+    \label{fig:diagrama_pareto}
+\end{figure}
+
+% ===================================================
+% CAPÍTULO IV
+% ===================================================
+\newpage
+\section{CAPÍTULO IV: PROPUESTAS DE MEJORA}
+
+% \subsection{Árbol de soluciones}
 % TODO: Agregar contenido aquí
 
-% % ===================================================
-% % CAPÍTULO IV
-% % ===================================================
-% \newpage
-% \section{CAPÍTULO IV: PROPUESTAS DE MEJORA}
-%
-% \subsection{Árbol de soluciones}
-% % TODO: Agregar contenido aquí
-%
 % \subsection{Eliminación de desperdicios aplicando Lean}
-% % TODO: Agregar contenido aquí
-%
-% \subsection{Metodología 5 `S''}
-% % TODO: Agregar contenido aquí
-%
+% TODO: Agregar contenido aquí
+
+\subsection{Metodología de las 5S}
+
+En atención a los resultados arrojados por el Diagrama de Pareto, donde el desorden en los puestos de trabajo y la carencia de herramientas estandarizadas explican el 75.9\,\% de las fallas, se formuló una propuesta de intervención basada en la metodología 5S (Seiri, Seiton, Seiso, Seiketsu y Shitsuke). El propósito fundamental consiste en transformar los puestos de trabajo —tanto físicos como digitales— en entornos ordenados, limpios y estandarizados que reduzcan drásticamente los tiempos muertos de los asesores telefónicos (ver Figura~\ref{fig:metodologia_5s}).
+
+\begin{figure}[H]
+    \centering
+    \caption{Plan de Implementación de la Metodología 5S en la Operación}
+    \vspace{0.25cm}
+    \includegraphics[width=0.98\linewidth, keepaspectratio]{img/5s.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \textit{Nota.} Matriz de aplicación operativa de las cinco fases de las 5S en VERKOOP Soluciones y Servicios Generales S.R.L., detallando las acciones específicas para puestos físicos y escritorios virtuales, así como los resultados esperados de la implementación. Elaboración propia.
+    \label{fig:metodologia_5s}
+\end{figure}
+
 % \subsection{Metodología 5W-2H}
-% % TODO: Agregar contenido aquí
-%
+% TODO: Agregar contenido aquí
+
 % \subsection{Diagrama de Gantt de la Propuesta}
-% % TODO: Agregar contenido aquí
-%
+% TODO: Agregar contenido aquí
+
 % \subsection{Presupuesto aproximado}
-% % TODO: Agregar contenido aquí
-%
+% TODO: Agregar contenido aquí
 \newpage
 % \phantomsection
 % \addcontentsline{toc}{section}{CONCLUSIONES}
