@@ -621,106 +621,109 @@ El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada 
 El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cronológica las operaciones principales e inspecciones que conforman el flujo de atención y venta telefónica en VERKOOP S.R.L., permitiendo visualizar con claridad la articulación entre los recursos documentales, los sistemas informáticos y la interacción directa con el cliente.
 
 \begin{figure}[H]
-    \centering
-    \caption{Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
-    \vspace{0.2cm}
-    \begin{tikzpicture}[
-    xscale=0.95, yscale=1.0,
-    op/.style={circle, draw=black, thick, minimum size=8mm, inner sep=0pt, font=\bfseries\small},
-    insp/.style={rectangle, draw=black, thick, minimum size=7.5mm, inner sep=0pt, font=\bfseries\small},
-    comb/.style={rectangle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
-    % ANCHO FIJO DE TEXTO PARA EVITAR SOBREPOSICIÓN
-    lbl/.style={font=\small\sffamily, anchor=west, align=left, text width=3.2cm},
+\centering
+\caption{Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
+\label{fig:dop_estructurado_verkoop}
+\vspace{0.2cm}
+% Reducimos la escala general a 0.85 para que las columnas muy separadas entren perfecto en la página A4
+\begin{tikzpicture}[
+    xscale=0.85, yscale=1.0,
+    op/.style={circle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
+    insp/.style={rectangle, draw=black, thick, minimum size=8mm, inner sep=0pt, font=\bfseries\small},
+    comb/.style={rectangle, draw=black, thick, minimum size=10.5mm, inner sep=0pt, font=\bfseries\footnotesize},
+    lbl/.style={font=\footnotesize\sffamily, anchor=west, align=left, text width=2.9cm},
     hdr/.style={font=\bfseries\small\sffamily, align=center}
 ]
 
     % ==========================================
-    % 1. CUADRO DE LEYENDA (SÍMBOLOS) - DERECHA
+    % 1. CUADRO DE LEYENDA (SÍMBOLOS) DESPLAZADO
     % ==========================================
-    \draw[thick, fill=white] (12.2, 5.2) rectangle (15.5, 2.7);
-    \node[font=\bfseries\small] at (13.85, 4.85) {\underline{Símbolos}};
+    % Se ubica entre x=15.0 y x=19.0 para no chocar con las etiquetas de la rama principal
+    \draw[thick, fill=white] (15.0, 5.5) rectangle (19.0, 2.4);
+    \node[font=\bfseries\small] at (17.0, 5.1) {\underline{Símbolos}};
     
-    \node[anchor=west, font=\small] at (12.4, 4.3) {Operación};
-    \draw[thick] (14.9, 4.3) circle (3.5mm);
+    \node[anchor=west, font=\small] at (15.2, 4.5) {Operación};
+    \draw[thick] (18.0, 4.5) circle (3.5mm);
     
-    \node[anchor=west, font=\small] at (12.4, 3.6) {Inspección};
-    \draw[thick] (14.6, 3.35) rectangle (15.2, 3.85);
+    \node[anchor=west, font=\small] at (15.2, 3.7) {Inspección};
+    \draw[thick] (17.65, 3.35) rectangle (18.35, 4.05);
     
-    \node[anchor=west, font=\small] at (12.4, 2.9) {Combinado};
-    \draw[thick] (14.6, 2.65) rectangle (15.2, 3.15);
-    \draw[thick] (14.9, 2.9) circle (2.2mm);
+    \node[anchor=west, font=\small] at (15.2, 2.9) {Combinado};
+    \draw[thick] (17.65, 2.55) rectangle (18.35, 3.25);
+    \draw[thick] (18.0, 2.9) circle (2.2mm);
 
 
     % ==========================================
-    % 2. ENCABEZADOS DE LAS RAMAS (SEPARACIÓN AMPLIA)
+    % 2. ENCABEZADOS DE LAS RAMAS (Separados por 5 unidades)
     % ==========================================
-    \node[hdr] at (0, 6.2) {Guiones y\\Plantillas};
-    \node[hdr] at (4.2, 6.2) {Sistemas y\\Aplicativo GTR};
-    \node[hdr] at (8.4, 6.2) {Contacto con\\el Cliente};
+    \node[hdr] at (0, 6.4) {Guiones y\\Plantillas};
+    \node[hdr] at (5.0, 6.4) {Sistemas y\\Aplicativo GTR};
+    \node[hdr] at (10.0, 6.4) {Contacto con\\el Cliente};
 
 
     % ==========================================
-    % 3. RAMA IZQUIERDA (Guiones y Plantillas)
+    % 3. RAMA IZQUIERDA (Guiones y Plantillas) en x=0
     % ==========================================
-    \draw[thick] (0, 5.6) -- (0, 5.0);
+    \draw[thick] (0, 5.8) -- (0, 5.0);
     \node (i3) [insp] at (0, 4.6) {3};
-    \node[lbl] at (0.45, 4.6) {Revisión de guion};
+    % El texto inicia exactamente 0.6 unidades a la derecha del centro (0.6)
+    \node[lbl] at (0.6, 4.6) {Revisión de guion};
 
     % Conexión horizontal hacia la rama central
-    \draw[thick] (0, 4.2) -- (0, 3.2) -- (4.2, 3.2);
+    \draw[thick] (0, 4.2) -- (0, 3.2) -- (5.0, 3.2);
 
 
     % ==========================================
-    % 4. RAMA CENTRAL (Sistemas GTR)
+    % 4. RAMA CENTRAL (Sistemas GTR) en x=5.0
     % ==========================================
-    \draw[thick] (4.2, 5.6) -- (4.2, 5.0);
-    \node (i2) [insp] at (4.2, 4.6) {2};
-    \node[lbl] at (4.65, 4.6) {Validación de accesos};
+    \draw[thick] (5.0, 5.8) -- (5.0, 5.0);
+    \node (i2) [insp] at (5.0, 4.6) {2};
+    \node[lbl] at (5.6, 4.6) {Validación de\\accesos};
 
-    \draw[thick] (4.2, 4.2) -- (4.2, 3.6);
-    \node (o2) [op] at (4.2, 3.2) {2};
-    \node[lbl] at (4.65, 3.2) {Apertura de ficha GTR};
+    \draw[thick] (5.0, 4.2) -- (5.0, 3.6);
+    \node (o2) [op] at (5.0, 3.2) {2};
+    \node[lbl] at (5.6, 3.2) {Apertura de\\ficha GTR};
 
     % Conexión horizontal hacia la rama principal
-    \draw[thick] (4.2, 2.8) -- (4.2, 2.0) -- (8.4, 2.0);
+    \draw[thick] (5.0, 2.8) -- (5.0, 2.0) -- (10.0, 2.0);
 
 
     % ==========================================
-    % 5. RAMA PRINCIPAL DERECHA (Atención / Venta)
+    % 5. RAMA PRINCIPAL DERECHA (Atención / Venta) en x=10.0
     % ==========================================
-    \draw[thick] (8.4, 5.6) -- (8.4, 5.0);
-    \node (i1) [insp] at (8.4, 4.6) {1};
-    \node[lbl] at (8.85, 4.6) {Verificación de datos};
+    \draw[thick] (10.0, 5.8) -- (10.0, 5.0);
+    \node (i1) [insp] at (10.0, 4.6) {1};
+    \node[lbl] at (10.6, 4.6) {Verificación de\\datos};
 
-    \draw[thick] (8.4, 4.2) -- (8.4, 3.6);
-    \node (o1) [op] at (8.4, 3.2) {1};
-    \node[lbl] at (8.85, 3.2) {Presentación de oferta};
+    \draw[thick] (10.0, 4.2) -- (10.0, 3.6);
+    \node (o1) [op] at (10.0, 3.2) {1};
+    \node[lbl] at (10.6, 3.2) {Presentación de\\oferta};
 
-    \draw[thick] (8.4, 2.8) -- (8.4, 2.0);
+    \draw[thick] (10.0, 2.8) -- (10.0, 1.725);
 
-    % --- ACTIVIDADES COMBINADAS Y FINALES ---
-    \node (c1) [comb] at (8.4, 1.2) {1};
-    \draw[thick] (8.4, 1.2) circle (2.8mm);
-    \node[lbl] at (8.85, 1.2) {Manejo de objeciones};
+    % --- ACTIVIDADES COMBINADAS CON DECIMALES ---
+    \node (c1) [comb] at (10.0, 1.2) {1.1};
+    \draw[thick] (10.0, 1.2) circle (3.8mm);
+    \node[lbl] at (10.7, 1.2) {Manejo de\\objeciones};
 
-    \draw[thick] (8.4, 0.8) -- (8.4, 0.2);
-    \node (o3) [op] at (8.4, -0.2) {3};
-    \node[lbl] at (8.85, -0.2) {Cierre y toma de datos};
+    \draw[thick] (10.0, 0.675) -- (10.0, 0.225);
+    \node (o3) [op] at (10.0, -0.2) {3};
+    \node[lbl] at (10.6, -0.2) {Cierre y toma\\de datos};
 
-    \draw[thick] (8.4, -0.6) -- (8.4, -1.2);
-    \node (c2) [comb] at (8.4, -1.6) {2};
-    \draw[thick] (8.4, -1.6) circle (2.8mm);
-    \node[lbl] at (8.85, -1.6) {Auditoría y registro final};
+    \draw[thick] (10.0, -0.625) -- (10.0, -1.075);
+    \node (c2) [comb] at (10.0, -1.6) {1.2};
+    \draw[thick] (10.0, -1.6) circle (3.8mm);
+    \node[lbl] at (10.7, -1.6) {Auditoría y\\registro final};
 
-    % Fin del proceso
-    \draw[thick] (8.4, -2.0) -- (8.4, -2.6);
-    \node[font=\bfseries\small\sffamily] at (8.4, -2.9) {SERVICIO FINAL};
+    % --- SERVICIO FINAL ---
+    \draw[thick] (10.0, -2.125) -- (10.0, -2.7);
+    \node[font=\bfseries\small\sffamily] at (10.0, -3.0) {SERVICIO FINAL};
 
 
     % ==========================================
-    % 6. TABLA DE RESUMEN - INFERIOR IZQUIERDA
+    % 6. TABLA DE RESUMEN
     % ==========================================
-    \node[anchor=south west, inner sep=0pt] at (-0.5, -2.8) {
+    \node[anchor=south west, inner sep=0pt] at (-0.5, -3.0) {
         \begin{tabular}{|l|c|}
         \hline
         \multicolumn{2}{|c|}{\textbf{Tabla de resumen}} \\ \hline
@@ -732,12 +735,11 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
         \end{tabular}
     };
 
-    \end{tikzpicture}
+\end{tikzpicture}
 
-    \vspace{0.2cm}
-    \raggedright
-    \textit{Nota.} Representación esquemática de la secuencia de operaciones, inspecciones y actividades combinadas en el proceso de atención y ventas de VERKOOP S.R.L., incluyendo el resumen consolidado de actividades. Elaboración propia.
-    \label{fig:dop_estructurado_verkoop}
+\vspace{0.2cm}
+\raggedright
+\textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades. Elaboración propia.
 \end{figure}
 
 %FIN DE DOP
