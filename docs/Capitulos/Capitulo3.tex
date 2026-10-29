@@ -1,0 +1,277 @@
+\documentclass[stu,12pt,floatsintext,a4paper]{apa7}
+
+% ===== IDIOMA Y CODIFICACIÓN =====
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla, es-noquoting]{babel} % 'es-tabla' nombra las tablas según APA, es-noquoting previene conflictos con TikZ
+\usepackage[T1]{fontenc}
+
+% ===== FUENTE (Times New Roman equivalente para APA 7) =====
+\usepackage{mathptmx}
+
+% ===== PAQUETES PARA LA CARÁTULA Y GRÁFICOS =====
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+% Colores utilizados en el diagrama de afinidad.
+\definecolor{cNivel1}{HTML}{D9EAF7}
+\definecolor{cNivel2}{HTML}{E2F0D9}
+\definecolor{cNivel3superv}{HTML}{FCE4D6}
+\definecolor{cNivel3soporte}{HTML}{FFF2CC}
+\definecolor{cNivel4}{HTML}{E4DFEC}
+\usepackage{tabularx}
+\usepackage{booktabs} % tablas profesionales
+\usepackage{longtable} % tablas que fluyen con el texto
+\usepackage{tikz} % para el borde de página y diagramas
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, calc, babel}
+
+% ===== RUTA DE IMÁGENES (relativa desde esta carpeta) =====
+\graphicspath{{../}}
+
+% ===== FORMATO DE MÁRGENES Y PÁGINA =====
+\geometry{margin=2.5cm} % Respetar formato 2.5
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhead{} % Quita encabezados
+\fancyfoot[C]{\thepage} % Número de página abajo centrado
+\renewcommand{\headrulewidth}{0pt} % Quita la línea del encabezado
+
+% ===== NOMBRES EN MAYÚSCULAS PARA ÍNDICES =====
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{ÍNDICE}
+  \renewcommand{\listfigurename}{ÍNDICE DE FIGURAS}
+  \renewcommand{\listtablename}{ÍNDICE DE TABLAS}
+}
+
+% ===== COMPATIBILIDAD colortbl/array (columnas p, m, b) =====
+\makeatletter
+\providecommand{\insert@pcolumn}{\insert@column}
+\makeatother
+
+% ===== METADATOS APA7 =====
+\shorttitle{}
+
+% ===== HIPERVÍNCULOS SIN COLOR (todo negro) =====
+\hypersetup{
+    hidelinks,
+    colorlinks=false,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black,
+    pdfborder={0 0 0}
+}
+
+% ===== ACTIVAR NUMERACIÓN DE SECCIONES (1, 1.1, 1.1.1) =====
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+% ===== ESPACIADO Y ALINEACIÓN (ADAPTACIÓN TECSUP) =====
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{indentfirst} % Sangría en el primer párrafo
+\doublespacing
+\setlength{\parskip}{0pt}
+
+
+\begin{document}
+
+% Usar el mismo estilo de página que el documento completo (número solo abajo)
+\thispagestyle{fancy}
+
+% Mantener la numeración original del documento principal (capítulo 3, figuras 6-9)
+\setcounter{section}{2}
+\setcounter{figure}{5}
+
+% Misma página impresa que en el documento completo (el capítulo inicia en la 14)
+\setcounter{page}{14}
+
+% ===== JUSTIFICAR TEXTO Y SANGRÍA APA 7 =====
+\justifying
+\setlength{\parindent}{1.27cm}
+\setlength{\JustifyingParindent}{1.27cm}
+
+% CAPÍTULO III
+% ===================================================
+
+\newpage
+\section{CAPÍTULO III: MEDICIÓN Y ANÁLISIS}
+
+\subsection{Datos estadísticos de la empresa}
+Para evaluar el rendimiento operativo y la estabilidad del proceso en VERKOOP Soluciones y Servicios Generales S.R.L., se recopilaron y analizaron los registros de ventas activas mensuales de una muestra de 20 asesores telefónicos.
+
+El análisis se estructura bajo los parámetros de control estadístico de procesos, contrastando los resultados reales frente al objetivo corporativo óptimo (64 ventas activas) y los distintos tramos de la estructura de comisiones de la empresa (S/ 35, S/ 26, S/ 14 y sin comisión por debajo de 28 ventas).
+
+\begin{figure}[H]
+    \centering
+    \caption{Distribución de Ventas Activas Mensuales de los Asesores}
+    \vspace{0.2cm}
+    \includegraphics[width=1.05\linewidth]{img/Grafico1Dato.png}
+
+    \vspace{0.2cm}
+    \raggedright
+    \textit{Nota.} Distribución de ventas activas mensuales de 20 asesores telefónicos, mostrando el contraste entre los resultados reales y los objetivos corporativos, así como los tramos de comisiones establecidos por la empresa. Elaboración propia.
+    \label{fig:grafico_datos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \caption{Detalle de Ventas, Metas y Comisiones por Asesor}
+    \vspace{0.2cm}
+    \includegraphics[width=1.05\linewidth]{img/DatoAsesor.png}
+
+    \vspace{0.2cm}
+    \raggedright
+    \textit{Nota.} Desglose individual de las ventas activas mensuales de los 20 asesores telefónicos, incluyendo el cumplimiento de la meta corporativa de 64 ventas, la brecha respecto a la meta, el tramo alcanzado y la comisión correspondiente. Elaboración propia.
+    \label{fig:detalle_asesores}
+\end{figure}
+
+\subsection{Análisis del flujo del proceso productivo mediante diagramas menores}
+
+Para identificar con precisión dónde se generan las demoras y los tiempos improductivos que afectan el rendimiento de los asesores, se desglosó el macroproceso de atención y ventas telefónicas utilizando herramientas de ingeniería de métodos.
+
+\subsubsection{Diagrama de Análisis del Proceso}
+
+El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada una de las actividades que realiza el asesor telefónico durante su jornada, clasificándolas en operaciones, inspecciones y demoras.
+
+\begin{figure}[H]
+    \centering
+    \caption{Diagrama de Análisis del Proceso (DAP)}
+    \vspace{0.2cm}
+    \includegraphics[width=1.05\linewidth]{img/DAP.png}
+
+    \vspace{0.2cm}
+    \raggedright
+    \textit{Nota.} Representación detallada de las actividades y tiempos asociados al proceso de atención y ventas telefónicas, identificando los pasos que generan demoras y oportunidades de mejora. Elaboración propia.
+    \label{fig:grafico_dap}
+\end{figure}
+
+\newpage
+%%DOP
+\subsubsection{Diagrama de Operaciones del Proceso}
+
+El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cronológica las operaciones principales e inspecciones que conforman el flujo de atención y venta telefónica en VERKOOP S.R.L., permitiendo visualizar con claridad la articulación entre los recursos documentales, los sistemas informáticos y la interacción directa con el cliente.
+
+\begin{figure}[H]
+\centering
+\caption{Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
+\label{fig:dop_estructurado_verkoop}
+\vspace{0.2cm}
+% Reducimos la escala general a 0.85 para que las columnas muy separadas entren perfecto en la página A4
+\begin{tikzpicture}[
+    xscale=0.85, yscale=1.0,
+    op/.style={circle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
+    insp/.style={rectangle, draw=black, thick, minimum size=8mm, inner sep=0pt, font=\bfseries\small},
+    comb/.style={rectangle, draw=black, thick, minimum size=10.5mm, inner sep=0pt, font=\bfseries\footnotesize},
+    lbl/.style={font=\footnotesize\sffamily, anchor=west, align=left, text width=2.9cm},
+    hdr/.style={font=\bfseries\small\sffamily, align=center}
+]
+
+    % ==========================================
+    % 1. CUADRO DE LEYENDA (SÍMBOLOS) DESPLAZADO
+    % ==========================================
+    % Se ubica entre x=15.0 y x=19.0 para no chocar con las etiquetas de la rama principal
+    \draw[thick, fill=white] (15.0, 5.5) rectangle (19.0, 2.4);
+    \node[font=\bfseries\small] at (17.0, 5.1) {\underline{Símbolos}};
+    
+    \node[anchor=west, font=\small] at (15.2, 4.5) {Operación};
+    \draw[thick] (18.0, 4.5) circle (3.5mm);
+    
+    \node[anchor=west, font=\small] at (15.2, 3.7) {Inspección};
+    \draw[thick] (17.65, 3.35) rectangle (18.35, 4.05);
+    
+    \node[anchor=west, font=\small] at (15.2, 2.9) {Combinado};
+    \draw[thick] (17.65, 2.55) rectangle (18.35, 3.25);
+    \draw[thick] (18.0, 2.9) circle (2.2mm);
+
+
+    % ==========================================
+    % 2. ENCABEZADOS DE LAS RAMAS (Separados por 5 unidades)
+    % ==========================================
+    \node[hdr] at (0, 6.4) {Guiones y\\Plantillas};
+    \node[hdr] at (5.0, 6.4) {Sistemas y\\Aplicativo GTR};
+    \node[hdr] at (10.0, 6.4) {Contacto con\\el Cliente};
+
+
+    % ==========================================
+    % 3. RAMA IZQUIERDA (Guiones y Plantillas) en x=0
+    % ==========================================
+    \draw[thick] (0, 5.8) -- (0, 5.0);
+    \node (i3) [insp] at (0, 4.6) {3};
+    % El texto inicia exactamente 0.6 unidades a la derecha del centro (0.6)
+    \node[lbl] at (0.6, 4.6) {Revisión de guion};
+
+    % Conexión horizontal hacia la rama central
+    \draw[thick] (0, 4.2) -- (0, 3.2) -- (5.0, 3.2);
+
+
+    % ==========================================
+    % 4. RAMA CENTRAL (Sistemas GTR) en x=5.0
+    % ==========================================
+    \draw[thick] (5.0, 5.8) -- (5.0, 5.0);
+    \node (i2) [insp] at (5.0, 4.6) {2};
+    \node[lbl] at (5.6, 4.6) {Validación de\\accesos};
+
+    \draw[thick] (5.0, 4.2) -- (5.0, 3.6);
+    \node (o2) [op] at (5.0, 3.2) {2};
+    \node[lbl] at (5.6, 3.2) {Apertura de\\ficha GTR};
+
+    % Conexión horizontal hacia la rama principal
+    \draw[thick] (5.0, 2.8) -- (5.0, 2.0) -- (10.0, 2.0);
+
+
+    % ==========================================
+    % 5. RAMA PRINCIPAL DERECHA (Atención / Venta) en x=10.0
+    % ==========================================
+    \draw[thick] (10.0, 5.8) -- (10.0, 5.0);
+    \node (i1) [insp] at (10.0, 4.6) {1};
+    \node[lbl] at (10.6, 4.6) {Verificación de\\datos};
+
+    \draw[thick] (10.0, 4.2) -- (10.0, 3.6);
+    \node (o1) [op] at (10.0, 3.2) {1};
+    \node[lbl] at (10.6, 3.2) {Presentación de\\oferta};
+
+    \draw[thick] (10.0, 2.8) -- (10.0, 1.725);
+
+    % --- ACTIVIDADES COMBINADAS CON DECIMALES ---
+    \node (c1) [comb] at (10.0, 1.2) {1.1};
+    \draw[thick] (10.0, 1.2) circle (3.8mm);
+    \node[lbl] at (10.7, 1.2) {Manejo de\\objeciones};
+
+    \draw[thick] (10.0, 0.675) -- (10.0, 0.225);
+    \node (o3) [op] at (10.0, -0.2) {3};
+    \node[lbl] at (10.6, -0.2) {Cierre y toma\\de datos};
+
+    \draw[thick] (10.0, -0.625) -- (10.0, -1.075);
+    \node (c2) [comb] at (10.0, -1.6) {1.2};
+    \draw[thick] (10.0, -1.6) circle (3.8mm);
+    \node[lbl] at (10.7, -1.6) {Auditoría y\\registro final};
+
+    % --- SERVICIO FINAL ---
+    \draw[thick] (10.0, -2.125) -- (10.0, -2.7);
+    \node[font=\bfseries\small\sffamily] at (10.0, -3.0) {SERVICIO FINAL};
+
+
+    % ==========================================
+    % 6. TABLA DE RESUMEN
+    % ==========================================
+    \node[anchor=south west, inner sep=0pt] at (-0.5, -3.0) {
+        \begin{tabular}{|l|c|}
+        \hline
+        \multicolumn{2}{|c|}{\textbf{Tabla de resumen}} \\ \hline
+        \textbf{ACTIVIDAD} & \textbf{CANTIDAD} \\ \hline
+        Operación & 3 \\ \hline
+        Inspección & 3 \\ \hline
+        Combinado & 2 \\ \hline
+        \textbf{TOTAL} & \textbf{8} \\ \hline
+        \end{tabular}
+    };
+
+\end{tikzpicture}
+
+\vspace{0.2cm}
+\raggedright
+\textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades. Elaboración propia.
+\end{figure}
+
+%FIN DE DOP
+
+
+\end{document}
