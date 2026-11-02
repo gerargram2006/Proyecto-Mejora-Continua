@@ -1,0 +1,113 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{shapes.arrows, calc, arrows.meta}
+
+\begin{document}
+
+% Colores del diagrama (dentro del cuerpo para que también se
+% apliquen al insertar el archivo con \input en otro documento)
+\definecolor{tealbox}{RGB}{12, 164, 150}   % Turquesa para las M superiores
+\definecolor{coralbox}{RGB}{246, 102, 90}  % Coral/Rojo para las M inferiores
+\definecolor{darkhead}{RGB}{54, 68, 70}    % Gris oscuro para el Efecto Principal
+
+% Diagrama diseñado en centímetros para una página horizontal A4
+% (ancho útil APA7: 24.7 cm; alto útil: 16 cm).
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    % Cajas de categorías (compactas)
+    topbox/.style={rectangle, fill=tealbox, text=white, font=\bfseries\sffamily\footnotesize,
+        minimum width=3.4cm, minimum height=0.9cm, align=center, rounded corners=2pt},
+    botbox/.style={rectangle, fill=coralbox, text=white, font=\bfseries\sffamily\footnotesize,
+        minimum width=3.4cm, minimum height=0.9cm, align=center, rounded corners=2pt},
+    % Texto de las causas
+    cause/.style={font=\footnotesize\sffamily, align=center, inner sep=2pt, text width=4.1cm},
+    % Líneas horizontales de las causas
+    rib/.style={thin, black}
+]
+
+    % ==========================================
+    % 1. ESPINA CENTRAL Y EFECTO
+    % ==========================================
+    \draw[ultra thick, -{Latex}] (-2.8, 0) -- (17.7, 0);
+
+    % Caja del problema (flecha grande a la derecha, compacta)
+    \node[single arrow, fill=darkhead, text=white, font=\bfseries\sffamily\small,
+          minimum height=2.6cm, text width=2.5cm, align=center,
+          single arrow head extend=0.35cm, anchor=west]
+          at (17.8, 0) {Bajas Ventas,\\Estrés y\\Errores en\\Llamadas};
+
+    % ==========================================
+    % 2. RAMAS SUPERIORES (cajas turquesas)
+    % Las causas van DEBAJO de cada espina menor:
+    % así el texto queda a la izquierda de la rama, que
+    % sube hacia la izquierda, y nunca la cruza.
+    % ==========================================
+
+    % --- RAMA SUPERIOR 1 (MÉTODOS Y PROCESOS) ---
+    \draw[thick, -{Latex}] (1.5, 4.4) -- (6.0, 0);
+    \node[topbox] at (1.5, 5.1) {MÉTODOS Y\\PROCESOS};
+
+    \draw[rib] (2.727, 3.2) -- ++(-4.5, 0)
+        node[midway, below=2pt, cause] {Falta de capacitación continua};
+    \draw[rib] (4.364, 1.6) -- ++(-4.5, 0)
+        node[midway, below=2pt, cause] {Comunicación supervisor-asesor deficiente};
+
+    % --- RAMA SUPERIOR 2 (MATERIALES) ---
+    \draw[thick, -{Latex}] (7.5, 4.4) -- (12.0, 0);
+    \node[topbox] at (7.5, 5.1) {MATERIALES};
+
+    \draw[rib] (8.727, 3.2) -- ++(-4.5, 0)
+        node[midway, below=2pt, cause] {Guiones difíciles de ubicar};
+    \draw[rib] (10.364, 1.6) -- ++(-4.5, 0)
+        node[midway, below=2pt, cause] {Desorden en el área de trabajo};
+
+    % --- RAMA SUPERIOR 3 (INFRAESTRUCTURA) ---
+    \draw[thick, -{Latex}] (13.3, 4.4) -- (17.8, 0);
+    \node[topbox] at (13.3, 5.1) {INFRA-\\ESTRUCTURA};
+
+    \draw[rib] (14.527, 3.2) -- ++(-4.5, 0)
+        node[midway, below=2pt, cause] {Puestos compartidos};
+    \draw[rib] (16.164, 1.6) -- ++(-4.5, 0)
+        node[midway, below=2pt, cause] {Ambiente físico incómodo};
+
+    % ==========================================
+    % 3. RAMAS INFERIORES (cajas corales)
+    % Las causas van ENCIMA de cada espina menor:
+    % así el texto queda a la izquierda de la rama, que
+    % baja hacia la izquierda, y nunca la cruza.
+    % ==========================================
+
+    % --- RAMA INFERIOR 1 (PERSONAL Y CLIMA) ---
+    \draw[thick, -{Latex}] (1.5, -4.4) -- (6.0, 0);
+    \node[botbox] at (1.5, -5.1) {PERSONAL Y\\CLIMA};
+
+    \draw[rib] (2.114, -3.8) -- ++(-4.5, 0)
+        node[midway, above=2pt, cause] {Falta de reconocimiento};
+    \draw[rib] (3.392, -2.55) -- ++(-4.5, 0)
+        node[midway, above=2pt, cause] {Alto ausentismo y rotación};
+    \draw[rib] (4.671, -1.3) -- ++(-4.5, 0)
+        node[midway, above=2pt, cause] {Clima laboral tenso};
+
+    % --- RAMA INFERIOR 2 (ORGANIZACIÓN) ---
+    \draw[thick, -{Latex}] (7.5, -4.4) -- (12.0, 0);
+    \node[botbox] at (7.5, -5.1) {ORGANIZACIÓN};
+
+    \draw[rib] (8.727, -3.2) -- ++(-4.5, 0)
+        node[midway, above=2pt, cause] {Falta de pausas adecuadas};
+    \draw[rib] (10.364, -1.6) -- ++(-4.5, 0)
+        node[midway, above=2pt, cause] {Sobrecarga de llamadas por turno};
+
+    % --- RAMA INFERIOR 3 (MEDICIÓN Y METAS) ---
+    \draw[thick, -{Latex}] (13.3, -4.4) -- (17.8, 0);
+    \node[botbox] at (13.3, -5.1) {MEDICIÓN Y\\METAS};
+
+    \draw[rib] (14.527, -3.2) -- ++(-4.5, 0)
+        node[midway, above=2pt, cause] {Presión por cumplimiento de KPIs};
+    \draw[rib] (16.164, -1.6) -- ++(-4.5, 0)
+        node[midway, above=2pt, cause] {Metas muy ajustadas en el tiempo};
+
+\end{tikzpicture}
+
+\end{document}

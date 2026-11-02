@@ -167,31 +167,12 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
 % Reducimos la escala general para que el diagrama no exceda el ancho del texto
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
-    xscale=0.85, yscale=1.0,
     op/.style={circle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
-    insp/.style={rectangle, draw=black, thick, minimum size=8mm, inner sep=0pt, font=\bfseries\small},
-    comb/.style={rectangle, draw=black, thick, minimum size=10.5mm, inner sep=0pt, font=\bfseries\footnotesize},
+    insp/.style={rectangle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
+    comb/.style={rectangle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
     lbl/.style={font=\footnotesize\sffamily, anchor=west, align=left, text width=2.9cm},
     hdr/.style={font=\bfseries\small\sffamily, align=center}
 ]
-
-    % ==========================================
-    % 1. CUADRO DE LEYENDA (SÍMBOLOS) DESPLAZADO
-    % ==========================================
-    % Se ubica entre x=15.0 y x=19.0 para no chocar con las etiquetas de la rama principal
-    \draw[thick, fill=white] (15.0, 5.5) rectangle (19.0, 2.4);
-    \node[font=\bfseries\small] at (17.0, 5.1) {\underline{Símbolos}};
-    
-    \node[anchor=west, font=\small] at (15.2, 4.5) {Operación};
-    \draw[thick] (18.0, 4.5) circle (3.5mm);
-    
-    \node[anchor=west, font=\small] at (15.2, 3.7) {Inspección};
-    \draw[thick] (17.65, 3.35) rectangle (18.35, 4.05);
-    
-    \node[anchor=west, font=\small] at (15.2, 2.9) {Combinado};
-    \draw[thick] (17.65, 2.55) rectangle (18.35, 3.25);
-    \draw[thick] (18.0, 2.9) circle (2.2mm);
-
 
     % ==========================================
     % 2. ENCABEZADOS DE LAS RAMAS (Separados por 5 unidades)
@@ -209,9 +190,6 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
     % El texto inicia exactamente 0.6 unidades a la derecha del centro (0.6)
     \node[lbl] at (0.6, 4.6) {Revisión de guion};
 
-    % Conexión horizontal hacia la rama central
-    \draw[thick] (0, 4.2) -- (0, 3.2) -- (5.0, 3.2);
-
 
     % ==========================================
     % 4. RAMA CENTRAL (Sistemas GTR) en x=5.0
@@ -223,6 +201,9 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
     \draw[thick] (5.0, 4.2) -- (5.0, 3.6);
     \node (o2) [op] at (5.0, 3.2) {2};
     \node[lbl] at (5.6, 3.2) {Apertura de\\ficha GTR};
+
+    % Conexión horizontal desde la rama izquierda hasta el borde del símbolo
+    \draw[thick] (0, 4.2) -- (0, 3.2) -- (o2.west);
 
     % Conexión horizontal hacia la rama principal
     \draw[thick] (5.0, 2.8) -- (5.0, 2.0) -- (10.0, 2.0);
@@ -239,39 +220,39 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
     \node (o1) [op] at (10.0, 3.2) {1};
     \node[lbl] at (10.6, 3.2) {Presentación de\\oferta};
 
-    \draw[thick] (10.0, 2.8) -- (10.0, 1.725);
+    \draw[thick] (10.0, 2.8) -- (10.0, 1.625);
 
     % --- ACTIVIDADES COMBINADAS CON DECIMALES ---
     \node (c1) [comb] at (10.0, 1.2) {1.1};
-    \draw[thick] (10.0, 1.2) circle (3.8mm);
+    \draw[thick] (10.0, 1.2) circle (4.25mm);
     \node[lbl] at (10.7, 1.2) {Manejo de\\objeciones};
 
-    \draw[thick] (10.0, 0.675) -- (10.0, 0.225);
+    \draw[thick] (10.0, 0.775) -- (10.0, 0.225);
     \node (o3) [op] at (10.0, -0.2) {3};
     \node[lbl] at (10.6, -0.2) {Cierre y toma\\de datos};
 
-    \draw[thick] (10.0, -0.625) -- (10.0, -1.075);
+    \draw[thick] (10.0, -0.625) -- (10.0, -1.175);
     \node (c2) [comb] at (10.0, -1.6) {1.2};
-    \draw[thick] (10.0, -1.6) circle (3.8mm);
+    \draw[thick] (10.0, -1.6) circle (4.25mm);
     \node[lbl] at (10.7, -1.6) {Auditoría y\\registro final};
 
     % --- SERVICIO FINAL ---
-    \draw[thick] (10.0, -2.125) -- (10.0, -2.7);
+    \draw[thick] (10.0, -2.025) -- (10.0, -2.7);
     \node[font=\bfseries\small\sffamily] at (10.0, -3.0) {SERVICIO FINAL};
 
 
     % ==========================================
-    % 6. TABLA DE RESUMEN
+    % 6. TABLA DE RESUMEN Y SÍMBOLOS
     % ==========================================
-    \node[anchor=south west, inner sep=0pt] at (-0.5, -3.0) {
-        \begin{tabular}{|l|c|}
+    \node[anchor=south west, inner sep=0pt] at (-0.5, -4.5) {
+        \begin{tabular}{|l|c|c|}
         \hline
-        \multicolumn{2}{|c|}{\textbf{Tabla de resumen}} \\ \hline
-        \textbf{ACTIVIDAD} & \textbf{CANTIDAD} \\ \hline
-        Operación & 3 \\ \hline
-        Inspección & 3 \\ \hline
-        Combinado & 2 \\ \hline
-        \textbf{TOTAL} & \textbf{8} \\ \hline
+        \multicolumn{3}{|c|}{\textbf{Resumen y símbolos}} \\ \hline
+        \textbf{ACTIVIDAD} & \textbf{CANT.} & \textbf{SÍMB.} \\ \hline
+        Operación & 3 & \tikz[baseline=-0.6ex]{\draw[thick] (0,0) circle (4.25mm);} \\ \hline
+        Inspección & 3 & \tikz[baseline=-0.6ex]{\draw[thick] (-4.25mm,-4.25mm) rectangle (4.25mm,4.25mm);} \\ \hline
+        Combinado & 2 & \tikz[baseline=-0.6ex]{\draw[thick] (-4.25mm,-4.25mm) rectangle (4.25mm,4.25mm); \draw[thick] (0,0) circle (4.25mm);} \\ \hline
+        \textbf{TOTAL} & \textbf{8} & \\ \hline
         \end{tabular}
     };
 
@@ -280,7 +261,7 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
 
 \vspace{0.2cm}
 \raggedright
-\fontsize{10}{12}\selectfont \textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades. Elaboración propia.
+\fontsize{10}{12}\selectfont \textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades y símbolos. Elaboración propia.
 \end{figure}
 
 %FIN DE DOP
