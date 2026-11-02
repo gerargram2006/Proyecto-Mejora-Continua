@@ -67,8 +67,18 @@
 \usepackage{setspace}
 \usepackage{ragged2e}
 \usepackage{indentfirst} % Sangría en el primer párrafo
-\doublespacing
+\onehalfspacing
 \setlength{\parskip}{0pt}
+
+% ===== TÍTULO DE CAPÍTULO SIN NÚMERO =====
+\makeatletter
+\newcommand{\chapterunnumbered}[1]{%
+  \refstepcounter{section}%
+  \phantomsection
+  \section*{#1}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+}
+\makeatother
 
 
 \begin{document}
@@ -92,7 +102,7 @@
 % ===================================================
 
 \newpage
-\section{CAPÍTULO III: MEDICIÓN Y ANÁLISIS}
+\chapterunnumbered{CAPÍTULO III: MEDICIÓN Y ANÁLISIS}
 
 \subsection{Datos estadísticos de la empresa}
 Para evaluar el rendimiento operativo y la estabilidad del proceso en VERKOOP Soluciones y Servicios Generales S.R.L., se recopilaron y analizaron los registros de ventas activas mensuales de una muestra de 20 asesores telefónicos.
@@ -103,11 +113,11 @@ El análisis se estructura bajo los parámetros de control estadístico de proce
     \centering
     \caption{Distribución de Ventas Activas Mensuales de los Asesores}
     \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/Grafico1Dato.png}
+    \includegraphics[width=\linewidth]{img/Grafico1Dato.png}
 
     \vspace{0.2cm}
     \raggedright
-    \textit{Nota.} Distribución de ventas activas mensuales de 20 asesores telefónicos, mostrando el contraste entre los resultados reales y los objetivos corporativos, así como los tramos de comisiones establecidos por la empresa. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Distribución de ventas activas mensuales de 20 asesores telefónicos, mostrando el contraste entre los resultados reales y los objetivos corporativos, así como los tramos de comisiones establecidos por la empresa. Elaboración propia.
     \label{fig:grafico_datos}
 \end{figure}
 
@@ -115,11 +125,11 @@ El análisis se estructura bajo los parámetros de control estadístico de proce
     \centering
     \caption{Detalle de Ventas, Metas y Comisiones por Asesor}
     \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/DatoAsesor.png}
+    \includegraphics[width=\linewidth]{img/DatoAsesor.png}
 
     \vspace{0.2cm}
     \raggedright
-    \textit{Nota.} Desglose individual de las ventas activas mensuales de los 20 asesores telefónicos, incluyendo el cumplimiento de la meta corporativa de 64 ventas, la brecha respecto a la meta, el tramo alcanzado y la comisión correspondiente. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Desglose individual de las ventas activas mensuales de los 20 asesores telefónicos, incluyendo el cumplimiento de la meta corporativa de 64 ventas, la brecha respecto a la meta, el tramo alcanzado y la comisión correspondiente. Elaboración propia.
     \label{fig:detalle_asesores}
 \end{figure}
 
@@ -135,11 +145,11 @@ El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada 
     \centering
     \caption{Diagrama de Análisis del Proceso (DAP)}
     \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/DAP.png}
+    \includegraphics[width=\linewidth]{img/DAP.png}
 
     \vspace{0.2cm}
     \raggedright
-    \textit{Nota.} Representación detallada de las actividades y tiempos asociados al proceso de atención y ventas telefónicas, identificando los pasos que generan demoras y oportunidades de mejora. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Representación detallada de las actividades y tiempos asociados al proceso de atención y ventas telefónicas, identificando los pasos que generan demoras y oportunidades de mejora. Elaboración propia.
     \label{fig:grafico_dap}
 \end{figure}
 
@@ -154,7 +164,8 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
 \caption{Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
 \label{fig:dop_estructurado_verkoop}
 \vspace{0.2cm}
-% Reducimos la escala general a 0.85 para que las columnas muy separadas entren perfecto en la página A4
+% Reducimos la escala general para que el diagrama no exceda el ancho del texto
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
     xscale=0.85, yscale=1.0,
     op/.style={circle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
@@ -265,10 +276,11 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
     };
 
 \end{tikzpicture}
+}
 
 \vspace{0.2cm}
 \raggedright
-\textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades. Elaboración propia.
+\fontsize{10}{12}\selectfont \textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades. Elaboración propia.
 \end{figure}
 
 %FIN DE DOP

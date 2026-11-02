@@ -64,8 +64,18 @@
 \usepackage{setspace}
 \usepackage{ragged2e}
 \usepackage{indentfirst} % Sangría en el primer párrafo
-\doublespacing
+\onehalfspacing
 \setlength{\parskip}{0pt}
+
+% ===== TÍTULOS DE CAPÍTULO SIN NÚMERO (el índice se mantiene igual) =====
+\makeatletter
+\newcommand{\chapterunnumbered}[1]{%
+  \refstepcounter{section}%
+  \phantomsection
+  \section*{#1}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+}
+\makeatother
 
 
 \begin{document}
@@ -176,7 +186,7 @@
 % % TODO: Escribir la introducción aquí
 %
 % \newpage
-\section{CAPÍTULO I: GENERALIDADES DE LA EMPRESA}
+\chapterunnumbered{CAPÍTULO I: GENERALIDADES DE LA EMPRESA}
 
 \subsection{Descripción de la empresa}
 
@@ -190,10 +200,10 @@ Cuenta con un equipo altamente capacitado, con una infraestructura moderna y una
     \centering
     \caption{Entrada Principal a las Instalaciones de la Empresa}
     \vspace{0.25cm}
-    \includegraphics[height=8.0cm, keepaspectratio]{img/Entrada.jpeg}
+    \includegraphics[width=\linewidth, height=8.0cm, keepaspectratio]{img/Entrada.jpeg}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Fachada y puerta de acceso principal a las oficinas de VERKOOP Soluciones y Servicios Generales S.R.L., con señalética corporativa en mampara de vidrio. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Fachada y puerta de acceso principal a las oficinas de VERKOOP Soluciones y Servicios Generales S.R.L., con señalética corporativa en mampara de vidrio. Elaboración propia.
     \label{fig:foto_entrada}
 \end{figure}
 
@@ -205,11 +215,11 @@ Cuenta con un equipo altamente capacitado, con una infraestructura moderna y una
     \centering
     \caption{Organigrama de la Empresa}
     \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/Organigrama.png}
+    \includegraphics[width=\linewidth]{img/Organigrama.png}
 
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Estructura organizativa y niveles jerárquicos de VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Estructura organizativa y niveles jerárquicos de VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
     \label{fig:organigrama}
 \end{figure}
 
@@ -263,7 +273,7 @@ Elaborar una propuesta de implementación de un sistema de mejora continua que p
 % CAPÍTULO II
 % ===================================================
 \newpage
-\section{CAPÍTULO II: DIAGNÓSTICO SITUACIONAL DE LA EMPRESA}
+\chapterunnumbered{CAPÍTULO II: DIAGNÓSTICO SITUACIONAL DE LA EMPRESA}
 
 \subsection{Procesos de la Empresa}
 
@@ -319,7 +329,7 @@ El diagrama de bloques representa de manera sencilla las principales etapas que 
     }
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Representación por bloques del servicio de atención y televentas en VERKOOP Soluciones y Servicios Generales S.R.L., detallando el recorrido secuencial de las actividades operativas desde la asignación de llamadas por GTR hasta el cierre y validación en Back Office. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Representación por bloques del servicio de atención y televentas en VERKOOP Soluciones y Servicios Generales S.R.L., detallando el recorrido secuencial de las actividades operativas desde la asignación de llamadas por GTR hasta el cierre y validación en Back Office. Elaboración propia.
     \label{fig:diagramabloques}
 \end{figure}
 
@@ -417,7 +427,7 @@ El diagrama de flujo es una representación gráfica que muestra las actividades
 
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Flujo de actividades y toma de decisiones en el proceso de atención y ventas telefónicas de VERKOOP Soluciones y Servicios Generales S.R.L., desde la marcación automática hasta la validación en Back Office. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Flujo de actividades y toma de decisiones en el proceso de atención y ventas telefónicas de VERKOOP Soluciones y Servicios Generales S.R.L., desde la marcación automática hasta la validación en Back Office. Elaboración propia.
     \label{fig:diagramaflujo}
 \end{figure}
 
@@ -429,11 +439,11 @@ El mapa de procesos es una representación general de los procesos que conforman
     \centering
     \caption{Mapa de Procesos de la Empresa}
     \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/DiagramaProcesos.png}
+    \includegraphics[width=\linewidth]{img/DiagramaProcesos.png}
 
     \vspace{0.2cm}
     \raggedright
-    \textit{Nota.} Clasificación integral de los macroprocesos de VERKOOP Soluciones y Servicios Generales S.R.L., organizados en procesos estratégicos, procesos operativos clave y procesos de apoyo. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Clasificación integral de los macroprocesos de VERKOOP Soluciones y Servicios Generales S.R.L., organizados en procesos estratégicos, procesos operativos clave y procesos de apoyo. Elaboración propia.
     \label{fig:diagramaprocesos}
 \end{figure}
 
@@ -487,7 +497,7 @@ A partir del diagnóstico de la problemática identificada en VERKOOP Soluciones
     \vspace{4pt}
     \begin{minipage}{\textwidth}
     \vspace{4pt}
-    {\fontsize{12}{10}\selectfont \textit{Nota.} Ideas identificadas por el equipo a partir de la problemática de estrés laboral. Elaboración propia.}
+    {\fontsize{10}{12}\selectfont \textit{Nota.} Ideas identificadas por el equipo a partir de la problemática de estrés laboral. Elaboración propia.}
     \end{minipage}
 \end{table}
 }
@@ -564,7 +574,7 @@ A partir del diagnóstico de la problemática identificada en VERKOOP Soluciones
 \vspace{4pt}
 \begin{minipage}{\textwidth}
 \vspace{4pt}
-{\fontsize{12}{10}\selectfont \textit{Nota.} Agrupación por afinidad de las causas identificadas del estrés laboral en VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.}
+{\fontsize{10}{12}\selectfont \textit{Nota.} Agrupación por afinidad de las causas identificadas del estrés laboral en VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.}
 \end{minipage}
 \end{table}
 
@@ -575,7 +585,7 @@ A partir del diagnóstico de la problemática identificada en VERKOOP Soluciones
 % ===================================================
 
 \newpage
-\section{CAPÍTULO III: MEDICIÓN Y ANÁLISIS}
+\chapterunnumbered{CAPÍTULO III: MEDICIÓN Y ANÁLISIS}
 
 \subsection{Datos estadísticos de la empresa}
 Para evaluar el rendimiento operativo y la estabilidad del proceso en VERKOOP Soluciones y Servicios Generales S.R.L., se recopilaron y analizaron los registros de ventas activas mensuales de una muestra de 20 asesores telefónicos.
@@ -586,11 +596,11 @@ El análisis se estructura bajo los parámetros de control estadístico de proce
     \centering
     \caption{Distribución de Ventas Activas Mensuales de los Asesores}
     \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/Grafico1Dato.png}
+    \includegraphics[width=\linewidth]{img/Grafico1Dato.png}
 
     \vspace{0.2cm}
     \raggedright
-    \textit{Nota.} Distribución de ventas activas mensuales de 20 asesores telefónicos, mostrando el contraste entre los resultados reales y los objetivos corporativos, así como los tramos de comisiones establecidos por la empresa. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Distribución de ventas activas mensuales de 20 asesores telefónicos, mostrando el contraste entre los resultados reales y los objetivos corporativos, así como los tramos de comisiones establecidos por la empresa. Elaboración propia.
     \label{fig:grafico_datos}
 \end{figure}
 
@@ -598,11 +608,11 @@ El análisis se estructura bajo los parámetros de control estadístico de proce
     \centering
     \caption{Detalle de Ventas, Metas y Comisiones por Asesor}
     \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/DatoAsesor.png}
+    \includegraphics[width=\linewidth]{img/DatoAsesor.png}
 
     \vspace{0.2cm}
     \raggedright
-    \textit{Nota.} Desglose individual de las ventas activas mensuales de los 20 asesores telefónicos, incluyendo el cumplimiento de la meta corporativa de 64 ventas, la brecha respecto a la meta, el tramo alcanzado y la comisión correspondiente. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Desglose individual de las ventas activas mensuales de los 20 asesores telefónicos, incluyendo el cumplimiento de la meta corporativa de 64 ventas, la brecha respecto a la meta, el tramo alcanzado y la comisión correspondiente. Elaboración propia.
     \label{fig:detalle_asesores}
 \end{figure}
 
@@ -618,11 +628,11 @@ El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada 
     \centering
     \caption{Diagrama de Análisis del Proceso (DAP)}
     \vspace{0.2cm}
-    \includegraphics[width=1.05\linewidth]{img/DAP.png}
+    \includegraphics[width=\linewidth]{img/DAP.png}
 
     \vspace{0.2cm}
     \raggedright
-    \textit{Nota.} Representación detallada de las actividades y tiempos asociados al proceso de atención y ventas telefónicas, identificando los pasos que generan demoras y oportunidades de mejora. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Representación detallada de las actividades y tiempos asociados al proceso de atención y ventas telefónicas, identificando los pasos que generan demoras y oportunidades de mejora. Elaboración propia.
     \label{fig:grafico_dap}
 \end{figure}
 
@@ -637,7 +647,8 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
 \caption{Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
 \label{fig:dop_estructurado_verkoop}
 \vspace{0.2cm}
-% Reducimos la escala general a 0.85 para que las columnas muy separadas entren perfecto en la página A4
+% Reducimos la escala general para que el diagrama no exceda el ancho del texto
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
     xscale=0.85, yscale=1.0,
     op/.style={circle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
@@ -748,10 +759,11 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
     };
 
 \end{tikzpicture}
+}
 
 \vspace{0.2cm}
 \raggedright
-\textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades. Elaboración propia.
+\fontsize{10}{12}\selectfont \textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades. Elaboración propia.
 \end{figure}
 
 %FIN DE DOP
@@ -776,16 +788,16 @@ Para profundizar en el origen de las demoras críticas detectadas en el puesto d
 \centering
 \caption{Análisis de Causa Raíz mediante la Técnica de los Porqués - VERKOOP S.R.L.}
 \vspace{0.2cm}
-\begin{tabular}{|c|p{5.5cm}|p{8.0cm}|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}
 \hline
 \textbf{N°} & \textbf{Pregunta (\textit{Por qué})} & \textbf{Respuesta / Hallazgo Diagnóstico} \\ \hline
-\textbf{Problema} & \multicolumn{2}{p{13.5cm}|}{\textbf{Pérdida recurrente de tiempo (2.5 min por llamada) en la localización de guiones de venta y plantillas de apoyo en la estación de trabajo.}} \\ \hline
+\textbf{Problema} & \multicolumn{2}{>{\raggedright\arraybackslash}X|}{\textbf{Pérdida recurrente de tiempo (2.5 min por llamada) en la localización de guiones de venta y plantillas de apoyo en la estación de trabajo.}} \\ \hline
 1 & ¿Por qué el asesor pierde tiempo buscando herramientas durante la llamada? & Porque los guiones impresos están desordenados en la mesa y los archivos digitales dispersos en la PC. \\ \hline
 2 & ¿Por qué los materiales físicos y digitales están desordenados y dispersos? & Porque las estaciones son compartidas entre turnos y carecen de organizadores físicos y de un escritorio digital estandarizado. \\ \hline
 3 & ¿Por qué el puesto no cuenta con organizadores ni un formato digital único? & Porque no se han implementado lineamientos de orden, clasificación y limpieza (metodología 5S) en la sala de operaciones. \\ \hline
 4 & ¿Por qué no se han definido normas de organización y orden en la sala? & Porque la supervisión enfoca su control exclusivamente en la cantidad de llamadas atendidas, omitiendo la gestión del entorno de trabajo. \\ \hline
 \textbf{5 (Causa Raíz)} & ¿Por qué la gestión se enfoca solo en volumen sin controlar la eficiencia del puesto? & \textbf{Porque la empresa carece de un sistema formal de estandarización de procesos y mejora continua en la operación comercial.} \\ \hline
-\end{tabular}
+\end{tabularx}
 \label{tab:5_porques_verkoop}
 \end{table}
 
@@ -804,7 +816,7 @@ El diagrama de causa y efecto o diagrama de Ishikawa es una herramienta de anál
     \includegraphics[width=\linewidth, keepaspectratio]{img/Ishikawa.png}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Diagrama de espina de pescado que categoriza las causas primarias y secundarias asociadas a los errores frecuentes en llamadas, la caída en la calidad de atención y la disminución de la productividad en VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Diagrama de espina de pescado que categoriza las causas primarias y secundarias asociadas a los errores frecuentes en llamadas, la caída en la calidad de atención y la disminución de la productividad en VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
     \label{fig:ishikawa}
 \end{figure}
 
@@ -819,7 +831,7 @@ El principio de Pareto establece que el 80\,\% de los problemas o defectos opera
     \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Pareto2.png}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Distribución de frecuencias absolutas, relativas y acumuladas de las causas que originan demoras y deficiencias en el servicio de televentas de VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Distribución de frecuencias absolutas, relativas y acumuladas de las causas que originan demoras y deficiencias en el servicio de televentas de VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
     \label{fig:tabla_pareto}
 \end{figure}
 
@@ -832,7 +844,7 @@ Con base en la distribución de frecuencias se construyó el Diagrama de Pareto 
     \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Pareto1.png}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Gráfico de Pareto que delimita la zona de ``pocos vitales'' mediante la curva acumulada y la línea de corte del 80\,\%, demostrando que el desorden del puesto y la falta de estandarización son los factores prioritarios a resolver. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Gráfico de Pareto que delimita la zona de ``pocos vitales'' mediante la curva acumulada y la línea de corte del 80\,\%, demostrando que el desorden del puesto y la falta de estandarización son los factores prioritarios a resolver. Elaboración propia.
     \label{fig:diagrama_pareto}
 \end{figure}
 
@@ -840,7 +852,7 @@ Con base en la distribución de frecuencias se construyó el Diagrama de Pareto 
 % CAPÍTULO IV
 % ===================================================
 \newpage
-\section{CAPÍTULO IV: PROPUESTAS DE MEJORA}
+\chapterunnumbered{CAPÍTULO IV: PROPUESTAS DE MEJORA}
 
 % \subsection{Árbol de soluciones}
 % TODO: Agregar contenido aquí
@@ -859,7 +871,7 @@ En atención a los resultados arrojados por el Diagrama de Pareto, donde el deso
     \includegraphics[width=0.98\linewidth, keepaspectratio]{img/5s.png}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Matriz de aplicación operativa de las cinco fases de las 5S en VERKOOP Soluciones y Servicios Generales S.R.L., detallando las acciones específicas para puestos físicos y escritorios virtuales, así como los resultados esperados de la implementación. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Matriz de aplicación operativa de las cinco fases de las 5S en VERKOOP Soluciones y Servicios Generales S.R.L., detallando las acciones específicas para puestos físicos y escritorios virtuales, así como los resultados esperados de la implementación. Elaboración propia.
     \label{fig:metodologia_5s}
 \end{figure}
 
@@ -887,6 +899,7 @@ En atención a los resultados arrojados por el Diagrama de Pareto, donde el deso
 \section*{BIBLIOGRAFÍA}
 \vspace{0.5cm}
 \begingroup
+\sloppy
 \setlength{\parindent}{0pt}
 \everypar{\hangindent=1.27cm\hangafter=1}
 
@@ -918,10 +931,10 @@ Tractian. (2026, 7 de julio). \textit{5W2H: qué es, cómo funciona y cómo usar
     \centering
     \caption{Área de Comedor y Descanso del Personal}
     \vspace{0.25cm}
-    \includegraphics[height=8.0cm, keepaspectratio]{img/AreaComedor.jpeg}
+    \includegraphics[width=\linewidth, height=8.0cm, keepaspectratio]{img/AreaComedor.jpeg}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Zona común acondicionada para el refrigerio, pausas activas y descanso de los colaboradores de la empresa. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Zona común acondicionada para el refrigerio, pausas activas y descanso de los colaboradores de la empresa. Elaboración propia.
     \label{fig:comedor}
 \end{figure}
 
@@ -929,10 +942,10 @@ Tractian. (2026, 7 de julio). \textit{5W2H: qué es, cómo funciona y cómo usar
     \centering
     \caption{Sala Principal de Operaciones de Televentas}
     \vspace{0.25cm}
-    \includegraphics[height=8.0cm, keepaspectratio]{img/Area de Agentes.jpeg}
+    \includegraphics[width=\linewidth, height=8.0cm, keepaspectratio]{img/Area de Agentes.jpeg}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Vista panorámica del piso de operaciones con la distribución modular de puestos para los asesores telefónicos. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Vista panorámica del piso de operaciones con la distribución modular de puestos para los asesores telefónicos. Elaboración propia.
     \label{fig:sala_operaciones}
 \end{figure}
 
@@ -940,10 +953,10 @@ Tractian. (2026, 7 de julio). \textit{5W2H: qué es, cómo funciona y cómo usar
     \centering
     \caption{Asesores Telefónicos en Módulos de Trabajo}
     \vspace{0.25cm}
-    \includegraphics[height=8.0cm, keepaspectratio]{img/anexo3.jpeg}
+    \includegraphics[width=\linewidth, height=8.0cm, keepaspectratio]{img/anexo3.jpeg}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Asesores telefónicos en cabinas individuales durante la gestión y ejecución de llamadas de televentas. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Asesores telefónicos en cabinas individuales durante la gestión y ejecución de llamadas de televentas. Elaboración propia.
     \label{fig:asesores_modulos}
 \end{figure}
 
@@ -951,10 +964,10 @@ Tractian. (2026, 7 de julio). \textit{5W2H: qué es, cómo funciona y cómo usar
     \centering
     \caption{Puesto de Trabajo del Asesor Telefónico}
     \vspace{0.25cm}
-    \includegraphics[height=8.0cm, keepaspectratio]{img/Agente Presencial.jpeg}
+    \includegraphics[width=\linewidth, height=8.0cm, keepaspectratio]{img/Agente Presencial.jpeg}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Perspectiva individual de una estación de atención, equipada con monitor, diadema y aplicativos de gestión de llamadas. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Perspectiva individual de una estación de atención, equipada con monitor, diadema y aplicativos de gestión de llamadas. Elaboración propia.
     \label{fig:puesto_trabajo}
 \end{figure}
 
@@ -962,10 +975,10 @@ Tractian. (2026, 7 de julio). \textit{5W2H: qué es, cómo funciona y cómo usar
     \centering
     \caption{Área de Administración y Gestión Documental}
     \vspace{0.25cm}
-    \includegraphics[height=8.0cm, keepaspectratio]{img/AdeaAdminisrtacion.jpeg}
+    \includegraphics[width=\linewidth, height=8.0cm, keepaspectratio]{img/AdeaAdminisrtacion.jpeg}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Espacio de trabajo administrativo destinado a la gestión documental, archivo y soporte de las operaciones comerciales. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Espacio de trabajo administrativo destinado a la gestión documental, archivo y soporte de las operaciones comerciales. Elaboración propia.
     \label{fig:area_administracion}
 \end{figure}
 
@@ -973,10 +986,10 @@ Tractian. (2026, 7 de julio). \textit{5W2H: qué es, cómo funciona y cómo usar
     \centering
     \caption{Oficina de Supervisión y Coordinación Operativa}
     \vspace{0.25cm}
-    \includegraphics[height=8.0cm, keepaspectratio]{img/anexo2.jpeg}
+    \includegraphics[width=\linewidth, height=8.0cm, keepaspectratio]{img/anexo2.jpeg}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Espacio de supervisión donde se realiza el monitoreo en tiempo real de las campañas y la coordinación de los equipos de trabajo. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Espacio de supervisión donde se realiza el monitoreo en tiempo real de las campañas y la coordinación de los equipos de trabajo. Elaboración propia.
     \label{fig:oficina_supervision}
 \end{figure}
 
@@ -984,10 +997,10 @@ Tractian. (2026, 7 de julio). \textit{5W2H: qué es, cómo funciona y cómo usar
     \centering
     \caption{Estación de Soporte y Monitoreo en Plataforma de Operaciones}
     \vspace{0.25cm}
-    \includegraphics[height=8.0cm, keepaspectratio]{img/anexo1.jpeg}
+    \includegraphics[width=\linewidth, height=8.0cm, keepaspectratio]{img/anexo1.jpeg}
     \par\vspace{0.25cm}
     \raggedright
-    \textit{Nota.} Puesto de trabajo desde donde se brinda soporte operativo y se gestionan consultas mediante plataformas digitales, con vista a los módulos de asesores. Elaboración propia.
+    \fontsize{10}{12}\selectfont \textit{Nota.} Puesto de trabajo desde donde se brinda soporte operativo y se gestionan consultas mediante plataformas digitales, con vista a los módulos de asesores. Elaboración propia.
     \label{fig:estacion_soporte_operaciones}
 \end{figure}
 
