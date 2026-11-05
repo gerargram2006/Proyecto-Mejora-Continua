@@ -1,0 +1,180 @@
+\documentclass[stu,12pt,floatsintext,a4paper]{apa7}
+
+% ===== IDIOMA Y CODIFICACIÓN =====
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla, es-noquoting]{babel} % 'es-tabla' nombra las tablas según APA, es-noquoting previene conflictos con TikZ
+\usepackage[T1]{fontenc}
+
+% ===== FUENTE (Times New Roman equivalente para APA 7) =====
+\usepackage{mathptmx}
+
+% ===== PAQUETES PARA LA CARÁTULA Y GRÁFICOS =====
+\usepackage{graphicx}
+\usepackage{pdflscape} % páginas horizontales (figuras amplias)
+\usepackage[table]{xcolor}
+% Colores utilizados en el diagrama de afinidad.
+\definecolor{cNivel1}{HTML}{D9EAF7}
+\definecolor{cNivel2}{HTML}{E2F0D9}
+\definecolor{cNivel3superv}{HTML}{FCE4D6}
+\definecolor{cNivel3soporte}{HTML}{FFF2CC}
+\definecolor{cNivel4}{HTML}{E4DFEC}
+\usepackage{tabularx}
+\usepackage{booktabs} % tablas profesionales
+\usepackage{longtable} % tablas que fluyen con el texto
+\usepackage{tikz} % para el borde de página y diagramas
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, calc, babel}
+\usepackage{standalone} % permite insertar diagramas TikZ externos con \input
+
+% ===== RUTA DE IMÁGENES (relativa desde esta carpeta) =====
+\graphicspath{{../}}
+
+% ===== FORMATO DE MÁRGENES Y PÁGINA =====
+\geometry{margin=2.5cm} % Respetar formato 2.5
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhead{} % Quita encabezados
+\fancyfoot[C]{\thepage} % Número de página abajo centrado
+\renewcommand{\headrulewidth}{0pt} % Quita la línea del encabezado
+
+% ===== NOMBRES EN MAYÚSCULAS PARA ÍNDICES =====
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{ÍNDICE}
+  \renewcommand{\listfigurename}{ÍNDICE DE FIGURAS}
+  \renewcommand{\listtablename}{ÍNDICE DE TABLAS}
+}
+
+% ===== COMPATIBILIDAD colortbl/array (columnas p, m, b) =====
+\makeatletter
+\providecommand{\insert@pcolumn}{\insert@column}
+\makeatother
+
+% ===== METADATOS APA7 =====
+\shorttitle{}
+
+% ===== HIPERVÍNCULOS SIN COLOR (todo negro) =====
+\hypersetup{
+    hidelinks,
+    colorlinks=false,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black,
+    pdfborder={0 0 0}
+}
+
+% ===== ACTIVAR NUMERACIÓN DE SECCIONES (1, 1.1, 1.1.1) =====
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+% ===== ESPACIADO Y ALINEACIÓN (ADAPTACIÓN TECSUP) =====
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{indentfirst} % Sangría en el primer párrafo
+\onehalfspacing
+\setlength{\parskip}{0pt}
+
+% ===== TÍTULO DE CAPÍTULO SIN NÚMERO =====
+\makeatletter
+\newcommand{\chapterunnumbered}[1]{%
+  \refstepcounter{section}%
+  \phantomsection
+  \section*{#1}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+}
+\makeatother
+
+
+\begin{document}
+
+% Usar el mismo estilo de página que el documento completo (número solo abajo)
+\thispagestyle{fancy}
+
+% Mantener la numeración original del documento principal (capítulo 4, figuras 12-15 y tabla 7)
+\setcounter{section}{3}
+\setcounter{figure}{11}
+\setcounter{table}{6}
+
+% Misma página impresa que en el documento completo (el capítulo inicia en la 22)
+\setcounter{page}{22}
+
+% ===== JUSTIFICAR TEXTO Y SANGRÍA APA 7 =====
+\justifying
+\setlength{\parindent}{1.27cm}
+\setlength{\JustifyingParindent}{1.27cm}
+
+% CAPÍTULO IV
+% ===================================================
+
+\newpage
+\chapterunnumbered{CAPÍTULO IV: PROPUESTAS DE MEJORA}
+
+\subsection{Árbol de soluciones}
+
+A partir de las causas raíz identificadas en el Capítulo III mediante la técnica de los 5 Porqués, se construyeron tres árboles de soluciones que responden a la pregunta ``¿Cómo?'' para cada problema detectado. Esta herramienta permite desagregar cada causa raíz en medios, estrategias y acciones concretas, de modo que las propuestas de mejora no queden en enunciados generales sino que se traduzcan en intervenciones verificables sobre el puesto de trabajo, la documentación comercial y la carga operativa de los asesores.
+
+El primer árbol (ver Figura~\ref{fig:arbol_desorden}) atiende la acumulación de desorden y la falta de estandarización en los escritorios; el segundo (ver Figura~\ref{fig:arbol_guiones}) aborda la demora en la localización de guiones y manuales comerciales; y el tercero (ver Figura~\ref{fig:arbol_saturacion}) enfrenta la saturación operativa y la fatiga derivadas del alto volumen de llamadas.
+
+\begin{figure}[H]
+    \centering
+    \caption{Árbol de soluciones para la acumulación de desorden y falta de estandarización en los escritorios}
+    \label{fig:arbol_desorden}
+    \vspace{0.25cm}
+    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Arboles/arbol1.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la causa raíz ``acumulación de desorden y falta de estandarización en los escritorios'' en estrategias de clasificación y orden, controles visuales y disciplina organizacional. Elaboración propia.
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \caption{Árbol de soluciones para la demora en la localización de guiones y manuales comerciales}
+    \label{fig:arbol_guiones}
+    \vspace{0.25cm}
+    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Arboles/arbol2.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la causa raíz ``demora excesiva en la localización de guiones y manuales comerciales'' en clasificación y codificación documental, soportes físicos de consulta y un repositorio digital unificado. Elaboración propia.
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \caption{Árbol de soluciones para la saturación operativa y fatiga por alto volumen de llamadas}
+    \label{fig:arbol_saturacion}
+    \vspace{0.25cm}
+    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Arboles/arbol3.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la causa raíz ``saturación operativa y fatiga debido al alto volumen de llamadas'' en la reconfiguración de tiempos de transición, el balance de cargas y el dimensionamiento de turnos. Elaboración propia.
+\end{figure}
+
+\subsection{Eliminación de desperdicios aplicando Lean}
+
+Como complemento a los árboles de soluciones, se aplicó la filosofía Lean con el propósito de identificar y eliminar las actividades que no agregan valor al cliente (desperdicios o \textit{muda}) dentro del proceso de televentas. A partir del diagnóstico previo se reconocieron seis tipos de desperdicio presentes en la operación: movimientos innecesarios, exceso de inventario, esperas, defectos y retrabajos, sobreprocesamiento y talento no utilizado. La Tabla~\ref{tab:lean} relaciona cada desperdicio con su manifestación concreta en VERKOOP S.R.L. y con la solución propuesta para su eliminación.
+
+\begin{table}[H]
+    \centering
+    \caption{Identificación de desperdicios y propuestas de solución en el proceso de televentas}
+    \label{tab:lean}
+    \vspace{0.25cm}
+    \includegraphics[width=1\linewidth, keepaspectratio]{img/Lean.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Clasificación de los desperdicios identificados en la operación de televentas, su relación con las causas raíz del Capítulo III y las acciones de mejora propuestas bajo el enfoque Lean. Elaboración propia.
+\end{table}
+
+La aplicación de este enfoque permite reducir los tiempos que no generan valor, liberar la capacidad operativa de los asesores y sostener en el tiempo las mejoras alcanzadas con las 5S y el balance de carga de trabajo, consolidando así un ciclo de mejora continua en la empresa.
+
+%\subsection{Metodología de las 5S}
+
+%En atención a los resultados arrojados por el Diagrama de Pareto, donde el desorden en los puestos de trabajo y la carencia de herramientas estandarizadas explican el 75.9\,\% de las fallas, se formuló una propuesta de intervención basada en la metodología 5S (Seiri, Seiton, Seiso, Seiketsu y Shitsuke). El propósito fundamental consiste en transformar los puestos de trabajo —tanto físicos como digitales— en entornos ordenados, limpios y estandarizados que reduzcan drásticamente los tiempos muertos de los asesores telefónicos (ver Figura~\ref{fig:metodologia_5s}).
+
+%\begin{figure}[H]
+ %  \caption{Plan de Implementación de la Metodología 5S en la Operación}
+  %  \vspace{0.25cm}
+  %  \includegraphics[width=0.98\linewidth, keepaspectratio]{img/5s.png}
+  %  \par\vspace{0.25cm}
+  %  \raggedright
+  %  \fontsize{10}{12}\selectfont \textit{Nota.} Matriz de aplicación operativa de las cinco fases de las 5S en VERKOOP Soluciones y Servicios Generales S.R.L., detallando las acciones específicas para puestos físicos y escritorios virtuales, así como los resultados esperados de la implementación. Elaboración propia.
+  %  \label{fig:metodologia_5s}
+%\end{figure}
+
+\end{document}

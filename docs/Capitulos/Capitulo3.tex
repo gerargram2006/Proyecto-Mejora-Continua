@@ -10,6 +10,7 @@
 
 % ===== PAQUETES PARA LA CARÁTULA Y GRÁFICOS =====
 \usepackage{graphicx}
+\usepackage{pdflscape} % páginas horizontales (figuras amplias)
 \usepackage[table]{xcolor}
 % Colores utilizados en el diagrama de afinidad.
 \definecolor{cNivel1}{HTML}{D9EAF7}
@@ -21,7 +22,8 @@
 \usepackage{booktabs} % tablas profesionales
 \usepackage{longtable} % tablas que fluyen con el texto
 \usepackage{tikz} % para el borde de página y diagramas
-\usetikzlibrary{positioning, shapes.geometric, arrows.meta, calc, babel}
+\usetikzlibrary{positioning, shapes.geometric, shapes.arrows, arrows.meta, calc, babel}
+\usepackage{standalone} % permite insertar diagramas TikZ externos con \input
 
 % ===== RUTA DE IMÁGENES (relativa desde esta carpeta) =====
 \graphicspath{{../}}
@@ -86,9 +88,10 @@
 % Usar el mismo estilo de página que el documento completo (número solo abajo)
 \thispagestyle{fancy}
 
-% Mantener la numeración original del documento principal (capítulo 3, figuras 6-9)
+% Mantener la numeración original del documento principal (capítulo 3, figuras 6-11 y tablas 3-6)
 \setcounter{section}{2}
 \setcounter{figure}{5}
+\setcounter{table}{2}
 
 % Misma página impresa que en el documento completo (el capítulo inicia en la 14)
 \setcounter{page}{14}
@@ -266,5 +269,106 @@ El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cr
 
 %FIN DE DOP
 
+\newpage
+\subsection{Análisis de las causas}
+
+Una vez evidenciada la variabilidad en el rendimiento de ventas y cuantificados los tiempos muertos en la gestión operativa mediante el DAP y DOP, se procede al análisis de las causas raíz que generan la ineficiencia y el estrés en el equipo de asesores de VERKOOP S.R.L.
+
+Para este diagnóstico se emplean herramientas cualitativas y cuantitativas de ingeniería de la calidad organizadas en secuencia lógica:
+\begin{enumerate}
+    \item \textbf{Técnica de los Porqués:} Análisis sistemático para escalar desde las demoras en el puesto de trabajo hasta la deficiencia de gestión.
+    \item \textbf{Diagrama de Causa-Efecto (Ishikawa):} Categorización de las fuentes del problema bajo las 6M.
+    \item \textbf{Diagrama de Pareto:} Priorización cuantitativa (regla 80/20) de las causas principales a intervenir.
+\end{enumerate}
+
+\subsubsection{Técnica de los 5 Porqués}
+
+Para profundizar en el origen de las demoras críticas detectadas en el puesto de trabajo, se aplicó la técnica sistemática de los 5 Porqués a tres manifestaciones del problema: el desorden físico en el escritorio, la demora en la localización de los guiones comerciales y la saturación operativa de los asesores. En las Tablas~\ref{tab:5porques_desorden}, \ref{tab:5porques_guiones} y \ref{tab:5porques_saturacion} se presenta el escalamiento desde cada manifestación visible hasta la deficiencia de gestión que la ocasiona:
+
+\begin{table}[H]
+    \centering
+    \caption{Análisis de causa raíz del desorden físico en el puesto de trabajo mediante la técnica de los 5 Porqués}
+    \label{tab:5porques_desorden}
+    \vspace{0.25cm}
+    \includegraphics[width=1\linewidth, keepaspectratio]{img/tablaporques/tabla1.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Secuencia de cuestionamientos que evidencia la ausencia de la metodología 5S como causa raíz de la pérdida de tiempo en la búsqueda de herramientas de trabajo. Elaboración propia.
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Análisis de causa raíz de la demora en la localización de guiones comerciales mediante la técnica de los 5 Porqués}
+    \label{tab:5porques_guiones}
+    \vspace{0.25cm}
+    \includegraphics[width=1\linewidth, keepaspectratio]{img/tablaporques/tabla2.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Secuencia de cuestionamientos que identifica la falta de un procedimiento estandarizado de clasificación, rotulado y acceso visual a la documentación de ventas como causa raíz de la demora. Elaboración propia.
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Análisis de causa raíz de la saturación operativa y fatiga de los asesores mediante la técnica de los 5 Porqués}
+    \label{tab:5porques_saturacion}
+    \vspace{0.25cm}
+    \includegraphics[width=1\linewidth, keepaspectratio]{img/tablaporques/Tabla3.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Secuencia de cuestionamientos que evidencia la inexistencia de un balance de carga de trabajo basado en tiempos estándar y dotación adecuada de personal como causa raíz de la saturación. Elaboración propia.
+\end{table}
+
+\paragraph*{Interpretación}
+El análisis demuestra que los tiempos perdidos y la fatiga de los asesores no son responsabilidad directa de ellos, sino consecuencia de la falta de un entorno de trabajo organizado, de documentación estandarizada y de una carga laboral balanceada (Causas Raíz). Esto justifica técnicamente la necesidad de implementar la metodología 5S, la estandarización documental y el balance de carga de trabajo como soluciones estructurales.
+
+\subsubsection{Diagrama de Ishikawa}
+
+El diagrama de causa y efecto o diagrama de Ishikawa es una herramienta de análisis de causas que permite identificar y clasificar de forma sistemática los diversos factores que contribuyen a un problema operativo determinado. En la operación de VERKOOP Soluciones y Servicios Generales S.R.L., se estructuraron las causas fundamentales de las bajas conversiones, errores en llamadas y disminución de la productividad laboral a través de seis ejes analíticos: métodos y capacitación, materiales y herramientas, maquinaria y puestos de trabajo, mano de obra y clima laboral, medio ambiente y carga laboral, y medición y metas (ver Figura~\ref{fig:ishikawa}).
+
+\begin{landscape}
+\thispagestyle{empty} % evita el número de página girado de pdflscape
+\begin{figure}[H]
+    \caption{Diagrama de Causa y Efecto (Ishikawa) de las Consecuencias Operativas}
+    \label{fig:ishikawa}
+    \vspace{0.25cm}
+
+    \centering
+    \input{../ishikawa}
+    \par\vspace{0.25cm}
+
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Diagrama de espina de pescado que categoriza las causas primarias y secundarias asociadas a los errores frecuentes en llamadas, la caída en la calidad de atención y la disminución de la productividad en VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
+\end{figure}
+\vfill
+\centerline{\thepage}
+\end{landscape}
+
+\subsubsection{Diagrama de Pareto}
+
+El principio de Pareto establece que el 80\,\% de los problemas o defectos operacionales son generados por el 20\,\% de las causas raíz (principio de los pocos vitales frente a los muchos triviales). A partir del análisis cualitativo de Ishikawa, se realizó un levantamiento empírico de frecuencias sobre las fallas operativas registradas en la sala de operaciones durante el período evaluado, totalizando 320 incidencias (ver Figura~\ref{fig:tabla_pareto}).
+
+\begin{table}[H]
+    \centering
+    \caption{Tabla de Frecuencia y Priorización de Causas Operativas}
+    \vspace{0.25cm}
+    \includegraphics[width=1\linewidth, keepaspectratio]{img/Pareto2.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Distribución de frecuencias absolutas, relativas y acumuladas de las causas que originan demoras y deficiencias en el servicio de televentas de VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.
+    \label{fig:tabla_pareto}
+\end{table}
+
+Con base en la distribución de frecuencias se construyó el Diagrama de Pareto (ver Figura~\ref{fig:diagrama_pareto}), el cual evidencia que la causa C1 (``Desorden en el puesto / búsqueda de guiones'') con un 45.3\,\% y la causa C2 (``Falta de estandarización en plantillas/argumentarios'') con un 30.6\,\% concentran conjuntamente el 75.9\,\% del total de las deficiencias operativas. Por lo tanto, intervenir directamente en la organización del puesto y la estandarización documental permitirá mitigar la mayor parte de las pérdidas de productividad.
+
+\begin{figure}[H]
+    \centering
+    \caption{Diagrama de Pareto de las Causas de Deficiencias Operativas}
+    \vspace{0.25cm}
+    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Pareto1.png}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Gráfico de Pareto que delimita la zona de ``pocos vitales'' mediante la curva acumulada y la línea de corte del 80\,\%, demostrando que el desorden del puesto y la falta de estandarización son los factores prioritarios a resolver. Elaboración propia.
+    \label{fig:diagrama_pareto}
+\end{figure}
 
 \end{document}
