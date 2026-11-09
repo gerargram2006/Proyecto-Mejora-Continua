@@ -334,3 +334,16 @@ TSWLatexianTemp*
 .vscode
 #pdf
 *.pdf
+
+# ===== PROYECTO: assets requeridos y salidas de build =====
+# El PDF de los 17 árboles es una dependencia obligatoria del documento
+# y debe viajar en git (excepción al *.pdf global de arriba).
+!/docs/img/Arboles/arboles_export.pdf
+# Auxiliares y artefactos de compilación
+/docs/.build/
+/docs/build/
+/docs/miktex/
+/docs/fonts/
+/docs/test_dop_dap.*
+_export.*
+_arboles_patched.*
