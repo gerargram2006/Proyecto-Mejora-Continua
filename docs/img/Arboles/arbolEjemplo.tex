@@ -1,0 +1,70 @@
+\documentclass[11pt, landscape, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[a4paper, margin=1.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, decorations.pathreplacing}
+
+% Colores formales corporativos
+\definecolor{primaryblue}{RGB}{30, 58, 138}   % Azul marino formal para el tronco/problema
+\definecolor{secondaryblue}{RGB}{51, 65, 85}  % Gris azulado formal para medios principales
+\definecolor{accentblue}{RGB}{71, 85, 105}    % Gris plomo para acciones específicas
+\definecolor{textdark}{RGB}{15, 23, 42}       % Texto oscuro
+
+\begin{document}
+
+\begin{figure}[h!]
+\centering
+\vspace{0.8cm}
+\begin{tikzpicture}[
+    scale=0.82, transform shape,
+    % Estilo de cajas
+    rootbox/.style={rectangle, draw=primaryblue, thick, fill=primaryblue!10, text=primaryblue, font=\bfseries\sffamily, minimum width=4.5cm, minimum height=1.8cm, align=center, rounded corners=3px},
+    medbox/.style={rectangle, draw=secondaryblue, thick, fill=secondaryblue!5, text=textdark, font=\bfseries\sffamily, minimum width=4.5cm, minimum height=1.2cm, align=center, rounded corners=3px},
+    subbox/.style={rectangle, draw=accentblue, thick, fill=white, text=textdark, font=\sffamily\small, minimum width=4.5cm, minimum height=1.1cm, align=center, rounded corners=3px}
+]
+
+    % ==========================================
+    % 1. PROBLEMA CENTRAL (TRONCO)
+    % ==========================================
+    \node[rootbox] (root) at (0, 0) {Acumulación de desorden\\y falta de estandarización\\en los escritorios};
+    \node[font=\bfseries\sffamily\color{primaryblue}] at (2, -1.5) {¿Cómo?};
+
+    % ==========================================
+    % 2. MEDIOS PRINCIPALES (RAMAS NIVEL 1)
+    % ==========================================
+    \node[medbox] (med1) at (5.5,  4.2) {Implementar la fase de\\clasificación y orden (5S)};
+    \node[medbox] (med2) at (5.7,  0.0) {Establecer controles visuales\\y normativas de limpieza};
+    \node[medbox] (med3) at (5.5, -4.2) {Fomentar la disciplina\\organizacional y auditorías};
+
+    \node[font=\bfseries\sffamily\color{secondaryblue}] at (8,  3) {¿Cómo?};
+    \node[font=\bfseries\sffamily\color{secondaryblue}] at (8,  -1) {¿Cómo?};
+    \node[font=\bfseries\sffamily\color{secondaryblue}] at (8,  -5.3) {¿Cómo?};
+
+    % ==========================================
+    % 3. ACCIONES ESPECÍFICAS (HOJAS NIVEL 2)
+    % ==========================================
+    \node[subbox] (sub1) at (12,  5.4) {Retirar papeles obsoletos\\y material innecesario (Seiri)};
+    \node[subbox] (sub2) at (12,  3.0) {Asignar una ubicación fija\\a cada herramienta (Seiton)};
+
+    \node[subbox] (sub3) at (12,  1.2) {Ejecutar rutinas diarias\\de limpieza (Seiso)};
+    \node[subbox] (sub4) at (12, -1.2) {Crear manuales visuales\\y check-lists (Seiketsu)};
+
+    \node[subbox] (sub5) at (12, -3.0) {Realizar auditorías sorpresa\\de supervisión};
+    \node[subbox] (sub6) at (12, -5.4) {Estandarizar el orden en\\puestos compartidos};
+
+    % ==========================================
+    % 4. LLAVES DE DESGLOSE (BRACES)
+    % ==========================================
+    % Llave principal del tronco a los 3 medios
+    \draw [decorate,decoration={brace,amplitude=14pt,mirror},thick,secondaryblue] (3.1, 5.6) -- (3.1, -5.6);
+
+    % Llaves secundarias de los medios a las acciones
+    \draw [decorate,decoration={brace,amplitude=10pt,mirror},thick,accentblue] (9.3,  5.4) -- (9.3,  3.0);
+    \draw [decorate,decoration={brace,amplitude=10pt,mirror},thick,accentblue] (9.3,  1.2) -- (9.3, -1.2);
+    \draw [decorate,decoration={brace,amplitude=10pt,mirror},thick,accentblue] (9.3, -3.0) -- (9.3, -5.4);
+
+\end{tikzpicture}
+\end{figure}
+
+\end{document}

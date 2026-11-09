@@ -144,128 +144,32 @@ Para identificar con precisión dónde se generan las demoras y los tiempos impr
 
 El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada una de las actividades que realiza el asesor telefónico durante su jornada, clasificándolas en operaciones, inspecciones y demoras.
 
-\begin{figure}[H]
-    \centering
-    \caption{Diagrama de Análisis del Proceso (DAP)}
-    \vspace{0.2cm}
-    \includegraphics[width=\linewidth]{img/DAP.png}
+\clearpage
+\thispagestyle{empty}
+\refstepcounter{figure}
+\label{fig:grafico_dap}
+\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}Diagrama de Análisis del Proceso (DAP)}
+\begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt, anchor=center] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{img/DAP_VERKOOP.png}};
+\end{tikzpicture}
+\clearpage
 
-    \vspace{0.2cm}
-    \raggedright
-    \fontsize{10}{12}\selectfont \textit{Nota.} Representación detallada de las actividades y tiempos asociados al proceso de atención y ventas telefónicas, identificando los pasos que generan demoras y oportunidades de mejora. Elaboración propia.
-    \label{fig:grafico_dap}
-\end{figure}
-
-\newpage
 %%DOP
 \subsubsection{Diagrama de Operaciones del Proceso}
 
 El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cronológica las operaciones principales e inspecciones que conforman el flujo de atención y venta telefónica en VERKOOP S.R.L., permitiendo visualizar con claridad la articulación entre los recursos documentales, los sistemas informáticos y la interacción directa con el cliente.
 
-\begin{figure}[H]
-\centering
-\caption{Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
+\clearpage
+\thispagestyle{empty}
+\refstepcounter{figure}
 \label{fig:dop_estructurado_verkoop}
-\vspace{0.2cm}
-% Reducimos la escala general para que el diagrama no exceda el ancho del texto
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[
-    op/.style={circle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
-    insp/.style={rectangle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
-    comb/.style={rectangle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
-    lbl/.style={font=\footnotesize\sffamily, anchor=west, align=left, text width=2.9cm},
-    hdr/.style={font=\bfseries\small\sffamily, align=center}
-]
-
-    % ==========================================
-    % 2. ENCABEZADOS DE LAS RAMAS (Separados por 5 unidades)
-    % ==========================================
-    \node[hdr] at (0, 6.4) {Guiones y\\Plantillas};
-    \node[hdr] at (5.0, 6.4) {Sistemas y\\Aplicativo GTR};
-    \node[hdr] at (10.0, 6.4) {Contacto con\\el Cliente};
-
-
-    % ==========================================
-    % 3. RAMA IZQUIERDA (Guiones y Plantillas) en x=0
-    % ==========================================
-    \draw[thick] (0, 5.8) -- (0, 5.0);
-    \node (i3) [insp] at (0, 4.6) {3};
-    % El texto inicia exactamente 0.6 unidades a la derecha del centro (0.6)
-    \node[lbl] at (0.6, 4.6) {Revisión de guion};
-
-
-    % ==========================================
-    % 4. RAMA CENTRAL (Sistemas GTR) en x=5.0
-    % ==========================================
-    \draw[thick] (5.0, 5.8) -- (5.0, 5.0);
-    \node (i2) [insp] at (5.0, 4.6) {2};
-    \node[lbl] at (5.6, 4.6) {Validación de\\accesos};
-
-    \draw[thick] (5.0, 4.2) -- (5.0, 3.6);
-    \node (o2) [op] at (5.0, 3.2) {2};
-    \node[lbl] at (5.6, 3.2) {Apertura de\\ficha GTR};
-
-    % Conexión horizontal desde la rama izquierda hasta el borde del símbolo
-    \draw[thick] (0, 4.2) -- (0, 3.2) -- (o2.west);
-
-    % Conexión horizontal hacia la rama principal
-    \draw[thick] (5.0, 2.8) -- (5.0, 2.0) -- (10.0, 2.0);
-
-
-    % ==========================================
-    % 5. RAMA PRINCIPAL DERECHA (Atención / Venta) en x=10.0
-    % ==========================================
-    \draw[thick] (10.0, 5.8) -- (10.0, 5.0);
-    \node (i1) [insp] at (10.0, 4.6) {1};
-    \node[lbl] at (10.6, 4.6) {Verificación de\\datos};
-
-    \draw[thick] (10.0, 4.2) -- (10.0, 3.6);
-    \node (o1) [op] at (10.0, 3.2) {1};
-    \node[lbl] at (10.6, 3.2) {Presentación de\\oferta};
-
-    \draw[thick] (10.0, 2.8) -- (10.0, 1.625);
-
-    % --- ACTIVIDADES COMBINADAS CON DECIMALES ---
-    \node (c1) [comb] at (10.0, 1.2) {1};
-    \draw[thick] (10.0, 1.2) circle (4.25mm);
-    \node[lbl] at (10.7, 1.2) {Manejo de\\objeciones};
-
-    \draw[thick] (10.0, 0.775) -- (10.0, 0.225);
-    \node (o3) [op] at (10.0, -0.2) {3};
-    \node[lbl] at (10.6, -0.2) {Cierre y toma\\de datos};
-
-    \draw[thick] (10.0, -0.625) -- (10.0, -1.175);
-    \node (c2) [comb] at (10.0, -1.6) {2};
-    \draw[thick] (10.0, -1.6) circle (4.25mm);
-    \node[lbl] at (10.7, -1.6) {Auditoría y\\registro final};
-
-    % --- SERVICIO FINAL ---
-    \draw[thick] (10.0, -2.025) -- (10.0, -2.7);
-    \node[font=\bfseries\small\sffamily] at (10.0, -3.0) {SERVICIO FINAL};
-
-
-    % ==========================================
-    % 6. TABLA DE RESUMEN Y SÍMBOLOS
-    % ==========================================
-    \node[anchor=south west, inner sep=0pt] at (-0.5, -4.5) {
-        \begin{tabular}{|l|c|c|}
-        \hline
-        \multicolumn{3}{|c|}{\textbf{Resumen y símbolos}} \\ \hline
-        \textbf{ACTIVIDAD} & \textbf{CANT.} & \textbf{SÍMB.} \\ \hline
-        Operación & 3 & \tikz[baseline=-0.6ex]{\draw[thick] (0,0) circle (4.25mm);} \\ \hline
-        Inspección & 3 & \tikz[baseline=-0.6ex]{\draw[thick] (-4.25mm,-4.25mm) rectangle (4.25mm,4.25mm);} \\ \hline
-        Combinado & 2 & \tikz[baseline=-0.6ex]{\draw[thick] (-4.25mm,-4.25mm) rectangle (4.25mm,4.25mm); \draw[thick] (0,0) circle (4.25mm);} \\ \hline
-        \textbf{TOTAL} & \textbf{8} & \\ \hline
-        \end{tabular}
-    };
-
+\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
+\begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt, anchor=center] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{img/DOP_VERKOOP.png}};
 \end{tikzpicture}
-}
-
-\vspace{0.2cm}
-\raggedright
-\fontsize{10}{12}\selectfont \textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades y símbolos. Elaboración propia.
-\end{figure}
+\clearpage
 
 %FIN DE DOP
 

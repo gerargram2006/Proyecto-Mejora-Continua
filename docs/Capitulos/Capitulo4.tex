@@ -82,6 +82,19 @@
 }
 \makeatother
 
+\newcommand{\arbolfig}[3]{%
+\begin{figure}[H]
+    \centering
+    \caption{Árbol de soluciones para #3}
+    \label{#2}
+    \vspace{0.25cm}
+    \includegraphics[page=#1, width=\linewidth, keepaspectratio]{img/Arboles/arboles_export.pdf}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la problemática ``#3'' en medios y acciones concretas orientadas a su solución. Elaboración propia.
+\end{figure}
+}
+
 
 \begin{document}
 
@@ -109,42 +122,43 @@
 
 \subsection{Árbol de soluciones}
 
-A partir de las causas raíz identificadas en el Capítulo III mediante la técnica de los 5 Porqués, se construyeron tres árboles de soluciones que responden a la pregunta ``¿Cómo?'' para cada problema detectado. Esta herramienta permite desagregar cada causa raíz en medios, estrategias y acciones concretas, de modo que las propuestas de mejora no queden en enunciados generales sino que se traduzcan en intervenciones verificables sobre el puesto de trabajo, la documentación comercial y la carga operativa de los asesores.
+A partir de las causas raíz identificadas en el Capítulo III mediante la técnica de los 5 Porqués, se construyeron diecisiete árboles de soluciones, uno por cada problemática identificada en la lluvia de ideas, que responden a la pregunta ``¿Cómo?'' para cada problema detectado. Esta herramienta permite desagregar cada causa raíz en medios, estrategias y acciones concretas, de modo que las propuestas de mejora no queden en enunciados generales sino que se traduzcan en intervenciones verificables sobre el puesto de trabajo, la documentación comercial y la carga operativa de los asesores.
 
-El primer árbol (ver Figura~\ref{fig:arbol_desorden}) atiende la acumulación de desorden y la falta de estandarización en los escritorios; el segundo (ver Figura~\ref{fig:arbol_guiones}) aborda la demora en la localización de guiones y manuales comerciales; y el tercero (ver Figura~\ref{fig:arbol_saturacion}) enfrenta la saturación operativa y la fatiga derivadas del alto volumen de llamadas.
+En las Figuras~\ref{fig:arbol_1} a \ref{fig:arbol_17} se presentan los diecisiete árboles de soluciones correspondientes a las problemáticas identificadas en la lluvia de ideas, desde las metas de venta ajustadas hasta la caída de la productividad de las campañas.
 
-\begin{figure}[H]
-    \centering
-    \caption{Árbol de soluciones para la acumulación de desorden y falta de estandarización en los escritorios}
-    \label{fig:arbol_desorden}
-    \vspace{0.25cm}
-    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Arboles/arbol1.png}
-    \par\vspace{0.25cm}
-    \raggedright
-    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la causa raíz ``acumulación de desorden y falta de estandarización en los escritorios'' en estrategias de clasificación y orden, controles visuales y disciplina organizacional. Elaboración propia.
-\end{figure}
+\arbolfig{1}{fig:arbol_1}{metas de venta y atención muy ajustadas en el tiempo}
 
-\begin{figure}[H]
-    \centering
-    \caption{Árbol de soluciones para la demora en la localización de guiones y manuales comerciales}
-    \label{fig:arbol_guiones}
-    \vspace{0.25cm}
-    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Arboles/arbol2.png}
-    \par\vspace{0.25cm}
-    \raggedright
-    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la causa raíz ``demora excesiva en la localización de guiones y manuales comerciales'' en clasificación y codificación documental, soportes físicos de consulta y un repositorio digital unificado. Elaboración propia.
-\end{figure}
+\arbolfig{2}{fig:arbol_2}{sobrecarga de llamadas asignadas por turno}
 
-\begin{figure}[H]
-    \centering
-    \caption{Árbol de soluciones para la saturación operativa y fatiga por alto volumen de llamadas}
-    \label{fig:arbol_saturacion}
-    \vspace{0.25cm}
-    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Arboles/arbol3.png}
-    \par\vspace{0.25cm}
-    \raggedright
-    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la causa raíz ``saturación operativa y fatiga debido al alto volumen de llamadas'' en la reconfiguración de tiempos de transición, el balance de cargas y el dimensionamiento de turnos. Elaboración propia.
-\end{figure}
+\arbolfig{3}{fig:arbol_3}{falta de pausas adecuadas durante la jornada laboral}
+
+\arbolfig{4}{fig:arbol_4}{puestos de trabajo compartidos entre varios asesores}
+
+\arbolfig{5}{fig:arbol_5}{desorden en el área de trabajo (documentos y materiales)}
+
+\arbolfig{6}{fig:arbol_6}{guiones de venta difíciles de ubicar rápidamente}
+
+\arbolfig{7}{fig:arbol_7}{ambiente físico incómodo (ruido, espacio reducido)}
+
+\arbolfig{8}{fig:arbol_8}{presión constante por el cumplimiento de KPIs}
+
+\arbolfig{9}{fig:arbol_9}{clima laboral tenso en los turnos de mayor exigencia}
+
+\arbolfig{10}{fig:arbol_10}{alto índice de ausentismo del personal}
+
+\arbolfig{11}{fig:arbol_11}{alta rotación de asesores telefónicos}
+
+\arbolfig{12}{fig:arbol_12}{falta de capacitación continua en manejo de estrés y objeciones}
+
+\arbolfig{13}{fig:arbol_13}{comunicación deficiente entre supervisores y asesores}
+
+\arbolfig{14}{fig:arbol_14}{falta de reconocimiento o incentivos al desempeño}
+
+\arbolfig{15}{fig:arbol_15}{errores frecuentes durante las llamadas por presión y desorganización}
+
+\arbolfig{16}{fig:arbol_16}{disminución en la calidad de la atención al cliente}
+
+\arbolfig{17}{fig:arbol_17}{caída en la productividad de las campañas}
 
 \subsection{Eliminación de desperdicios aplicando Lean}
 

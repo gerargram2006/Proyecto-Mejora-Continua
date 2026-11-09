@@ -1,0 +1,231 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[a4paper, margin=1.5cm]{geometry}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, decorations.pathreplacing}
+
+\newif\ifarbolexport
+\ifdefined\ArbolExport\arbolexporttrue\fi
+\ifarbolexport
+\usepackage[active,tightpage]{preview}
+\PreviewEnvironment{tikzpicture}
+\newcommand{\salto}{}
+\else
+\newcommand{\salto}{\clearpage}
+\fi
+
+\definecolor{primaryblue}{RGB}{30, 58, 138}
+\definecolor{secondaryblue}{RGB}{51, 65, 85}
+\definecolor{accentblue}{RGB}{71, 85, 105}
+\definecolor{textdark}{RGB}{15, 23, 42}
+
+\newcommand{\leafpair}[4]{%
+\node[subbox] at (13.8, #1) {#3};
+\node[subbox] at (13.8, #2) {#4};
+}
+
+\newcommand{\arbol}[7]{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=0.95, transform shape,
+    rootbox/.style={rectangle, draw=primaryblue, thick, fill=primaryblue!10, text=primaryblue, font=\bfseries\sffamily, text width=4.3cm, minimum height=1.8cm, align=center, rounded corners=3px},
+    medbox/.style={rectangle, draw=secondaryblue, thick, fill=secondaryblue!5, text=textdark, font=\bfseries\sffamily, text width=4.3cm, minimum height=1.2cm, align=center, rounded corners=3px},
+    subbox/.style={rectangle, draw=accentblue, thick, fill=white, text=textdark, font=\sffamily\small, text width=4.3cm, minimum height=1.1cm, align=center, rounded corners=3px},
+    q/.style={font=\footnotesize\bfseries\sffamily, fill=white, inner sep=1pt}
+]
+\node[rootbox] (root) at (0, 0) {#1};
+\node[medbox] (med1) at (7.0,  3.2) {#2};
+\node[medbox] (med2) at (7.0,  0.0) {#3};
+\node[medbox] (med3) at (7.0, -3.2) {#4};
+\leafpair{4.0}{2.4}#5
+\leafpair{0.8}{-0.8}#6
+\leafpair{-2.4}{-4.0}#7
+
+\draw[decorate, decoration={brace, amplitude=12pt, mirror}, thick, secondaryblue] (3.6, 3.8) -- (3.6, -3.8);
+\draw[decorate, decoration={brace, amplitude=9pt, mirror}, thick, accentblue] (10.5, 4.55) -- (10.5, 1.85);
+\draw[decorate, decoration={brace, amplitude=9pt, mirror}, thick, accentblue] (10.5, 1.35) -- (10.5, -1.35);
+\draw[decorate, decoration={brace, amplitude=9pt, mirror}, thick, accentblue] (10.5, -1.85) -- (10.5, -4.55);
+
+\node[q, text=primaryblue, right=0.2cm of root] {¿Cómo?};
+\node[q, text=secondaryblue, right=0.15cm of med1] {¿Cómo?};
+\node[q, text=secondaryblue, right=0.15cm of med2] {¿Cómo?};
+\node[q, text=secondaryblue, right=0.15cm of med3] {¿Cómo?};
+\end{tikzpicture}
+\end{figure}
+}
+
+\begin{document}
+
+\arbol
+{Metas de venta y atención muy ajustadas en el tiempo}
+{Rediseñar las metas según el tiempo real de gestión}
+{Balancear la carga entre llamadas y tareas}
+{Monitorear el cumplimiento con indicadores justos}
+{{Medir tiempos estándar por tipo de llamada}{Fijar metas según capacidad y turno}}
+{{Distribuir llamadas según complejidad}{Reservar bloques para gestión administrativa}}
+{{Revisar avances semanales con el asesor}{Ajustar metas con evidencia operativa}}
+
+\arbol
+{Sobrecarga de llamadas asignadas por turno}
+{Dimensionar la carga de llamadas por asesor}
+{Redistribuir la demanda en tiempo real}
+{Optimizar el enrutamiento de llamadas}
+{{Calcular llamadas por hora y por turno}{Aplicar límites máximos diarios}}
+{{Activar colas de espera equilibradas}{Derivar excedentes a otro turno}}
+{{Priorizar llamadas por campaña}{Automatizar la asignación por disponibilidad}}
+
+\salto
+
+\arbol
+{Falta de pausas adecuadas durante la jornada laboral}
+{Programar pausas activas obligatorias}
+{Incorporar microdescansos entre llamadas}
+{Supervisar la carga y el bienestar del asesor}
+{{Definir pausas de 10 min cada 2 horas}{Registrar el cumplimiento de pausas}}
+{{Habilitar 2 min de recuperación por llamada}{Bloquear la agenda en el sistema}}
+{{Monitorear indicadores de fatiga}{Ajustar pausas según la demanda}}
+
+\arbol
+{Puestos de trabajo compartidos entre varios asesores}
+{Asignar puestos rotativos con inventario}
+{Estandarizar la entrega del puesto}
+{Definir responsabilidades por turno}
+{{Identificar cada puesto con código}{Registrar equipos y materiales por turno}}
+{{Crear checklist de inicio y cierre}{Verificar limpieza y equipos}}
+{{Nombrar un responsable de cierre}{Controlar el cumplimiento de la entrega}}
+
+\salto
+
+\arbol
+{Desorden en el área de trabajo (documentos y materiales)}
+{Implementar las 5S en el puesto de trabajo}
+{Establecer controles visuales}
+{Auditar el orden periódicamente}
+{{Retirar material innecesario (Seiri)}{Asignar ubicación fija (Seiton)}}
+{{Etiquetar cajones y archivadores}{Usar tableros de organización}}
+{{Programar inspecciones semanales}{Reconocer puestos mejor organizados}}
+
+\arbol
+{Guiones de venta difíciles de ubicar rápidamente}
+{Clasificar y codificar los guiones}
+{Digitalizar el repositorio de guiones}
+{Actualizar y controlar versiones}
+{{Ordenar por campaña y versión}{Etiquetar carpetas y archivadores}}
+{{Centralizar archivos en la nube}{Habilitar búsqueda por campaña}}
+{{Registrar fecha y responsable}{Retirar versiones obsoletas}}
+
+\salto
+
+\arbol
+{Ambiente físico incómodo (ruido, espacio reducido)}
+{Reducir el ruido en la sala de televentas}
+{Reordenar el espacio de trabajo}
+{Mejorar el confort y la ventilación}
+{{Instalar paneles acústicos}{Regular el volumen de los equipos}}
+{{Reubicar puestos según el flujo}{Liberar pasillos y áreas comunes}}
+{{Ajustar iluminación y temperatura}{Mantener la limpieza del ambiente}}
+
+\arbol
+{Presión constante por el cumplimiento de KPIs}
+{Reformular los KPIs de forma realista}
+{Comunicar el desempeño con transparencia}
+{Acompañar el cumplimiento con soporte}
+{{Definir indicadores alcanzables}{Incluir calidad además de volumen}}
+{{Publicar tableros de avance}{Explicar el cálculo de cada KPI}}
+{{Realizar retroalimentación individual}{Ofrecer coaching en casos críticos}}
+
+\salto
+
+\arbol
+{Clima laboral tenso en los turnos de mayor exigencia}
+{Fortalecer la comunicación del equipo}
+{Gestionar los turnos de alta demanda}
+{Desarrollar actividades de integración}
+{{Realizar reuniones breves de inicio}{Crear canales de consulta}}
+{{Rotar al personal en horas pico}{Reforzar la supervisión}}
+{{Programar dinámicas de equipo}{Reconocer logros colectivos}}
+
+\arbol
+{Alto índice de ausentismo del personal}
+{Identificar las causas del ausentismo}
+{Fortalecer el bienestar laboral}
+{Aplicar seguimiento y control}
+{{Registrar motivos de falta}{Analizar patrones por turno}}
+{{Implementar apoyo al colaborador}{Flexibilizar horarios justificados}}
+{{Revisar casos recurrentes}{Establecer planes de retorno}}
+
+\salto
+
+\arbol
+{Alta rotación de asesores telefónicos}
+{Mejorar la experiencia del nuevo asesor}
+{Diseñar una línea de carrera}
+{Retener el talento con incentivos}
+{{Aplicar inducción estructurada}{Asignar un tutor durante el inicio}}
+{{Definir rutas de crecimiento}{Vincular desempeño con ascensos}}
+{{Ofrecer bonos por permanencia}{Reconocer el desempeño destacado}}
+
+\arbol
+{Falta de capacitación continua en manejo de estrés y objeciones}
+{Programar capacitaciones periódicas}
+{Desarrollar habilidades blandas}
+{Medir el impacto de la capacitación}
+{{Crear un plan mensual de formación}{Registrar asistencia y evaluación}}
+{{Dictar talleres de manejo de estrés}{Realizar simulacros de objeciones}}
+{{Evaluar antes y después}{Aplicar casos reales en aula}}
+
+\salto
+
+\arbol
+{Comunicación deficiente entre supervisores y asesores}
+{Definir canales formales de comunicación}
+{Estandarizar las reuniones de equipo}
+{Fomentar la retroalimentación}
+{{Usar un canal único de avisos}{Establecer horarios de consulta}}
+{{Agendar reuniones semanales}{Documentar acuerdos y tareas}}
+{{Aplicar feedback individual}{Medir la satisfacción del equipo}}
+
+\arbol
+{Falta de reconocimiento o incentivos al desempeño}
+{Diseñar un programa de incentivos}
+{Reconocer el esfuerzo de forma pública}
+{Vincular incentivos con la calidad}
+{{Definir premios por metas}{Comunicar las reglas con claridad}}
+{{Publicar el ranking mensual}{Entregar reconocimientos visibles}}
+{{Incluir indicadores de calidad}{Revisar el programa periódicamente}}
+
+\salto
+
+\arbol
+{Errores frecuentes durante las llamadas por presión y desorganización}
+{Estandarizar el proceso de llamada}
+{Reducir la presión operativa}
+{Analizar y corregir los errores}
+{{Usar guiones y checklists}{Validar datos antes de cerrar}}
+{{Balancear la carga de llamadas}{Respetar las pausas activas}}
+{{Registrar las causas de error}{Capacitar en los puntos críticos}}
+
+\arbol
+{Disminución en la calidad de la atención al cliente}
+{Estandarizar la atención al cliente}
+{Monitorear la calidad de las llamadas}
+{Capacitar según los hallazgos}
+{{Definir protocolos de atención}{Aplicar guiones de calidad}}
+{{Realizar escuchas de control}{Medir la satisfacción del cliente}}
+{{Reforzar los puntos débiles}{Compartir buenas prácticas}}
+
+\salto
+
+\arbol
+{Caída en la productividad de las campañas}
+{Optimizar la gestión del tiempo}
+{Mejorar la asignación de recursos}
+{Medir y controlar la productividad}
+{{Eliminar tareas que no agregan valor}{Reducir los tiempos de espera}}
+{{Ajustar turnos a la demanda}{Asignar asesores por campaña}}
+{{Monitorear indicadores diarios}{Aplicar planes de mejora}}
+
+\end{document}

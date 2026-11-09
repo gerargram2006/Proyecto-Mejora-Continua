@@ -86,6 +86,19 @@
 }
 \makeatother
 
+\newcommand{\arbolfig}[3]{%
+\begin{figure}[H]
+    \centering
+    \caption{Árbol de soluciones para #3}
+    \label{#2}
+    \vspace{0.25cm}
+    \includegraphics[page=#1, width=\linewidth, keepaspectratio]{img/Arboles/arboles_export.pdf}
+    \par\vspace{0.25cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la problemática ``#3'' en medios y acciones concretas orientadas a su solución. Elaboración propia.
+\end{figure}
+}
+
 
 \begin{document}
 
@@ -633,226 +646,32 @@ Para identificar con precisión dónde se generan las demoras y los tiempos impr
 
 El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada una de las actividades que realiza el asesor telefónico durante su jornada, clasificándolas en operaciones, inspecciones y demoras.
 
-\newpage
+\clearpage
+\thispagestyle{empty}
+\refstepcounter{figure}
+\label{fig:grafico_dap}
+\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}Diagrama de Análisis del Proceso (DAP)}
+\begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt, anchor=center] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{img/DAP_VERKOOP.png}};
+\end{tikzpicture}
+\clearpage
 
-\begin{figure}[H]
-    \centering
-    \caption{Diagrama de Análisis del Proceso (DAP)}
-    \label{fig:grafico_dap}
-    \vspace{0.2cm}
-    \begingroup
-    \singlespacing
-    \footnotesize
-    \setlength{\tabcolsep}{2pt}
-    \renewcommand{\arraystretch}{1.15}
-
-    % ===== ENCABEZADO DEL FORMATO =====
-    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{7.4cm}|X|}
-    \hline
-    \begin{minipage}[t]{7.1cm}
-        \vspace{0pt}
-        \centering
-        {\normalsize\bfseries Cursograma Analítico}\\[1pt]
-        {\small Diagrama de Proceso de Flujo}
-    \end{minipage}
-    &
-    \begin{minipage}[t]{8.0cm}
-        \vspace{0pt}
-        \raggedleft
-        \textbf{Fecha:} \underline{\hspace{0.6cm}} / \underline{\hspace{0.6cm}} / \underline{\hspace{0.6cm}}\\[1pt]
-        \textbf{Hoja Nro.} \underline{\hspace{0.5cm}} de \underline{\hspace{0.5cm}}
-    \end{minipage}
-    \\ \hline
-    \begin{minipage}[t]{7.1cm}
-        \vspace{0pt}
-        \raggedright
-        \textbf{Actividad:}\\[2pt]
-        \textbf{Departamento:}\\[2pt]
-        \textbf{Operario:}\\[2pt]
-        \textbf{Método:} \casilla\ Actual \quad \casilla\ Propuesto\\[2pt]
-        \textbf{Tipo:} \casilla\ Operario \quad \casilla\ Equipo \quad \casilla\ Material\\[2pt]
-        \textbf{Elaborado:}
-    \end{minipage}
-    &
-    \begin{minipage}[t]{8.0cm}
-        \vspace{0pt}
-        \centering
-        \begin{tabular}{|l|c|c|c|}
-        \hline
-        \multicolumn{4}{|c|}{\textbf{RESUMEN}}\\ \hline
-        \textbf{Actividad} & \textbf{Actual} & \textbf{Propuesta} & \textbf{Economía}\\ \hline
-        Operación & 6 & & \\ \hline
-        Inspección & 2 & & \\ \hline
-        Transporte & 0 & & \\ \hline
-        Espera & 3 & & \\ \hline
-        Almacenamiento & 0 & & \\ \hline
-        Operación/Inspección & 0 & & \\ \hline
-        Cantidad & \multicolumn{3}{c|}{1 llamada}\\ \hline
-        Distancia & \multicolumn{3}{c|}{--}\\ \hline
-        Tiempo & \multicolumn{3}{c|}{19.0 min}\\ \hline
-        \end{tabular}
-    \end{minipage}
-    \\ \hline
-    \end{tabularx}
-
-    \vspace{0.15cm}
-
-    % ===== DETALLE DE ACTIVIDADES =====
-    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{0.55cm}|>{\centering\arraybackslash}p{0.55cm}|>{\centering\arraybackslash}p{0.55cm}|>{\centering\arraybackslash}p{0.55cm}|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.2cm}|}
-    \hline
-    \textbf{Descripción} & \textbf{Cantidad (und)} & \textbf{Distancia (m)} & \textbf{Tiempo (min)} & \multicolumn{5}{c|}{\textbf{Símbolos}} & \textbf{Observaciones}\\ \hline
-    & & & & \simboloOperacion & \simboloInspeccion & \textbf{D} & $\Rightarrow$ & $\nabla$ & \\ \hline
-    1. Ingreso al aplicativo y sistema GTR & 1 & -- & 1.0 & \dapdot{dapS1} & & & & & \\ \hline
-    2. Espera de asignación de llamada & 1 & -- & 2.0 & & & \dapdot{dapS2} & & & \\ \hline
-    3. El cliente contesta la llamada & 1 & -- & 0.5 & \dapdot{dapS3} & & & & & \\ \hline
-    4. Búsqueda del guion de ventas físico & 1 & -- & 1.5 & & & \dapdot{dapS4} & & & \\ \hline
-    5. Presentación de la oferta comercial & 1 & -- & 3.0 & \dapdot{dapS5} & & & & & \\ \hline
-    6. Escucha de objeciones del cliente & 1 & -- & 2.0 & \dapdot{dapS6} & & & & & \\ \hline
-    7. Búsqueda de material de apoyo y plantillas & 1 & -- & 1.0 & & & \dapdot{dapS7} & & & \\ \hline
-    8. Resolución de objeciones & 1 & -- & 2.0 & \dapdot{dapS8} & & & & & \\ \hline
-    9. Validación de aceptación de la oferta & 1 & -- & 1.0 & & \dapdot{dapS9} & & & & \\ \hline
-    10. Toma de datos personales y de contacto & 1 & -- & 3.0 & \dapdot{dapS10} & & & & & \\ \hline
-    11. Registro de la venta en el sistema (Back Office) & 1 & -- & 2.0 & & \dapdot{dapS11} & & & & \\ \hline
-    \textbf{TOTAL} & \textbf{1 llamada} & \textbf{--} & \textbf{19.0} & \textbf{6} & \textbf{2} & \textbf{3} & \textbf{0} & \textbf{0} & \\ \hline
-    \end{tabularx}
-
-    % ===== LÍNEA QUE CONECTA LOS SÍMBOLOS =====
-    \begin{tikzpicture}[remember picture, overlay]
-        \draw[thick] (dapS1) -- (dapS2) -- (dapS3) -- (dapS4) -- (dapS5) -- (dapS6) -- (dapS7) -- (dapS8) -- (dapS9) -- (dapS10) -- (dapS11);
-    \end{tikzpicture}
-
-    \vspace{0.2cm}
-    \raggedright
-    \fontsize{10}{12}\selectfont \textit{Nota.} Representación detallada de las actividades y tiempos asociados al proceso de atención y ventas telefónicas, identificando los pasos que generan demoras y oportunidades de mejora. Elaboración propia.
-    \endgroup
-\end{figure}
-
-\newpage
 %%DOP
 \subsubsection{Diagrama de Operaciones del Proceso}
 
 El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cronológica las operaciones principales e inspecciones que conforman el flujo de atención y venta telefónica en VERKOOP S.R.L., permitiendo visualizar con claridad la articulación entre los recursos documentales, los sistemas informáticos y la interacción directa con el cliente.
 
-\begin{figure}[H]
-\centering
-\caption{Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
+\clearpage
+\thispagestyle{empty}
+\refstepcounter{figure}
 \label{fig:dop_estructurado_verkoop}
-\vspace{0.2cm}
-% ===== ENCABEZADO DEL FORMATO =====
-\begingroup
-\singlespacing
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\hline
-\multicolumn{3}{|c|}{\normalsize\textbf{DIAGRAMA DE OPERACIONES DEL PROCESO}} \\ \hline
-\textbf{Actividad:} & \textbf{Parte:} & \textbf{Fecha:} \underline{\hspace{0.5cm}} / \underline{\hspace{0.5cm}} / \underline{\hspace{0.5cm}} \\ \hline
-\textbf{Departamento:} & \textbf{Operario(s):} & \textbf{Hoja Nro.} \underline{\hspace{0.5cm}} de \underline{\hspace{0.5cm}} \\ \hline
-\textbf{Elaborado por:} & & \textbf{Método:} \casilla\ Actual \quad \casilla\ Propuesto \\ \hline
-\multicolumn{2}{|l|}{\textbf{Tipo:} \casilla\ Operario \quad \casilla\ Material \quad \casilla\ Máquina} & \\ \hline
-\end{tabularx}
-\endgroup
-\vspace{0.15cm}
-% Reducimos la escala general para que el diagrama no exceda el ancho del texto
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[
-    op/.style={circle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
-    insp/.style={rectangle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
-    comb/.style={rectangle, draw=black, thick, minimum size=8.5mm, inner sep=0pt, font=\bfseries\small},
-    lbl/.style={font=\footnotesize\sffamily, anchor=west, align=left, text width=2.9cm},
-    hdr/.style={font=\bfseries\small\sffamily, align=center}
-]
-
-    % ==========================================
-    % 2. ENCABEZADOS DE LAS RAMAS (Separados por 5 unidades)
-    % ==========================================
-    \node[hdr] at (0, 6.4) {Guiones y\\Plantillas};
-    \node[hdr] at (5.0, 6.4) {Sistemas y\\Aplicativo GTR};
-    \node[hdr] at (10.0, 6.4) {Contacto con\\el Cliente};
-
-
-    % ==========================================
-    % 3. RAMA IZQUIERDA (Guiones y Plantillas) en x=0
-    % ==========================================
-    \draw[thick] (0, 5.8) -- (0, 5.0);
-    \node (i3) [insp] at (0, 4.6) {3};
-    % El texto inicia exactamente 0.6 unidades a la derecha del centro (0.6)
-    \node[lbl] at (0.6, 4.6) {Revisión de guion};
-
-
-    % ==========================================
-    % 4. RAMA CENTRAL (Sistemas GTR) en x=5.0
-    % ==========================================
-    \draw[thick] (5.0, 5.8) -- (5.0, 5.0);
-    \node (i2) [insp] at (5.0, 4.6) {2};
-    \node[lbl] at (5.6, 4.6) {Validación de\\accesos};
-
-    \draw[thick] (5.0, 4.2) -- (5.0, 3.6);
-    \node (o2) [op] at (5.0, 3.2) {3};
-    \node[lbl] at (5.6, 3.2) {Apertura de\\ficha GTR};
-
-    % Conexión horizontal desde la rama izquierda hasta el borde del símbolo
-    \draw[thick] (0, 4.2) -- (0, 3.2) -- (o2.west);
-
-    % Conexión horizontal hacia la rama principal
-    \draw[thick] (5.0, 2.8) -- (5.0, 2.0) -- (10.0, 2.0);
-
-
-    % ==========================================
-    % 5. RAMA PRINCIPAL DERECHA (Atención / Venta) en x=10.0
-    % ==========================================
-    \draw[thick] (10.0, 5.8) -- (10.0, 5.0);
-    \node (i1) [insp] at (10.0, 4.6) {1};
-    \node[lbl] at (10.6, 4.6) {Verificación de\\datos};
-
-    \draw[thick] (10.0, 4.2) -- (10.0, 3.6);
-    \node (o1) [op] at (10.0, 3.2) {1};
-    \node[lbl] at (10.6, 3.2) {Presentación de\\oferta};
-
-    \draw[thick] (10.0, 2.8) -- (10.0, 1.625);
-
-    % --- ACTIVIDADES COMBINADAS ---
-    \node (c1) [comb] at (10.0, 1.2) {1};
-    \draw[thick] (10.0, 1.2) circle (4.25mm);
-    \node[lbl] at (10.7, 1.2) {Manejo de\\objeciones};
-
-    \draw[thick] (10.0, 0.775) -- (10.0, 0.225);
-    \node (o3) [op] at (10.0, -0.2) {2};
-    \node[lbl] at (10.6, -0.2) {Cierre y toma\\de datos};
-
-    \draw[thick] (10.0, -0.625) -- (10.0, -1.175);
-    \node (c2) [comb] at (10.0, -1.6) {2};
-    \draw[thick] (10.0, -1.6) circle (4.25mm);
-    \node[lbl] at (10.7, -1.6) {Auditoría y\\registro final};
-
-    % --- SERVICIO FINAL ---
-    \draw[thick] (10.0, -2.025) -- (10.0, -2.7);
-    \node[font=\bfseries\small\sffamily] at (10.0, -3.0) {SERVICIO FINAL};
-
-
-    % ==========================================
-    % 6. TABLA DE RESUMEN
-    % ==========================================
-    \node[anchor=south west, inner sep=0pt] at (-0.5, -4.5) {
-        \begin{tabular}{|l|c|c|}
-        \hline
-        \multicolumn{3}{|c|}{\textbf{RESUMEN}} \\ \hline
-        \textbf{Actividad} & \textbf{Cantidad} & \textbf{Tiempo (min)} \\ \hline
-        Operación & 3 & -- \\ \hline
-        Inspección & 3 & -- \\ \hline
-        Combinado & 2 & -- \\ \hline
-        \textbf{TOTAL} & \textbf{8} & \textbf{--} \\ \hline
-        \end{tabular}
-    };
-
+\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
+\begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt, anchor=center] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{img/DOP_VERKOOP.png}};
 \end{tikzpicture}
-}
-
-\vspace{0.2cm}
-\raggedright
-\fontsize{10}{12}\selectfont \textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades. Elaboración propia.
-\end{figure}
+\clearpage
 
 %FIN DE DOP
 
@@ -1122,42 +941,43 @@ Con base en la distribución de frecuencias se construyó el Diagrama de Pareto 
 
 \subsection{Árbol de soluciones}
 
-A partir de las causas raíz identificadas en el Capítulo III mediante la técnica de los 5 Porqués, se construyeron tres árboles de soluciones que responden a la pregunta ``¿Cómo?'' para cada problema detectado. Esta herramienta permite desagregar cada causa raíz en medios, estrategias y acciones concretas, de modo que las propuestas de mejora no queden en enunciados generales sino que se traduzcan en intervenciones verificables sobre el puesto de trabajo, la documentación comercial y la carga operativa de los asesores.
+A partir de las causas raíz identificadas en el Capítulo III mediante la técnica de los 5 Porqués, se construyeron diecisiete árboles de soluciones, uno por cada problemática identificada en la lluvia de ideas, que responden a la pregunta ``¿Cómo?'' para cada problema detectado. Esta herramienta permite desagregar cada causa raíz en medios, estrategias y acciones concretas, de modo que las propuestas de mejora no queden en enunciados generales sino que se traduzcan en intervenciones verificables sobre el puesto de trabajo, la documentación comercial y la carga operativa de los asesores.
 
-El primer árbol (ver Figura~\ref{fig:arbol_desorden}) atiende la acumulación de desorden y la falta de estandarización en los escritorios; el segundo (ver Figura~\ref{fig:arbol_guiones}) aborda la demora en la localización de guiones y manuales comerciales; y el tercero (ver Figura~\ref{fig:arbol_saturacion}) enfrenta la saturación operativa y la fatiga derivadas del alto volumen de llamadas.
+En las Figuras~\ref{fig:arbol_1} a \ref{fig:arbol_17} se presentan los diecisiete árboles de soluciones correspondientes a las problemáticas identificadas en la lluvia de ideas, desde las metas de venta ajustadas hasta la caída de la productividad de las campañas.
 
-\begin{figure}[H]
-    \centering
-    \caption{Árbol de soluciones para la acumulación de desorden y falta de estandarización en los escritorios}
-    \label{fig:arbol_desorden}
-    \vspace{0.25cm}
-    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Arboles/arbol1.png}
-    \par\vspace{0.25cm}
-    \raggedright
-    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la causa raíz ``acumulación de desorden y falta de estandarización en los escritorios'' en estrategias de clasificación y orden, controles visuales y disciplina organizacional. Elaboración propia.
-\end{figure}
+\arbolfig{1}{fig:arbol_1}{metas de venta y atención muy ajustadas en el tiempo}
 
-\begin{figure}[H]
-    \centering
-    \caption{Árbol de soluciones para la demora en la localización de guiones y manuales comerciales}
-    \label{fig:arbol_guiones}
-    \vspace{0.25cm}
-    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Arboles/arbol2.png}
-    \par\vspace{0.25cm}
-    \raggedright
-    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la causa raíz ``demora excesiva en la localización de guiones y manuales comerciales'' en clasificación y codificación documental, soportes físicos de consulta y un repositorio digital unificado. Elaboración propia.
-\end{figure}
+\arbolfig{2}{fig:arbol_2}{sobrecarga de llamadas asignadas por turno}
 
-\begin{figure}[H]
-    \centering
-    \caption{Árbol de soluciones para la saturación operativa y fatiga por alto volumen de llamadas}
-    \label{fig:arbol_saturacion}
-    \vspace{0.25cm}
-    \includegraphics[width=0.92\linewidth, keepaspectratio]{img/Arboles/arbol3.png}
-    \par\vspace{0.25cm}
-    \raggedright
-    \fontsize{10}{12}\selectfont \textit{Nota.} Desagregación de la causa raíz ``saturación operativa y fatiga debido al alto volumen de llamadas'' en la reconfiguración de tiempos de transición, el balance de cargas y el dimensionamiento de turnos. Elaboración propia.
-\end{figure}
+\arbolfig{3}{fig:arbol_3}{falta de pausas adecuadas durante la jornada laboral}
+
+\arbolfig{4}{fig:arbol_4}{puestos de trabajo compartidos entre varios asesores}
+
+\arbolfig{5}{fig:arbol_5}{desorden en el área de trabajo (documentos y materiales)}
+
+\arbolfig{6}{fig:arbol_6}{guiones de venta difíciles de ubicar rápidamente}
+
+\arbolfig{7}{fig:arbol_7}{ambiente físico incómodo (ruido, espacio reducido)}
+
+\arbolfig{8}{fig:arbol_8}{presión constante por el cumplimiento de KPIs}
+
+\arbolfig{9}{fig:arbol_9}{clima laboral tenso en los turnos de mayor exigencia}
+
+\arbolfig{10}{fig:arbol_10}{alto índice de ausentismo del personal}
+
+\arbolfig{11}{fig:arbol_11}{alta rotación de asesores telefónicos}
+
+\arbolfig{12}{fig:arbol_12}{falta de capacitación continua en manejo de estrés y objeciones}
+
+\arbolfig{13}{fig:arbol_13}{comunicación deficiente entre supervisores y asesores}
+
+\arbolfig{14}{fig:arbol_14}{falta de reconocimiento o incentivos al desempeño}
+
+\arbolfig{15}{fig:arbol_15}{errores frecuentes durante las llamadas por presión y desorganización}
+
+\arbolfig{16}{fig:arbol_16}{disminución en la calidad de la atención al cliente}
+
+\arbolfig{17}{fig:arbol_17}{caída en la productividad de las campañas}
 
 \subsection{Eliminación de desperdicios aplicando Lean}
 
