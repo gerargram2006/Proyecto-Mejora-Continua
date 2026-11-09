@@ -32,19 +32,31 @@ Actualmente, el documento LaTeX abarca hasta el **Capítulo II: Diagnóstico Sit
   1. **Procesos de la Empresa:** Diagramas de bloques, flujo de procesos y mapa de procesos.
   2. **Lluvia de ideas:** Tabla estructurada con los problemas causantes de estrés.
   3. **Diagramas de Afinidad:** Agrupación y clasificación de los problemas identificados.
+* **Capítulo III: Medición y Análisis**
+  1. Diagramas menores (DAP y DOP), Ishikawa, Pareto y técnica de los 5 Porqués.
+* **Capítulo IV: Propuestas de Mejora**
+  1. Diecisiete árboles de soluciones y eliminación de desperdicios (Lean).
 * **Bibliografía:** Referencias formateadas bajo los lineamientos APA 7ma Edición.
 
-*(Nota: Las secciones de Introducción, Capítulos III y IV, Conclusiones y Recomendaciones se encuentran en la estructura del documento pero comentadas a la espera de contenido en los próximos entregables. La sección de **Anexos** se encuentra completamente habilitada e incluye el registro fotográfico de las instalaciones de la empresa y puestos de trabajo).*
+*(Nota: Las secciones de Introducción, Conclusiones y Recomendaciones se encuentran en la estructura del documento pero comentadas a la espera de los próximos entregables. La sección de **Anexos** se encuentra habilitada e incluye el registro fotográfico de las instalaciones de la empresa y puestos de trabajo).*
 
 ## 🛠 Aspectos Técnicos del Repositorio (LaTeX)
 El documento está siendo redactado utilizando el formato estandarizado **APA 7ma Edición** con adaptaciones específicas a la guía de proyectos de TECSUP:
-* **Márgenes:** Izquierdo 3.0 cm, el resto 2.5 cm.
+* **Márgenes:** 2.5 cm en los cuatro lados (`\geometry{margin=2.5cm}`).
 * **Fuente:** Times New Roman, 12 pt.
 * **Interlineado:** Doble con espaciado posterior de 6 ptos.
 * **Sangría:** 1.27 cm al inicio de cada párrafo con texto justificado.
 
 ### ¿Cómo compilar el proyecto?
-Si deseas compilar este proyecto localmente, asegúrate de tener instalada una distribución de LaTeX (como TeX Live o MiKTeX) y compilar el archivo principal `.tex`. También es totalmente compatible con editores en la nube como **Overleaf**.
+
+Desde la raíz del repositorio, con MiKTeX o TeX Live instalado y `latexmk` disponible:
+
+```bash
+./build.sh          # compila el documento completo (genera docs/*.pdf)
+./build.sh clean    # borra los auxiliares de compilación
+```
+
+El script verifica que todas las imágenes referenciadas existan y, si falta `docs/img/Arboles/arboles_export.pdf` (el PDF con los 17 árboles), lo regenera automáticamente desde `docs/img/Arboles/arboles.tex`. Los auxiliares se guardan en `docs/.build/`, de modo que `docs/` solo contiene fuentes y el PDF final. También es compatible con editores en la nube como **Overleaf** (usar pdfLaTeX).
 
 ### 📺 Guía para instalar LaTeX en VSCode
 Para que todos los integrantes del grupo tengan el mismo entorno, sigue esta guía en video: [Instalar LaTeX en Visual Studio Code (VS Code)](https://www.youtube.com/watch?v=9w7eb56bF7Y&t=29s). Te permitirá compilar y visualizar el documento sin salir de VSCode.
