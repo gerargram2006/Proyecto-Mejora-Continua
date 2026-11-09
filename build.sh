@@ -50,7 +50,7 @@ if [ ! -f "$TREE_PDF" ]; then
 fi
 
 # --- verificar que todas las imágenes referenciadas existan ---
-"$ROOT/scripts/check-assets.sh"
+"bash" "$ROOT/scripts/check-assets.sh"
 
 # --- compilar ---
 echo "==> Compilando $MAIN ..."

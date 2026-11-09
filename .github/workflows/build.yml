@@ -1,0 +1,41 @@
+---
+name: Compilar documento
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar assets referenciados
+        run: bash scripts/check-assets.sh
+
+      - name: Compilar con pdfLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: docs
+          root_file: 3C24AB_TRABAJO_GRUPAL__3_GRUPO_N_5.tex
+          latexmk_use_xelatex: false
+          latexmk_use_lualatex: false
+          args: -pdf -interaction=nonstopmode -file-line-error
+
+      - name: Comprobar PDF generado
+        run: |
+          test -f docs/3C24AB_TRABAJO_GRUPAL__3_GRUPO_N_5.pdf
+          ls -l docs/*.pdf
+
+      - name: Subir PDF como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: documento-pdf
+          path: docs/3C24AB_TRABAJO_GRUPAL__3_GRUPO_N_5.pdf
+          if-no-files-found: error
