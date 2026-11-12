@@ -23,7 +23,7 @@
 Este repositorio contiene el código fuente en LaTeX y los recursos gráficos del trabajo grupal correspondiente al curso de **Calidad y Mejora Continua** del Instituto Tecnológico Superior TECSUP.
 
 ## 📋 Estructura del Documento Actual
-Actualmente, el documento LaTeX abarca hasta el **Capítulo II: Diagnóstico Situacional de la Empresa**, con una estructura formal que incluye:
+Actualmente, el documento LaTeX integra el desarrollo de los capítulos de diagnóstico, medición y propuestas de mejora, abarcando hasta el **Capítulo IV: Propuestas de Mejora** y la sección de **Anexos**, con una estructura formal que incluye:
 * **Índices automáticos:** Tabla de contenidos, Índice de Tablas e Índice de Figuras.
 * **Capítulo I: Generalidades de la Empresa**
   1. Descripción de la empresa, Organigrama, Identidad Corporativa.
@@ -33,12 +33,16 @@ Actualmente, el documento LaTeX abarca hasta el **Capítulo II: Diagnóstico Sit
   2. **Lluvia de ideas:** Tabla estructurada con los problemas causantes de estrés.
   3. **Diagramas de Afinidad:** Agrupación y clasificación de los problemas identificados.
 * **Capítulo III: Medición y Análisis**
-  1. Diagramas menores (DAP y DOP), Ishikawa, Pareto y técnica de los 5 Porqués.
+  1. Diagramas menores de procesos (DAP y DOP de operaciones de televentas).
+  2. **Matriz de los 5 Porqués:** Tabla consolidada de 6 columnas en formato vertical multipágina (`longtable`), detallando la secuencia sistemática de cuestionamientos y causas raíz de las 17 problemáticas operativas bajo los estándares docentes.
+  3. Diagrama de Causa y Efecto (Ishikawa) estructurado bajo las 6M.
+  4. Diagrama de Pareto (regla 80/20) y tabla de frecuencias de causas operativas.
 * **Capítulo IV: Propuestas de Mejora**
-  1. Diecisiete árboles de soluciones y eliminación de desperdicios (Lean).
+  1. Diecisiete árboles de soluciones estructurados (PDF vectorial integrado).
+  2. Identificación y eliminación de desperdicios (filosofía Lean aplicada a televentas).
 * **Bibliografía:** Referencias formateadas bajo los lineamientos APA 7ma Edición.
 
-*(Nota: Las secciones de Introducción, Conclusiones y Recomendaciones se encuentran en la estructura del documento pero comentadas a la espera de los próximos entregables. La sección de **Anexos** se encuentra habilitada e incluye el registro fotográfico de las instalaciones de la empresa y puestos de trabajo).*
+*(Nota: Las secciones de Introducción, Conclusiones y Recomendaciones se encuentran estructuradas en el documento base para los entregables finales. La sección de **Anexos** se encuentra habilitada e incluye el registro fotográfico de las instalaciones y puestos de trabajo).*
 
 ## 🛠 Aspectos Técnicos del Repositorio (LaTeX)
 El documento está siendo redactado utilizando el formato estandarizado **APA 7ma Edición** con adaptaciones específicas a la guía de proyectos de TECSUP:
