@@ -647,14 +647,16 @@ Para identificar con precisión dónde se generan las demoras y los tiempos impr
 El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada una de las actividades que realiza el asesor telefónico durante su jornada, clasificándolas en operaciones, inspecciones y demoras.
 
 \clearpage
-\thispagestyle{empty}
-\refstepcounter{figure}
-\label{fig:grafico_dap}
-\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}Diagrama de Análisis del Proceso (DAP)}
-\begin{tikzpicture}[remember picture, overlay]
-    \node[inner sep=0pt, anchor=center] at (current page.center)
-        {\includegraphics[width=\paperwidth,height=\paperheight]{img/DAP_VERKOOP.png}};
-\end{tikzpicture}
+\begin{figure}[H]
+    \centering
+    \caption{Diagrama de Análisis del Proceso (DAP)}
+    \label{fig:grafico_dap}
+    \vspace{0.2cm}
+    \includegraphics[width=0.92\linewidth,height=0.92\textheight,keepaspectratio]{img/DAP_VERKOOP.png}
+    \par\vspace{0.2cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Representación detallada de las actividades y tiempos asociados al proceso de atención y ventas telefónicas, identificando los pasos que generan demoras y oportunidades de mejora. Elaboración propia.
+\end{figure}
 \clearpage
 
 %%DOP
@@ -663,14 +665,16 @@ El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada 
 El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cronológica las operaciones principales e inspecciones que conforman el flujo de atención y venta telefónica en VERKOOP S.R.L., permitiendo visualizar con claridad la articulación entre los recursos documentales, los sistemas informáticos y la interacción directa con el cliente.
 
 \clearpage
-\thispagestyle{empty}
-\refstepcounter{figure}
-\label{fig:dop_estructurado_verkoop}
-\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
-\begin{tikzpicture}[remember picture, overlay]
-    \node[inner sep=0pt, anchor=center] at (current page.center)
-        {\includegraphics[width=\paperwidth,height=\paperheight]{img/DOP_VERKOOP.png}};
-\end{tikzpicture}
+\begin{figure}[H]
+    \centering
+    \caption{Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}
+    \label{fig:dop_estructurado_verkoop}
+    \vspace{0.2cm}
+    \includegraphics[width=0.92\linewidth,height=0.92\textheight,keepaspectratio]{img/DOP_VERKOOP.png}
+    \par\vspace{0.2cm}
+    \raggedright
+    \fontsize{10}{12}\selectfont \textit{Nota.} Representación secuencial de las operaciones, inspecciones y actividades combinadas del proceso de atención y venta telefónica, con su numeración correspondiente y la tabla resumen de actividades. Elaboración propia.
+\end{figure}
 \clearpage
 
 %FIN DE DOP
