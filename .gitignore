@@ -339,6 +339,7 @@ TSWLatexianTemp*
 # El PDF de los 17 árboles es una dependencia obligatoria del documento
 # y debe viajar en git (excepción al *.pdf global de arriba).
 !/docs/img/Arboles/arboles_export.pdf
+!/docs/img/tablaporques/TABLAPORQUES.pdf
 # Auxiliares y artefactos de compilación
 /docs/.build/
 /docs/build/

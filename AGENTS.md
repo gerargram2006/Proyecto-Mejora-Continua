@@ -19,9 +19,11 @@ LaTeX report (Spanish, APA 7 + TECSUP tweaks, single column) for a university co
 
 `\ArbolExport` enables `preview`/`tightpage`, so each `tikzpicture` becomes one page, and **page N = `\arbolfig{N}`**. Output is 17 pages of 496×247 pt (not A4); `\arbolfig` scales by width, so that is expected.
 
+`docs/img/tablaporques/TABLAPORQUES.pdf` (Tabla 3, 2 páginas) also is versioned for the same reason. Its source is `docs/img/tablaporques/TABLAPORQUES.tex`; regenerate with `latexmk -pdf TABLAPORQUES.tex` from that folder. Page 1 = problemas 1–9, page 2 = 10–17; the main file includes them with `page=1`/`page=2`, so the split must not change.
+
 ## Layout quirks
 
-- DAP and DOP are **not** LaTeX tables: they are full-page PNGs drawn with `\clearpage` + `\thispagestyle{empty}` + an overlay `tikzpicture` anchored at `current page.center`. Since they are not floats, each manually calls `\refstepcounter{figure}`, `\label`, and `\addcontentsline{lof}{figure}{...}`. Reuse that pattern for any new full-page figure or figure numbering and the Índice de Figuras break.
+- DAP and DOP are **not** LaTeX tables: they are full-page PNGs drawn with `\clearpage` + an overlay `tikzpicture` anchored at `current page.center` (with `trim=...` to hide the scan margins). Since they are not floats, each manually calls `\refstepcounter{figure}`, `\label`, and `\addcontentsline{lof}{figure}{...}`. Reuse that pattern for any new full-page figure or figure numbering and the Índice de Figuras break.
 - `docs/DOP.tex` is an older standalone DOP draft and is **not** the source of `img/DOP_VERKOOP.png` (no header table, no time column, `1.2` numbering). Editing it does not change the report.
 - `docs/Capitulos/Capitulo3.tex` and `Capitulo4.tex` are standalone apa7 documents with their own preambles; the main file does not `\input` them.
 - `docs/ishikawa.tex` declares `\documentclass{standalone}` but **is** `\input` from the main file (works because the preamble loads `standalone`). Keep it free of content that needs preamble repetition; it also compiles alone to a cropped PDF.
