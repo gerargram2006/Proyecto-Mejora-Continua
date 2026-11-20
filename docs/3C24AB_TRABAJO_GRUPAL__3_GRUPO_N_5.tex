@@ -21,6 +21,10 @@
 \usepackage{tabularx}
 \usepackage{booktabs} % tablas profesionales
 \usepackage{longtable} % tablas que fluyen con el texto
+\usepackage{multirow} % celdas que abarcan varias filas
+\definecolor{navyheader}{HTML}{1B365D}
+\definecolor{wastebg}{HTML}{F1F5F9}
+\definecolor{subtext}{HTML}{475569}
 \usepackage{tikz} % para el borde de página y diagramas
 \usetikzlibrary{positioning, shapes.geometric, shapes.arrows, arrows.meta, calc, babel}
 
@@ -645,15 +649,16 @@ Para identificar con precisión dónde se generan las demoras y los tiempos impr
 El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada una de las actividades que realiza el asesor telefónico durante su jornada, clasificándolas en operaciones, inspecciones y demoras.
 
 \clearpage
-\thispagestyle{fancy}%
-\refstepcounter{figure}%
-\label{fig:grafico_dap}%
-\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}Diagrama de Análisis del Proceso (DAP)}%
-\begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=center, inner sep=0pt] at (current page.center) {%
-        \includegraphics[trim=14.16bp 27.12bp 13.68bp 12.48bp,clip,width=\textwidth,height=\textheight]{img/DAP_VERKOOP.png}%
-    };
-\end{tikzpicture}
+\begin{figure}[H]
+    \centering
+    \caption{Diagrama de Análisis del Proceso (DAP) de la Atención y Venta Telefónica}
+    \label{fig:grafico_dap}
+    \vspace{0.2cm}
+    \includegraphics[trim=12bp 14bp 9bp 11bp,clip,width=0.94\textwidth,height=0.85\textheight,keepaspectratio]{img/DAP_VERKOOP.png}
+    \par\vspace{0.2cm}
+    \noindent\justifying
+    \setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Cursograma analítico que detalla las once actividades del asesor telefónico ---operaciones, inspecciones, demoras y transporte--- con su cantidad, distancia, tiempo y símbolos, además del resumen de tiempos por tipo de actividad. Elaboración propia.
+\end{figure}
 \clearpage
 
 %%DOP
@@ -662,20 +667,20 @@ El Diagrama de Análisis del Proceso (DAP) permite examinar detalladamente cada 
 El Diagrama de Operaciones del Proceso (DOP) sintetiza de manera secuencial y cronológica las operaciones principales e inspecciones que conforman el flujo de atención y venta telefónica en VERKOOP S.R.L., permitiendo visualizar con claridad la articulación entre los recursos documentales, los sistemas informáticos y la interacción directa con el cliente.
 
 \clearpage
-\thispagestyle{fancy}%
-\refstepcounter{figure}%
-\label{fig:dop_estructurado_verkoop}%
-\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}Diagrama de Operaciones del Proceso (DOP) Estructurado - VERKOOP S.R.L.}%
-\begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=center, inner sep=0pt] at (current page.center) {%
-        \includegraphics[trim=15.12bp 14.16bp 12bp 19.44bp,clip,width=\textwidth,height=\textheight]{img/DOP_VERKOOP.png}%
-    };
-\end{tikzpicture}
+\begin{figure}[H]
+    \centering
+    \caption{Diagrama de Operaciones del Proceso (DOP) Estructurado de VERKOOP S.R.L.}
+    \label{fig:dop_estructurado_verkoop}
+    \vspace{0.2cm}
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{img/DOP_VERKOOP.png}
+    \par\vspace{0.2cm}
+    \noindent\justifying
+    \setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Representación secuencial de las operaciones e inspecciones del proceso de atención y venta telefónica, organizadas en tres flujos ---guiones y plantillas, sistemas y aplicativo GTR, y contacto con el cliente---, con el resumen de actividades y tiempos por tipo. Elaboración propia.
+\end{figure}
 \clearpage
 
 %FIN DE DOP
 
-\newpage
 \subsection{Análisis de las causas}
 
 Una vez evidenciada la variabilidad en el rendimiento de ventas y cuantificados los tiempos muertos en la gestión operativa mediante el DAP y DOP, se procede al análisis de las causas raíz que generan la ineficiencia y el estrés en el equipo de asesores de VERKOOP S.R.L. 
@@ -756,8 +761,9 @@ Para profundizar en el origen de las demoras críticas detectadas en el puesto d
 \end{longtable}
 }\fi
 
-% ===== TABLA 3: MATRIZ DE LOS 5 PORQUÉS (PDF DE 2 PÁGINAS) =====
+% ===== TABLA 3: MATRIZ DE LOS 5 PORQUÉS (VERSIÓN VERTICAL EN LANDSCAPE) =====
 \clearpage
+\begin{landscape}
 \thispagestyle{fancy}%
 \begingroup
 \raggedright
@@ -765,24 +771,18 @@ Para profundizar en el origen de las demoras críticas detectadas en el puesto d
 \label{tab:matriz_5porques}%
 \endgroup
 \par\vspace{0.25cm}
-\begin{center}
-    \includegraphics[page=1,trim=11.52bp 40bp 11.52bp 32bp,clip,width=\textwidth,height=0.9\textheight,keepaspectratio]{img/tablaporques/TABLAPORQUES.pdf}%
-\end{center}
-\clearpage
-\thispagestyle{fancy}%
-\begin{center}
-    \includegraphics[page=2,trim=11.52bp 210bp 11.52bp 32bp,clip,width=\textwidth,keepaspectratio]{img/tablaporques/TABLAPORQUES.pdf}%
-\end{center}
-\par\vspace{0.25cm}
+\input{TablaPorquesVertical}
+\addtocounter{table}{-1}%
+\par\vspace{0.05cm}
 {\noindent\justifying
-\setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Matriz de análisis de causa raíz que escala, para cada una de las diecisiete problemáticas identificadas, desde el síntoma operativo hasta su causa raíz organizacional. Elaboración propia.\par}
+\setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Escalamiento causal de las diecisiete problemáticas, del síntoma operativo a su causa raíz organizacional. Elaboración propia.\par}
+\end{landscape}
 \clearpage
 
 
 \paragraph*{Interpretación}
 El análisis demuestra que los tiempos perdidos, la fatiga y la baja productividad de los asesores no son responsabilidad directa de ellos, sino consecuencia de la falta de un entorno de trabajo organizado, de documentación estandarizada, de una carga laboral balanceada, de un modelo de gestión del talento y de mecanismos de control operativo (Causas Raíz). Esto justifica técnicamente la necesidad de implementar la metodología 5S, la estandarización documental, el balance de carga de trabajo y los sistemas de gestión de calidad y desempeño como soluciones estructurales.
 
-\newpage
 
 \subsubsection{Diagrama de Ishikawa}
 
@@ -808,7 +808,18 @@ El diagrama de causa y efecto o diagrama de Ishikawa es una herramienta de anál
 
 \subsubsection{Diagrama de Pareto}
 
-El principio de Pareto establece que el 80\,\% de los problemas o defectos operacionales son generados por el 20\,\% de las causas raíz (principio de los pocos vitales frente a los muchos triviales). A partir del análisis cualitativo de Ishikawa, se realizó un levantamiento empírico de frecuencias sobre las fallas operativas registradas en la sala de operaciones durante el período evaluado, totalizando 672 puntos de criticidad según los criterios de frecuencia, gravedad y control (F-G-C) (ver Figura~\ref{fig:tabla_pareto}).
+El principio de Pareto establece que el 80\,\% de los problemas o defectos operacionales son generados por el 20\,\% de las causas raíz (principio de los pocos vitales frente a los muchos triviales). A partir del análisis cualitativo de Ishikawa, se realizó un levantamiento empírico de frecuencias sobre las fallas operativas registradas en la sala de operaciones durante el período evaluado, totalizando 672 puntos de criticidad según los criterios de frecuencia, gravedad y control (F-G-C) (ver Tabla~\ref{tab:criterios_fgc}).
+
+\begin{table}[H]
+    \centering
+    \caption{Escala de Valoración de los Criterios de Frecuencia, Gravedad y Capacidad de Solución (F-G-C)}
+    \label{tab:criterios_fgc}
+    \vspace{0.25cm}
+    \includegraphics[width=1\linewidth, keepaspectratio]{img/Pareto3.png}
+    \par\vspace{0.25cm}
+    \noindent\justifying
+    \setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Niveles de valoración empleados para asignar el puntaje de criticidad a cada causa, donde 1 representa la menor severidad y 5 la mayor. Elaboración propia.
+\end{table}
 
 \begin{table}[H]
     \centering
@@ -885,20 +896,26 @@ En las Figuras~\ref{fig:arbol_1} a \ref{fig:arbol_17} se presentan los diecisiet
 
 \subsection{Eliminación de desperdicios aplicando Lean}
 
-Como complemento a los árboles de soluciones, se aplicó la filosofía Lean con el propósito de identificar y eliminar las actividades que no agregan valor al cliente (desperdicios o \textit{muda}) dentro del proceso de televentas. A partir del diagnóstico previo se reconocieron seis tipos de desperdicio presentes en la operación: movimientos innecesarios, exceso de inventario, esperas, defectos y retrabajos, sobreprocesamiento y talento no utilizado. La Tabla~\ref{tab:lean} relaciona cada desperdicio con su manifestación concreta en VERKOOP S.R.L. y con la solución propuesta para su eliminación.
+Como complemento a los árboles de soluciones, se tomó como referencia el caso de una empresa del mismo rubro dedicada a la televenta y atención al cliente, distinta de VERKOOP S.R.L., con el propósito de contrastar sus prácticas operativas y extraer aprendizajes transferibles. A partir del análisis de su operación se reconocieron nueve tipos de desperdicio: sobreproducción, transporte, tiempo de espera, exceso de procesos, inventario, movimientos, defectos, energía y talento subutilizado. La Tabla~\ref{tab:lean} relaciona cada desperdicio con su manifestación concreta en la empresa de referencia y con la solución propuesta para su eliminación.
 
-\begin{table}[H]
-    \centering
-    \caption{Identificación de desperdicios y propuestas de solución en el proceso de televentas}
-    \label{tab:lean}
-    \vspace{0.25cm}
-    \includegraphics[width=1\linewidth, keepaspectratio]{img/Lean.png}
-    \par\vspace{0.25cm}
-    \noindent\justifying
-    \setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Clasificación de los desperdicios identificados en la operación de televentas, su relación con las causas raíz del Capítulo III y las acciones de mejora propuestas bajo el enfoque Lean. Elaboración propia.
-\end{table}
+\clearpage
+\begin{landscape}
+\thispagestyle{fancy}%
+\begingroup
+\raggedright
+\captionof{table}{Identificación de Desperdicios y Propuestas de Solución en una Empresa de Televentas de Referencia}%
+\label{tab:lean}%
+\endgroup
+\par\vspace{0.25cm}
+\input{Lean}
+\addtocounter{table}{-1}%
+\par\vspace{0.25cm}
+{\noindent\justifying
+\setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Clasificación de los desperdicios identificados en la operación de una empresa de referencia del mismo rubro, con las acciones de mejora propuestas bajo el enfoque Lean y las herramientas aplicables para su eliminación. Elaboración propia.\par}
+\end{landscape}
+\clearpage
 
-La aplicación de este enfoque permite reducir los tiempos que no generan valor, liberar la capacidad operativa de los asesores y sostener en el tiempo las mejoras alcanzadas con las 5S y el balance de carga de trabajo, consolidando así un ciclo de mejora continua en la empresa.
+La transferencia de estas prácticas a VERKOOP S.R.L. permitiría reducir los tiempos que no generan valor, liberar la capacidad operativa de los asesores y sostener en el tiempo las mejoras alcanzadas con las 5S y el balance de carga de trabajo, consolidando así un ciclo de mejora continua en la empresa.
 
 %\subsection{Metodología de las 5S}
 

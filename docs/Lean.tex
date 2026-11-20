@@ -1,0 +1,111 @@
+{\fontsize{8.5}{10.5}\selectfont
+\setlength{\LTleft}{0pt}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{longtable}[l]{| >{\Centering\arraybackslash}p{0.7cm} | >{\RaggedRight\arraybackslash}p{3.6cm} | >{\RaggedRight\arraybackslash}p{7.6cm} | >{\RaggedRight\arraybackslash}p{7.6cm} | >{\RaggedRight\arraybackslash}p{4.1cm} |}
+
+\hline
+\rowcolor{navyheader}
+\textcolor{white}{\textbf{N°}} &
+\textcolor{white}{\textbf{DESPERDICIOS}} &
+\textcolor{white}{\textbf{OBSERVACIONES}} &
+\textcolor{white}{\textbf{ACCIONES DE MEJORA}} &
+\textcolor{white}{\textbf{HERRAMIENTAS}} \\
+\hline
+\endfirsthead
+
+\hline
+\rowcolor{navyheader}
+\textcolor{white}{\textbf{N°}} &
+\textcolor{white}{\textbf{DESPERDICIOS}} &
+\textcolor{white}{\textbf{OBSERVACIONES}} &
+\textcolor{white}{\textbf{ACCIONES DE MEJORA}} &
+\textcolor{white}{\textbf{HERRAMIENTAS}} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+% 1. SOBREPRODUCCIÓN
+\cellcolor{wastebg}\multirow{2}{*}{\textbf{1}} &
+\cellcolor{wastebg}\multirow{2}{=}{\textbf{SOBREPRODUCCIÓN}} &
+Marcación automática mal calibrada que conecta llamadas cuando no hay asesores disponibles, generando llamadas abandonadas y rechazo del cliente. &
+Ajustar el ritmo del discador predictivo según la disponibilidad real de asesores por franja horaria. &
+Heijunka (Nivelación) / Control Visual Andon \\* \cline{3-5}
+\cellcolor{wastebg} & \cellcolor{wastebg} &
+Llamadas repetidas a prospectos que ya contrataron el servicio o solicitaron no ser contactados, por falta de sincronización entre el CRM y el discador. &
+Implementar filtros automáticos de exclusión en tiempo real entre el CRM comercial y la base de marcación. &
+Poka-Yoke / Estandarización de Procesos \\ \hline
+
+% 2. TRANSPORTE
+\cellcolor{wastebg}\textbf{2} &
+\cellcolor{wastebg}\textbf{TRANSPORTE} &
+Envío y descarga manual de archivos Excel con bases de clientes y reportes de ventas por correo electrónico entre supervisores, analistas y Back Office. &
+Centralizar las bases y registros en un repositorio único en la nube con actualización automática por rol. &
+Value Stream Mapping (VSM) / Flujo Continuo \\ \hline
+
+% 3. TIEMPO DE ESPERA
+\cellcolor{wastebg}\multirow{2}{*}{\textbf{3}} &
+\cellcolor{wastebg}\multirow{2}{=}{\textbf{TIEMPO DE ESPERA}} &
+Demoras de 15 a 20 minutos al inicio del turno mientras los asesores esperan asignación de módulos libres y activación de credenciales en los sistemas. &
+Establecer una lista de verificación previa al turno para habilitar puestos y accesos 15 minutos antes del ingreso. &
+SMED (Cambio rápido) / Standard Work \\* \cline{3-5}
+\cellcolor{wastebg} & \cellcolor{wastebg} &
+Tiempos muertos en línea mientras el asesor espera que el supervisor se acerque a su módulo para autorizar un descuento o promoción especial. &
+Habilitar alertas visuales en pantalla y aprobaciones remotas inmediatas mediante mensajería interna. &
+Sistema Andon / Empoderamiento \\ \hline
+
+% 4. EXCESO DE PROCESOS
+\cellcolor{wastebg}\multirow{2}{*}{\textbf{4}} &
+\cellcolor{wastebg}\multirow{2}{=}{\textbf{EXCESO DE PROCESOS}} &
+Doble o triple digitación de los mismos datos del cliente en distintas plataformas (discador telefónico, CRM comercial y formulario de Back Office). &
+Integrar los formularios mediante campos autocompletados para capturar los datos del cliente una sola vez. &
+VSM / Poka-Yoke \\* \cline{3-5}
+\cellcolor{wastebg} & \cellcolor{wastebg} &
+Guiones comerciales demasiado extensos con preguntas repetitivas que alargan innecesariamente el Tiempo Medio de Operación (TMO). &
+Depurar los scripts comerciales eliminando pasos redundantes que no aportan valor al cierre de venta. &
+Evento Kaizen / Trabajo Estandarizado \\ \hline
+\pagebreak
+
+% 5. INVENTARIO
+\cellcolor{wastebg}\textbf{5} &
+\cellcolor{wastebg}\textbf{INVENTARIO} &
+Acumulación de prospectos «pendientes de rellamada» en las bandejas de los asesores durante días sin gestión oportuna hasta que pierden interés. &
+Limitar el trabajo en curso (WIP) de seguimientos por asesor mediante colas priorizadas por antigüedad (FIFO). &
+Tablero Kanban / Sistema Pull \\ \hline
+
+% 6. MOVIMIENTOS
+\cellcolor{wastebg}\textbf{6} &
+\cellcolor{wastebg}\textbf{MOVIMIENTOS} &
+Búsqueda constante entre carpetas locales, pestañas abiertas y notas adhesivas para encontrar tarifas vigentes, promociones y códigos de tipificación en llamada. &
+Implementar una base de conocimiento digital unificada con buscador rápido y accesos directos estandarizados. &
+5S (Seiton - Orden) / Gestión Visual \\ \hline
+
+% 7. DEFECTOS
+\cellcolor{wastebg}\multirow{2}{*}{\textbf{7}} &
+\cellcolor{wastebg}\multirow{2}{=}{\textbf{DEFECTOS}} &
+Errores en el registro de DNI, dirección o plan contratado por digitar con prisa durante la llamada, ocasionando rechazos en Back Office. &
+Incorporar validaciones automáticas de formato y listas desplegables obligatorias en el formulario de venta. &
+Poka-Yoke (A prueba de errores) \\* \cline{3-5}
+\cellcolor{wastebg} & \cellcolor{wastebg} &
+Ventas anuladas en auditoría posterior por omitir la lectura de condiciones legales obligatorias durante la grabación de cierre. &
+Implementar un checklist interactivo en pantalla que impida cerrar la venta sin confirmar las cláusulas clave. &
+Jidoka / Lista de Verificación \\ \hline
+
+% 8. ENERGÍA
+\cellcolor{wastebg}\textbf{8} &
+\cellcolor{wastebg}\textbf{ENERGÍA} &
+Computadoras, monitores y equipos de climatización encendidos fuera del horario operativo o en zonas de la sala sin personal asignado. &
+Programar el apagado automático por inactividad y asignar un responsable de verificación al cierre de turno. &
+5S (Shitsuke) / Auditorías de Cierre \\ \hline
+
+% 9. TALENTO SUBUTILIZADO
+\cellcolor{wastebg}\textbf{9} &
+\cellcolor{wastebg}\textbf{TALENTO \newline SUBUTILIZADO} &
+Desaprovechamiento de la experiencia de los asesores con mejores tasas de cierre para mejorar los argumentos frente a objeciones frecuentes. &
+Realizar sesiones breves semanales de mejora donde los asesores compartan prácticas exitosas y actualicen los guiones. &
+Eventos Kaizen / Coaching Operativo \\ \hline
+
+\end{longtable}
+}
