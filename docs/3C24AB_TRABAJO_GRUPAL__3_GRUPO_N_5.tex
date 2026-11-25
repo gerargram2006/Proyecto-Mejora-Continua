@@ -1,3 +1,4 @@
+\pdfminorversion=7
 \documentclass[stu,12pt,floatsintext,a4paper]{apa7}
 
 % ===== IDIOMA Y CODIFICACIÓN =====
@@ -11,6 +12,15 @@
 % ===== PAQUETES PARA LA CARÁTULA Y GRÁFICOS =====
 \usepackage{graphicx}
 \usepackage{pdflscape} % páginas horizontales (figuras amplias)
+% ===== COMPATIBILIDAD colortbl/longtable/array (antes de cargar xcolor[table]) =====
+\makeatletter
+\providecommand{\UseTaggingSocket}[1]{}
+\makeatother
+\ExplSyntaxOn
+\cs_if_exist:NF \tbl_gdecr_row_count: { \cs_new:Npn \tbl_gdecr_row_count: {} }
+\cs_if_exist:NF \tag_mc_begin:n { \cs_new:Npn \tag_mc_begin:n #1 {} }
+\cs_if_exist:NF \tag_mc_end: { \cs_new:Npn \tag_mc_end: {} }
+\ExplSyntaxOff
 \usepackage[table]{xcolor}
 % Colores utilizados en el diagrama de afinidad.
 \definecolor{cNivel1}{HTML}{D9EAF7}
@@ -109,6 +119,7 @@
 % ===================================================
 % CARÁTULA
 % ===================================================
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 
 % ----- Borde de página (compila 2 veces para que aparezca bien) -----
@@ -160,6 +171,7 @@
     \vspace*{\fill}
 
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 % \newpage
 % \justifying
@@ -901,6 +913,8 @@ Como complemento a los árboles de soluciones, se tomó como referencia el caso 
 \begin{landscape}
 \thispagestyle{fancy}%
 \begingroup
+\captionsetup{hypcap=false}% el título va fuera de un flotante; hypcap no aplica
+\renewcommand{\theHtable}{tablean.\arabic{table}}% evita destino duplicado por el longtable previo
 \raggedright
 \captionof{table}{Identificación de Desperdicios y Propuestas de Solución en una Empresa de Televentas de Referencia}%
 \label{tab:lean}%
@@ -983,6 +997,7 @@ Para visualizar de forma integral el flujo de valor del proceso de atención y v
 \vspace{0.5cm}
 \begingroup
 \sloppy
+\raggedright
 \setlength{\parindent}{0pt}
 \everypar{\hangindent=1.27cm\hangafter=1}
 
