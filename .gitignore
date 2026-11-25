@@ -340,6 +340,7 @@ TSWLatexianTemp*
 # y debe viajar en git (excepción al *.pdf global de arriba).
 !/docs/img/Arboles/arboles_export.pdf
 !/docs/img/tablaporques/TABLAPORQUES.pdf
+!/docs/img/VSM_Actual_VERKOOP.pdf
 # Auxiliares y artefactos de compilación
 /docs/.build/
 /docs/build/

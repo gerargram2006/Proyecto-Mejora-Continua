@@ -770,21 +770,9 @@ Para profundizar en el origen de las demoras críticas detectadas en el puesto d
 \label{tab:matriz_5porques}%
 \endgroup
 \par\vspace{0.25cm}
-<<<<<<< HEAD
 \input{TablaPorquesVertical}
 \addtocounter{table}{-1}%
 \par\vspace{0.05cm}
-=======
-\begin{center}
-    \includegraphics[page=1,width=\textwidth,height=0.90\textheight,keepaspectratio]{img/tablaporques/TABLAPORQUES.pdf}%
-\end{center}
-\clearpage
-\thispagestyle{fancy}%
-\begin{center}
-    \includegraphics[page=2,width=\textwidth,height=0.90\textheight,keepaspectratio]{img/tablaporques/TABLAPORQUES.pdf}%
-\end{center}
-\par\vspace{0.25cm}
->>>>>>> 1a4984054370dd8f574726e0ef8766b8569b8c28
 {\noindent\justifying
 \setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Escalamiento causal de las diecisiete problemáticas, del síntoma operativo a su causa raíz organizacional. Elaboración propia.\par}
 \end{landscape}
@@ -928,20 +916,47 @@ Como complemento a los árboles de soluciones, se tomó como referencia el caso 
 
 La transferencia de estas prácticas a VERKOOP S.R.L. permitiría reducir los tiempos que no generan valor, liberar la capacidad operativa de los asesores y sostener en el tiempo las mejoras alcanzadas con las 5S y el balance de carga de trabajo, consolidando así un ciclo de mejora continua en la empresa.
 
-%\subsection{Metodología de las 5S}
+\clearpage
+\subsection{Metodología de las 5S}
 
-%En atención a los resultados arrojados por el Diagrama de Pareto, donde el desorden en los puestos de trabajo y la carencia de herramientas estandarizadas explican el 75.9\,\% de las fallas, se formuló una propuesta de intervención basada en la metodología 5S (Seiri, Seiton, Seiso, Seiketsu y Shitsuke). El propósito fundamental consiste en transformar los puestos de trabajo —tanto físicos como digitales— en entornos ordenados, limpios y estandarizados que reduzcan drásticamente los tiempos muertos de los asesores telefónicos (ver Figura~\ref{fig:metodologia_5s}).
+En atención a los resultados arrojados por el Diagrama de Pareto, donde el desorden en los puestos de trabajo y la carencia de herramientas estandarizadas explican el 80.36\,\% de las fallas, se formuló una propuesta de intervención basada en la metodología 5S (Seiri, Seiton, Seiso, Seiketsu y Shitsuke). El propósito fundamental consiste en transformar los puestos de trabajo en entornos ordenados, limpios y estandarizados que reduzcan drásticamente los tiempos muertos de los asesores telefónicos (ver Tabla~\ref{tab:metodologia_5s}).
 
-%\begin{figure}[H]
-%    \centering
-%    \caption{Plan de Implementación de la Metodología 5S en la Operación}
-%    \vspace{0.25cm}
-%    \includegraphics[width=0.98\linewidth, keepaspectratio]{img/5s.png}
-%    \par\vspace{0.25cm}
-%    \raggedright
-%    \setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Matriz de aplicación operativa de las cinco fases de las 5S en VERKOOP Soluciones y Servicios Generales S.R.L., detallando las acciones específicas para puestos físicos y escritorios virtuales, así como los resultados esperados de la implementación. Elaboración propia.
-%    \label{fig:metodologia_5s}
-%\end{figure}
+\begin{landscape}
+\thispagestyle{fancy}%
+\begingroup
+\captionsetup{hypcap=false}% el título va fuera de un flotante; hypcap no aplica
+\renewcommand{\theHtable}{tab5s.\arabic{table}}% evita destino duplicado por el longtable previo
+\raggedright
+\captionof{table}{Aplicación de la Metodología 5S en los Puestos de Televenta de VERKOOP S.R.L.}%
+\label{tab:metodologia_5s}%
+\endgroup
+\par\vspace{0.25cm}
+\input{CincoS}
+\addtocounter{table}{-1}%
+\par\vspace{0.25cm}
+{\noindent\justifying
+\setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Situaciones encontradas y soluciones propuestas para cada una de las cinco fases de la metodología 5S (Seiri, Seiton, Seiso, Seiketsu y Shitsuke) en los puestos de televenta de VERKOOP Soluciones y Servicios Generales S.R.L. Elaboración propia.\par}
+\end{landscape}
+\clearpage
+
+\subsection{Mapa de Flujo de Valor (VSM) actual}
+
+Para visualizar de forma integral el flujo de valor del proceso de atención y venta, se elaboró el Mapa de Flujo de Valor (VSM) actual de la operación, que relaciona las entradas del cliente corporativo con el servicio activo entregado al cliente final, pasando por la planeación y supervisión, el sistema GTR y la programación semanal de turnos. El mapa evidencia un lead time total de 19.0 minutos, con 14.5 minutos de valor agregado y 4.5 minutos de tiempo no agregado, lo que representa una eficiencia del 76.3\,\% del flujo (ver Figura~\ref{fig:vsm_actual}).
+
+\begin{landscape}
+\thispagestyle{fancy}%
+\begin{figure}[H]
+    \centering
+    \caption{Mapa de Flujo de Valor (VSM) Actual del Proceso de Atención, Gestión Comercial y Cierre de Venta}
+    \label{fig:vsm_actual}
+    \vspace{0.25cm}
+    \includegraphics[trim=0bp 159bp 0bp 50bp,clip,width=\linewidth,height=0.88\textheight,keepaspectratio]{img/VSM_Actual_VERKOOP.pdf}
+    \par\vspace{0.25cm}
+    \noindent\justifying
+    \setstretch{1.655}\fontsize{10}{14.5}\selectfont \textit{Nota.} Representación del flujo de valor actual de la operación de televenta, con los tiempos de ciclo, las esperas, la disponibilidad y el lead time total del proceso. Elaboración propia.
+\end{figure}
+\end{landscape}
+\clearpage
 
 % \subsection{Metodología 5W-2H}
 % TODO: Agregar contenido aquí
