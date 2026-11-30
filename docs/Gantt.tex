@@ -1,0 +1,57 @@
+\begin{tikzpicture}[x=0.85cm,y=0.92cm,font=\scriptsize]
+
+\fill[gray!7]  (0,0) rectangle (4,-10);
+\fill[gray!13] (4,0) rectangle (8,-10);
+\fill[gray!7]  (8,0) rectangle (12,-10);
+
+\foreach \x in {0,...,12} {
+    \draw[gray!35] (\x,0) -- (\x,-10);
+}
+\foreach \y in {0,...,10} {
+    \draw[gray!35] (0,-\y) -- (12,-\y);
+}
+
+\node[anchor=south] at (2,0.05) {\textbf{Mes 1}};
+\node[anchor=south] at (6,0.05) {\textbf{Mes 2}};
+\node[anchor=south] at (10,0.05) {\textbf{Mes 3}};
+
+\foreach \w in {1,...,12} {
+    \node[anchor=south] at (\w-0.5,0.55) {\w};
+}
+\node[anchor=east] at (-0.15,0.55) {\textbf{Semana}};
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-0.5) {1. Sensibilización y comité 5S};
+\filldraw[fill=navyheader!85,draw=black!40] (0,-0.75) rectangle (2,-0.25);
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-1.5) {2. Seiri: clasificar y descartar};
+\filldraw[fill=cNivel3superv,draw=black!40] (2,-1.75) rectangle (4,-1.25);
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-2.5) {3. Seiton: ordenar y señalizar};
+\filldraw[fill=cNivel2,draw=black!40] (3,-2.75) rectangle (6,-2.25);
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-3.5) {4. Seiso: limpiar y desinfectar};
+\filldraw[fill=cNivel1,draw=black!40] (4,-3.75) rectangle (7,-3.25);
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-4.5) {5. Seiketsu: estandarizar};
+\filldraw[fill=cNivel4,draw=black!40] (6,-4.75) rectangle (9,-4.25);
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-5.5) {6. Shitsuke: auditar y disciplinar};
+\filldraw[fill=cNivel3soporte,draw=black!40] (8,-5.75) rectangle (12,-5.25);
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-6.5) {7. Guiones y repositorio digital};
+\filldraw[fill=navyheader!45,draw=black!40] (2,-6.75) rectangle (8,-6.25);
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-7.5) {8. Balance de carga y pausas};
+\filldraw[fill=cNivel3superv!70,draw=black!40] (5,-7.75) rectangle (10,-7.25);
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-8.5) {9. Capacitación: estrés y objeciones};
+\filldraw[fill=cNivel2!70,draw=black!40] (3,-8.75) rectangle (11,-8.25);
+
+\node[anchor=east,text width=4.8cm,align=right] at (-0.15,-9.5) {10. Medición y cierre};
+\filldraw[fill=cNivel4!70,draw=black!40] (10,-9.75) rectangle (12,-9.25);
+
+\node[diamond,fill=orange,draw=orange!80!black,inner sep=1.2pt] at (2,-0.5) {};
+\node[diamond,fill=orange,draw=orange!80!black,inner sep=1.2pt] at (9,-4.5) {};
+\node[diamond,fill=orange,draw=orange!80!black,inner sep=1.2pt] at (12,-9.5) {};
+
+\end{tikzpicture}
