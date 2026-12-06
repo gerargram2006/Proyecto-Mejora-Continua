@@ -1,0 +1,91 @@
+\documentclass[12pt,a4paper]{article}
+
+% ===== PAQUETES =====
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=2.5cm}
+
+% ===== DATOS EDITABLES =====
+\newcommand{\Institucion}{INSTITUTO TECNOLÓGICO SUPERIOR TECSUP}
+\newcommand{\Programa}{DISEÑO Y DESARROLLO DE SOFTWARE}
+\newcommand{\Curso}{CALIDAD Y MEJORA CONTINUA}
+\newcommand{\Docente}{Ing. Cayra Sutta, Raúl Alexander}
+\newcommand{\Ciudad}{Arequipa -- Perú}
+\newcommand{\Periodo}{2026 - 2}
+
+\newcommand{\ProyectoLineaA}{Propuesta de Implementación de un Sistema de Mejora Continua en la Empresa}
+\newcommand{\ProyectoLineaB}{VERKOOP SOLUCIONES Y SERVICIOS GENERALES S.R.L., 2026}
+
+% Logo: ruta y ancho. Si el archivo no existe, se dibuja un recuadro de reserva.
+\newcommand{\LogoArchivo}{img/logo.png}
+\newcommand{\LogoAncho}{7cm}
+\newcommand{\LogoPortada}{%
+  \IfFileExists{\LogoArchivo}%
+    {\includegraphics[width=\LogoAncho]{\LogoArchivo}}%
+    {\fbox{\parbox[c][2.5cm][c]{0.5\textwidth}{\centering Logo institucional}}}%
+}
+
+% Un integrante por línea: \Alumno{Apellidos, Nombres}
+\newcommand{\Alumno}[1]{\hspace{2.5cm} - \quad #1 \par}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+
+    \centering
+    \vspace*{0cm}
+
+    {\large \bfseries \Institucion \par}
+
+    \vspace{0.3cm}
+    {\normalsize \bfseries \Programa \par}
+
+    \vspace{0.5cm}
+    \LogoPortada
+
+    \vspace{0.5cm}
+    {\normalsize \textbf{CURSO:} \Curso \par}
+
+    \vspace{0.3cm}
+    {\normalsize \bfseries PROYECTO: \par}
+
+    \vspace{0.3cm}
+    {\normalsize \ProyectoLineaA \par}
+    \vspace{0.2cm}
+    {\normalsize \ProyectoLineaB \par}
+
+    \vspace{0.3cm}
+    \begin{flushleft}
+        \hspace{1.5cm} {\bfseries Docente:} \par
+        \vspace{0.2cm}
+        \hspace{2.5cm} \Docente \par
+
+        \vspace{0.3cm}
+        \hspace{1.5cm} {\bfseries Presentado por:} \par
+        \vspace{0.2cm}
+        \Alumno{Camma Baldeon, Gerar Rodrigo}
+        \Alumno{Choquepuma Zea, Luis Brayan}
+        \Alumno{Florez Merma, Hugo Ernesto}
+        \Alumno{Llallacachi Salhua, Samuel Armando}
+        \Alumno{Valdivia Lovon, Barry Jhon}
+    \end{flushleft}
+
+    \vspace{2.8cm}
+
+    {\bfseries \Ciudad \par}
+    \vspace{0.4cm}
+    {\bfseries \Periodo \par}
+
+    \vspace*{\fill}
+
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\end{document}
