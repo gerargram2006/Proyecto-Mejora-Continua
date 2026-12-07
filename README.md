@@ -1,67 +1,116 @@
-<!-- LOGO Y ARTE ASCII CENTRADOS -->
 <div align="center">
-
+  <img src="docs/img/logo.png" alt="Instituto Tecnológico Superior TECSUP" width="160">
 </div>
 
-# Propuesta de Implementación de un Sistema de Mejora Continua 📈
+# Propuesta de Implementación de un Sistema de Mejora Continua
 
-Este repositorio contiene el código fuente en LaTeX y los recursos gráficos del trabajo grupal correspondiente al curso de **Calidad y Mejora Continua** del Instituto Tecnológico Superior TECSUP.
+Documento académico en LaTeX correspondiente al trabajo grupal del curso de **Calidad y Mejora Continua** del Instituto Tecnológico Superior TECSUP, programa de **Diseño y Desarrollo de Software**.
 
-## 📋 Estructura del Documento Actual
+El trabajo analiza la operación de televentas de **VERKOOP Soluciones y Servicios Generales S.R.L.** y formula una propuesta de mejora continua para reducir los factores organizacionales que generan estrés en los asesores telefónicos: desorden en los puestos, documentación dispersa, sobrecarga de llamadas, falta de pausas activas y comunicación informal.
 
-Actualmente, el documento LaTeX integra el desarrollo de los capítulos de diagnóstico, medición y propuestas de mejora, abarcando hasta el **Capítulo IV: Propuestas de Mejora** y la sección de **Anexos**, con una estructura formal que incluye:
+## Estado del proyecto
 
-- **Índices automáticos:** Tabla de contenidos, Índice de Tablas e Índice de Figuras.
-- **Capítulo I: Generalidades de la Empresa**
-  1. Descripción de la empresa, Organigrama, Identidad Corporativa.
-  2. Problemática y Objetivos generales y específicos.
-- **Capítulo II: Diagnóstico Situacional de la Empresa**
-  1. **Procesos de la Empresa:** Diagramas de bloques, flujo de procesos y mapa de procesos.
-  2. **Lluvia de ideas:** Tabla estructurada con los problemas causantes de estrés.
-  3. **Diagramas de Afinidad:** Agrupación y clasificación de los problemas identificados.
-- **Capítulo III: Medición y Análisis**
-  1. Diagramas menores de procesos (DAP y DOP de operaciones de televentas).
-  2. **Matriz de los 5 Porqués:** Tabla consolidada de 6 columnas en formato vertical multipágina (`longtable`), detallando la secuencia sistemática de cuestionamientos y causas raíz de las 17 problemáticas operativas bajo los estándares docentes.
-  3. Diagrama de Causa y Efecto (Ishikawa) estructurado bajo las 6M.
-  4. Diagrama de Pareto (regla 80/20) y tabla de frecuencias de causas operativas.
-- **Capítulo IV: Propuestas de Mejora**
-  1. Diecisiete árboles de soluciones estructurados (PDF vectorial integrado).
-  2. Identificación y eliminación de desperdicios (filosofía Lean aplicada a televentas).
-- **Bibliografía:** Referencias formateadas bajo los lineamientos APA 7ma Edición.
+- Documento fuente: `docs/3C24AB_TRABAJO_GRUPAL__3_GRUPO_N_5.tex`.
+- Compilación verificada con pdfLaTeX: **44 páginas**, sin errores.
+- Capítulos I a IV desarrollados, además de bibliografía y anexos.
+- El PDF final no se versiona; se genera con el script de compilación.
 
-_(Nota: Las secciones de Introducción, Conclusiones y Recomendaciones se encuentran estructuradas en el documento base para los entregables finales. La sección de **Anexos** se encuentra habilitada e incluye el registro fotográfico de las instalaciones y puestos de trabajo)._
+## Contenido del documento
 
-## 🛠 Aspectos Técnicos del Repositorio (LaTeX)
+| Capítulo | Contenido |
+|---|---|
+| I. Generalidades de la empresa | Descripción de la empresa, organigrama, identidad corporativa, problemática y objetivos. |
+| II. Diagnóstico situacional | Procesos de la empresa, lluvia de ideas y diagramas de afinidad. |
+| III. Medición y análisis | DAP y DOP de televentas, matriz de los 5 Porqués (17 problemas), diagrama de Ishikawa y análisis de Pareto. |
+| IV. Propuestas de mejora | Diecisiete árboles de soluciones, eliminación de desperdicios (Lean), metodología 5S, VSM y plan 5W-2H. |
+| Cierre | Cronograma, presupuesto, conclusiones, recomendaciones, bibliografía y anexos. |
 
-El documento está siendo redactado utilizando el formato estandarizado **APA 7ma Edición** con adaptaciones específicas a la guía de proyectos de TECSUP:
+El documento incluye índices automáticos de contenido, tablas y figuras, generados por LaTeX a partir de las etiquetas del propio texto.
 
-- **Márgenes:** 2.5 cm en los cuatro lados (`\geometry{margin=2.5cm}`).
-- **Fuente:** Times New Roman, 12 pt.
-- **Interlineado:** Doble con espaciado posterior de 6 ptos.
-- **Sangría:** 1.27 cm al inicio de cada párrafo con texto justificado.
+## Estructura del repositorio
 
-### ¿Cómo compilar el proyecto?
-
-Desde la raíz del repositorio, con MiKTeX o TeX Live instalado y `latexmk` disponible:
-
-```bash
-./build.sh          # compila el documento completo (genera docs/*.pdf)
-./build.sh clean    # borra los auxiliares de compilación
+```text
+.
+├── build.sh                  # Compilación reproducible del documento
+├── scripts/
+│   └── check-assets.sh       # Verifica que existan las imágenes referenciadas
+├── docs/
+│   ├── 3C24AB_TRABAJO_GRUPAL__3_GRUPO_N_5.tex   # Documento principal
+│   ├── .latexmkrc            # Configuración de latexmk (pdfLaTeX, auxiliares)
+│   ├── *.tex                 # Módulos y fuentes auxiliares
+│   └── img/                  # Figuras, tablas exportadas y recursos gráficos
+├── .github/workflows/        # Integración continua (compilación en cada push)
+└── AGENTS.md                 # Convenciones técnicas del repositorio
 ```
 
-El script verifica que todas las imágenes referenciadas existan y, si falta `docs/img/Arboles/arboles_export.pdf` (el PDF con los 17 árboles), lo regenera automáticamente desde `docs/img/Arboles/arboles.tex`. Los auxiliares se guardan en `docs/.build/`, de modo que `docs/` solo contiene fuentes y el PDF final. También es compatible con editores en la nube como **Overleaf** (usar pdfLaTeX).
+## Formato y lineamientos
 
-### 📺 Guía para instalar LaTeX en VSCode
+El documento sigue las normas **APA 7.ª edición** con las adaptaciones de la guía de proyectos de TECSUP:
 
-Para que todos los integrantes del grupo tengan el mismo entorno, sigue esta guía en video: [Instalar LaTeX en Visual Studio Code (VS Code)](https://www.youtube.com/watch?v=9w7eb56bF7Y&t=29s). Te permitirá compilar y visualizar el documento sin salir de VSCode.
+- Márgenes de 2.5 cm en los cuatro lados.
+- Fuente Times New Roman de 12 pt.
+- Interlineado doble con 6 pt de espaciado posterior.
+- Sangría de primera línea de 1.27 cm y texto justificado.
+- Tablas y figuras con título en la parte superior y nota en la parte inferior.
 
-_Créditos del tutorial:_ Canal de YouTube **Ayudantías**.
+## Compilación
 
-## 🏆 Créditos
+Requisitos: MiKTeX o TeX Live, con `latexmk` disponible en el `PATH`.
 
-Este trabajo fue desarrollado por el **Grupo N° 5** del curso de **Calidad y Mejora Continua**, bajo la asesoría del docente **Ing. Cayra Sutta, Raúl Alexander**, y es presentado al **Instituto Tecnológico Superior TECSUP** (Arequipa - Perú, 2026-2) como parte del programa de **Diseño y Desarrollo de Software**.
+```bash
+./build.sh          # Verifica recursos y compila el documento completo
+./build.sh clean    # Elimina los archivos auxiliares de compilación
+```
 
-<!-- LOGO DEL INSTITUTO -->
-<div align="center">
-  <img src="docs/img/logo.png" alt="Instituto Tecnológico Superior TECSUP" width="180" height="180" style="border-radius: 50%; border: 3px solid #666; margin-top: 20px;"/>
-</div>
+El script realiza tres tareas:
+
+1. Regenera `docs/img/Arboles/arboles_export.pdf` si no existe.
+2. Comprueba que todas las imágenes referenciadas estén presentes.
+3. Ejecuta `latexmk` con las pasadas necesarias para índices y referencias cruzadas.
+
+Los archivos auxiliares se almacenan en `docs/.build/`, de modo que `docs/` conserva únicamente las fuentes y el PDF final.
+
+### Compilación manual
+
+Si se prefiere compilar sin el script, debe hacerse desde la carpeta `docs/`, porque las rutas de las imágenes son relativas a ella:
+
+```bash
+cd docs
+latexmk -pdf 3C24AB_TRABAJO_GRUPAL__3_GRUPO_N_5.tex
+```
+
+El proyecto también es compatible con **Overleaf** seleccionando pdfLaTeX como compilador.
+
+## Recursos gráficos
+
+Algunos recursos se generan a partir de fuentes LaTeX incluidas en el repositorio y se versionan para garantizar compilaciones reproducibles:
+
+- `docs/img/Arboles/arboles.tex` genera los 17 árboles de soluciones (`arboles_export.pdf`).
+- `docs/img/tablaporques/TABLAPORQUES.tex` genera la Tabla 3 en dos páginas.
+- Las tablas y figuras restantes son imágenes PNG ya preparadas; su contenido no se edita desde el documento principal.
+
+Las instrucciones detalladas para regenerar estos recursos están en `AGENTS.md`.
+
+## Integración continua
+
+El flujo de trabajo de GitHub Actions (`.github/workflows/`) compila el documento en cada `push` y en cada solicitud de cambios:
+
+1. Verifica los recursos referenciados.
+2. Compila con pdfLaTeX.
+3. Comprueba que el PDF se haya generado.
+4. Publica el PDF como artefacto descargable.
+
+## Convenciones de contribución
+
+- Mantener la estructura de capítulos, la redacción y la numeración existentes.
+- No editar directamente los recursos generados (`arboles_export.pdf`, `TABLAPORQUES.pdf`); modificar su fuente y regenerarlos.
+- Compilar con `./build.sh` antes de confirmar cambios.
+- Las advertencias de cajas subllenadas (`Underfull \hbox`) son preexistentes y no afectan la salida.
+
+## Créditos
+
+Trabajo desarrollado por el **Grupo N.º 5** del curso de **Calidad y Mejora Continua**, bajo la asesoría del docente **Ing. Cayra Sutta, Raúl Alexander**, y presentado al **Instituto Tecnológico Superior TECSUP** (Arequipa, Perú, 2026) como parte del programa de **Diseño y Desarrollo de Software**.
+
+## Seguimiento del proyecto de mejora
+
+El proyecto de mejora continua se desarrolla con el acompañamiento del **Ing. Cayra Sutta, Raúl Alexander**. Cabe precisar que la empresa no contaba con un proceso de auditoría interna sobre sus operaciones; por esa razón la propuesta incorpora auditorías 5S, listas de verificación y un tablero de indicadores que permitan sostener las mejoras en el tiempo y verificar su cumplimiento.
