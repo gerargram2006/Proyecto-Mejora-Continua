@@ -11,7 +11,7 @@ El trabajo analiza la operación de televentas de **VERKOOP Soluciones y Servici
 ## Estado del proyecto
 
 - Documento fuente: `docs/3C24AB_TRABAJO_GRUPAL__3_GRUPO_N_5.tex`.
-- Compilación verificada con pdfLaTeX: **44 páginas**, sin errores.
+- Compilación verificada con pdfLaTeX: **66 páginas**, sin errores.
 - Capítulos I a IV desarrollados, además de bibliografía y anexos.
 - El PDF final no se versiona; se genera con el script de compilación.
 
@@ -106,6 +106,16 @@ El flujo de trabajo de GitHub Actions (`.github/workflows/`) compila el document
 - No editar directamente los recursos generados (`arboles_export.pdf`, `TABLAPORQUES.pdf`); modificar su fuente y regenerarlos.
 - Compilar con `./build.sh` antes de confirmar cambios.
 - Las advertencias de cajas subllenadas (`Underfull \hbox`) son preexistentes y no afectan la salida.
+
+## Integrantes del grupo
+
+| N.º | Apellidos y nombres |
+|---|---|
+| 1 | Camma Baldeon, Gerar Rodrigo |
+| 2 | Choquepuma Zea, Luis Brayan |
+| 3 | Florez Merma, Hugo Ernesto |
+| 4 | Llallacachi Salhua, Samuel Armando |
+| 5 | Valdivia Lovon, Barry Jhon |
 
 ## Créditos
 
